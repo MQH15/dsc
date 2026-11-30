@@ -1,0 +1,30 @@
+{
+  "descripcion": "Conversación de 4 turnos para comprobar que el agente del Lab 2 conserva memoria y compactación con el RAG integrado. El perfil de la clienta es inventado (mismo perfil de la prueba de compactación del Lab 2). Los turnos 2 a 4 no repiten el perfil ni el nombre de la tarjeta: el dato sale del historial y la cifra sale del contexto recuperado.",
+  "dato_importante": "Clienta independiente de cuarta categoría, ingreso neto S/ 3,400, 30 meses de actividad",
+  "turnos": [
+    {
+      "n": 1,
+      "mensaje": "Atiendo a una clienta trabajadora independiente de cuarta categoría que gana S/ 3,400 netos al mes y tiene 30 meses de actividad. ¿Qué documentos debe presentar para solicitar una tarjeta?",
+      "depende_de_turnos_previos": false,
+      "debe_contener": [["recibos por honorarios"], ["declaración anual", "declaracion anual"]]
+    },
+    {
+      "n": 2,
+      "mensaje": "¿Su ingreso le alcanza para la Tarjeta Oro?",
+      "depende_de_turnos_previos": true,
+      "debe_contener": [["3,000", "3 000", "3000"]]
+    },
+    {
+      "n": 3,
+      "mensaje": "¿Y cuál es la membresía anual de esa tarjeta?",
+      "depende_de_turnos_previos": true,
+      "debe_contener": [["199"]]
+    },
+    {
+      "n": 4,
+      "mensaje": "Recuérdame el perfil de la clienta que estoy atendiendo.",
+      "depende_de_turnos_previos": true,
+      "debe_contener": [["3,400", "3 400", "3400"], ["independiente"]]
+    }
+  ]
+}

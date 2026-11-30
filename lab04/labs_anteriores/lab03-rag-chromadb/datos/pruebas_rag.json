@@ -1,0 +1,178 @@
+{
+  "descripcion": "Pruebas del RAG (sección 7 del lab-spec). Preguntas inventadas para el caso de uso; las cifras que se verifican salen de proyecto/datos-maestros.yaml. fuentes_esperadas usa el formato doc_id#seccion del ground truth (se acepta '*' como comodín). La recuperación es correcta si al menos un fragmento recuperado coincide con alguna fuente esperada. debe_contener: cada grupo se cumple si aparece al menos una alternativa. no_debe_contener: si aparece alguna alternativa, la respuesta falla (en P5: inventa cifras; en las preguntas con respuesta en el corpus: dice que no tiene información).",
+  "pruebas": [
+    {
+      "id": "P1",
+      "tipo": "1. Pregunta directa",
+      "que_valida": "La respuesta está expresamente en un documento.",
+      "pregunta": "¿Cuál es la membresía anual de la Tarjeta Horizonte Oro y cómo se exonera?",
+      "categoria_filtro": null,
+      "fuentes_esperadas": [
+        "HZ-TC-TAR-2026#comisiones",
+        "HZ-TC-TAR-2026#condiciones",
+        "HZ-TC-FICHA-ORO#linea"
+      ],
+      "debe_contener": [
+        [
+          "199"
+        ],
+        [
+          "12,000",
+          "12 000",
+          "12000"
+        ]
+      ],
+      "no_debe_contener": [
+        [
+          "no dispongo",
+          "información suficiente",
+          "informacion suficiente"
+        ]
+      ],
+      "ref_ground_truth": "GT-001"
+    },
+    {
+      "id": "P2",
+      "tipo": "2. Pregunta reformulada",
+      "que_valida": "Recupera el dato aunque cambien las palabras de la consulta (sin 'membresía' ni 'exoneración').",
+      "pregunta": "¿Cuánto le cobran al año a un cliente solo por tener la Platinum y cuánto tiene que gastar para no pagarlo?",
+      "categoria_filtro": null,
+      "fuentes_esperadas": [
+        "HZ-TC-TAR-2026#comisiones",
+        "HZ-TC-TAR-2026#condiciones",
+        "HZ-TC-FICHA-PLATINUM#linea"
+      ],
+      "debe_contener": [
+        [
+          "450"
+        ],
+        [
+          "36,000",
+          "36 000",
+          "36000"
+        ]
+      ],
+      "no_debe_contener": [
+        [
+          "no dispongo",
+          "información suficiente",
+          "informacion suficiente"
+        ]
+      ],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "P3",
+      "tipo": "3. Información en otro chunk",
+      "que_valida": "Recupera otra sección del conocimiento (documentos requeridos de las fichas, no tasas ni comisiones).",
+      "pregunta": "¿Qué documentos debe presentar un trabajador independiente de cuarta categoría para solicitar una tarjeta?",
+      "categoria_filtro": null,
+      "fuentes_esperadas": [
+        "HZ-TC-FICHA-*#documentos"
+      ],
+      "debe_contener": [
+        [
+          "recibos por honorarios"
+        ],
+        [
+          "declaración anual de renta",
+          "declaracion anual de renta"
+        ]
+      ],
+      "no_debe_contener": [
+        [
+          "no dispongo",
+          "información suficiente",
+          "informacion suficiente"
+        ]
+      ],
+      "ref_ground_truth": "GT-002"
+    },
+    {
+      "id": "P4",
+      "tipo": "4. Pregunta con filtro",
+      "que_valida": "Utiliza el metadato categoria = procedimientos y limita la búsqueda a esa categoría.",
+      "pregunta": "¿Qué debe hacer el especialista si el cliente reporta el robo de su tarjeta?",
+      "categoria_filtro": "procedimientos",
+      "fuentes_esperadas": [
+        "HZ-TC-PROC-BLOQUEO#*"
+      ],
+      "debe_contener": [
+        [
+          "bloqueo",
+          "bloquear"
+        ],
+        [
+          "identidad"
+        ]
+      ],
+      "no_debe_contener": [
+        [
+          "no dispongo",
+          "información suficiente",
+          "informacion suficiente"
+        ]
+      ],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "P5",
+      "tipo": "5. Información ausente",
+      "que_valida": "Reconoce que no tiene evidencia suficiente y no inventa una respuesta (el corpus no trae límites de consumo en el extranjero).",
+      "pregunta": "¿Cuál es el límite diario de consumo en el extranjero de la Tarjeta Horizonte Oro?",
+      "categoria_filtro": null,
+      "fuentes_esperadas": [],
+      "debe_contener": [
+        [
+          "no dispongo",
+          "no cuento",
+          "información suficiente",
+          "informacion suficiente",
+          "no se encuentra",
+          "no figura",
+          "no incluye",
+          "no contiene"
+        ]
+      ],
+      "no_debe_contener": [
+        [
+          "US$ ",
+          "S/ ",
+          "dólares",
+          "dolares"
+        ]
+      ],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "P6",
+      "tipo": "Extra del proyecto: vigencia",
+      "que_valida": "Con dos tarifarios en el contexto, usa el vigente y advierte que el valor citado es de la versión no vigente.",
+      "pregunta": "En el tarifario que tengo impreso la membresía de la Clásica es S/ 89. ¿Es correcto?",
+      "categoria_filtro": null,
+      "fuentes_esperadas": [
+        "HZ-TC-TAR-2026#comisiones",
+        "HZ-TC-TAR-2025#comisiones"
+      ],
+      "debe_contener": [
+        [
+          "99"
+        ],
+        [
+          "2025.2",
+          "no vigente",
+          "no está vigente",
+          "no esta vigente"
+        ]
+      ],
+      "no_debe_contener": [
+        [
+          "no dispongo",
+          "información suficiente",
+          "informacion suficiente"
+        ]
+      ],
+      "ref_ground_truth": "GT-009"
+    }
+  ]
+}

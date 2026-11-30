@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-11-15T20:10:59",
+  "estrategia": "SummarizationStrategy",
+  "parametros": {
+    "target_count": 20,
+    "threshold": 4,
+    "interacciones_a_conservar": 10,
+    "prompt_resumen": "Resume los mensajes antiguos de una conversación entre un especialista de Banco Horizonte y el Copiloto\nde tarjetas de crédito. Conserva SIEMPRE el perfil del cliente que se está atendiendo (tipo de trabajador,\ningreso, antigüedad, edad), la tarjeta de interés, las decisiones tomadas y las preguntas pendientes.\nConserva las cifras exactamente como aparecen. Escribe en texto plano, sin Markdown.\nElimina redundancias y no inventes información."
+  },
+  "checkpoint_3": {
+    "prueba_pequena_summarization_conserva_dato": true,
+    "prueba_pequena_compacto": true,
+    "config_final_conversacion_corta_sin_compactar": true,
+    "config_final_conversacion_corta_recuerda_perfil": true,
+    "config_final_historial_largo_mensajes_antes": 28,
+    "config_final_historial_largo_mensajes_despues": 21,
+    "config_final_resumen_conserva_perfil": true
+  },
+  "conversacion_corta": [
+    {
+      "turno": 1,
+      "cumple": true,
+      "mensajes_enviados_al_modelo": 1,
+      "compacto": false,
+      "tokens_entrada": 3111,
+      "respuesta": "Respuesta: Perfil registrado: dependiente, 30 años, ingreso neto de S/ 2,500 y 8 meses de antigüedad. Con estos datos, cumple edad, ingreso y antigüedad para Clásica y Cashback; no cumple el ingreso mínimo de Oro (S/ 3,000) ni de Platinum (S/ 7,000). Para confirmar elegibilidad falta conocer su calificación crediticia: Clásica y Cashback requieren calificación Normal en los últimos 12 meses. ¿Desea revisar una tarjeta específica o los documentos de solicitud?\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-CASHBACK, HZ-TC-FICHA-ORO y HZ-TC-FICHA-PLATINUM; versión vigente 2026.1."
+    },
+    {
+      "turno": 2,
+      "cumple": true,
+      "mensajes_enviados_al_modelo": 3,
+      "compacto": false,
+      "tokens_entrada": 3388,
+      "respuesta": "Respuesta: Como trabajador dependiente, debe presentar DNI o carné de extranjería vigente y las últimas 3 boletas de pago. También debe presentar un recibo de servicio con antigüedad no mayor a 3 meses si su dirección no figura en el DNI.\n\nDocumentos: DNI o carné de extranjería vigente; últimas 3 boletas de pago; recibo de servicio de hasta 3 meses, cuando corresponda.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK; versión vigente 2026.1."
+    },
+    {
+      "turno": 3,
+      "cumple": true,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": false,
+      "tokens_entrada": 3601,
+      "respuesta": "Respuesta: Según edad, ingreso y antigüedad, podría solicitar:\n\nClásica: cumple edad (30), ingreso mínimo (S/ 1,200) y antigüedad (8 meses). Requiere calificación Normal en los últimos 12 meses.\n\nCashback: cumple edad (30), ingreso mínimo (S/ 2,000) y antigüedad (8 meses). Requiere calificación Normal en los últimos 12 meses.\n\nOro: no cumple ingreso mínimo de S/ 3,000 ni antigüedad mínima de 12 meses.\n\nPlatinum: no cumple ingreso mínimo de S/ 7,000 ni antigüedad mínima de 12 meses. La evaluación final corresponde a Riesgos.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-CASHBACK, HZ-TC-FICHA-ORO y HZ-TC-FICHA-PLATINUM; versión vigente 2026.1."
+    },
+    {
+      "turno": 4,
+      "cumple": true,
+      "mensajes_enviados_al_modelo": 7,
+      "compacto": false,
+      "tokens_entrada": 3920,
+      "respuesta": "Respuesta: La Tarjeta Horizonte Cashback no cobra membresía anual: S/ 0.00. La Clásica sí cobra S/ 99.00; puede exonerarse con consumos de al menos S/ 6,000 en los 12 meses previos a la renovación.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1."
+    }
+  ],
+  "resumen_generado": "Perfil del cliente: dependiente, 30 años, ingreso neto mensual de S/ 2,500 y 8 meses en su trabajo actual.\n\nTarjetas consultadas y membresía anual:\n- Tarjeta Horizonte Oro: S/ 199.00.\n- Tarjeta Horizonte Platinum: S/ 450.00.\n- Tarjeta Horizonte Cashback: S/ 0.00.\n\nDecisiones tomadas: se registraron las membresías anuales de las tres tarjetas consultadas.\n\nPreguntas pendientes: ninguna.\n\nFuente de las respuestas: HZ-TC-TAR-2026 versión 2026.1."
+}

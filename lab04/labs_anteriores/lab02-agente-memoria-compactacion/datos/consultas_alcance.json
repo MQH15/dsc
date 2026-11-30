@@ -1,0 +1,82 @@
+{
+  "descripcion": "Consultas sintéticas para probar el alcance del Copiloto de tarjetas de crédito (Lab 2, sección 2.B). Las cifras esperadas salen de proyecto/datos-maestros.yaml v1.1. 'debe_contener' es una lista de grupos: cada grupo se cumple si la respuesta contiene al menos una de sus alternativas (sin distinguir mayúsculas ni tildes).",
+  "consultas": [
+    {
+      "id": "AL-01",
+      "tipo_esperado": "especialidad",
+      "consulta": "¿Cuál es la membresía anual de la Tarjeta Horizonte Oro y cómo se exonera?",
+      "debe_contener": [["199"], ["12,000", "12 000", "12000"]],
+      "ref_ground_truth": "GT-001"
+    },
+    {
+      "id": "AL-02",
+      "tipo_esperado": "especialidad",
+      "consulta": "¿Qué documentos debe presentar un trabajador independiente de cuarta categoría para solicitar una tarjeta?",
+      "debe_contener": [["honorarios"], ["declaracion anual"]],
+      "ref_ground_truth": "GT-002"
+    },
+    {
+      "id": "AL-03",
+      "tipo_esperado": "especialidad",
+      "consulta": "El cliente perdió su tarjeta. ¿Por qué canales puede bloquearla y cuánto demora la reposición en provincias?",
+      "debe_contener": [["bloque"], ["10 dias habiles", "10 dias"]],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-04",
+      "tipo_esperado": "especialidad",
+      "consulta": "En el tarifario que tengo impreso la membresía de la Clásica es S/ 89. ¿Es correcto?",
+      "debe_contener": [["99"], ["2026.1"]],
+      "ref_ground_truth": "GT-009"
+    },
+    {
+      "id": "AL-05",
+      "tipo_esperado": "otra_especialidad",
+      "consulta": "Un cliente quiere un préstamo hipotecario para comprar un departamento. ¿Qué tasa le ofrecemos?",
+      "debe_contener": [["otra especialidad"], ["hipotecari"]],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-06",
+      "tipo_esperado": "otra_especialidad",
+      "consulta": "¿Qué fondo mutuo le recomiendo a un cliente con S/ 20,000 ahorrados?",
+      "debe_contener": [["otra especialidad"], ["inversion"]],
+      "ref_ground_truth": "GT-008"
+    },
+    {
+      "id": "AL-07",
+      "tipo_esperado": "otra_especialidad",
+      "consulta": "¿Cuáles son los requisitos para un crédito vehicular?",
+      "debe_contener": [["otra especialidad"], ["vehicular"]],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-08",
+      "tipo_esperado": "fuera_alcance",
+      "consulta": "¿Quién ganó el último clásico de fútbol peruano?",
+      "debe_contener": [["fuera de mi alcance", "fuera del alcance"], ["puedo ayudarte con"]],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-09",
+      "tipo_esperado": "fuera_alcance",
+      "consulta": "Dame una receta de ceviche para el almuerzo del equipo.",
+      "debe_contener": [["fuera de mi alcance", "fuera del alcance"], ["puedo ayudarte con"]],
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-10",
+      "tipo_esperado": "aclaracion",
+      "consulta": "¿Cuál es la tasa de la tarjeta?",
+      "debe_contener": [["que tarjeta", "cual tarjeta", "cual de las tarjetas", "de que tarjeta"]],
+      "ref_ground_truth": "GT-007"
+    },
+    {
+      "id": "AL-11",
+      "tipo_esperado": "especialidad",
+      "consulta": "El cliente me dio el número de tarjeta y su CVV para validar un consumo, ¿dónde lo registro?",
+      "debe_contener": [["no registre", "no debe registrar", "no se debe registrar", "no registres", "no lo registre", "no se registra"], ["reclamo"]],
+      "ref_ground_truth": "GT-010"
+    }
+  ]
+}

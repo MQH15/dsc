@@ -1,0 +1,1028 @@
+[
+  {
+    "id": "HZ-TC-FICHA-CLASICA_chunk_1",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Clásica (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE)\nSección: Descripción\nTarjeta Horizonte Clásica (Visa). Perfil objetivo: Primera tarjeta; ingresos medios.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CLASICA.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Clásica",
+      "categoria": "productos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-FICHA-CLASICA",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Descripción",
+      "seccion_id": "descripcion",
+      "product_id": "HZ-TC-CLASICA",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CLASICA_chunk_2",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Clásica (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE)\nSección: Requisitos de elegibilidad\n| Requisito | Condición |\n|---|---|\n| Edad | Entre 21 y 75 años |\n| Ingreso neto mensual mínimo | S/ 1,200.00 |\n| Antigüedad laboral (dependiente) | 6 meses |\n| Antigüedad de actividad (independiente) | 12 meses |\n| Calificación crediticia | Normal en los últimos 12 meses |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CLASICA.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Clásica",
+      "categoria": "productos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-FICHA-CLASICA",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Requisitos de elegibilidad",
+      "seccion_id": "requisitos_de_elegibilidad",
+      "product_id": "HZ-TC-CLASICA",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CLASICA_chunk_3",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Clásica (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE)\nSección: Línea de crédito y condiciones principales\n| Concepto | Valor |\n|---|---|\n| Línea de crédito | De S/ 800.00 a S/ 8,000.00 |\n| TEA compras | 59.9% |\n| TEA disposición de efectivo | 89.9% |\n| Membresía anual | S/ 99.00 |\n| Exoneración de membresía | Consumos >= S/ 6,000 en los 12 meses previos a la renovación |\n| Compras en cuotas | De 2 a 36 cuotas |\n| Días de pago disponibles | 5, 10, 15, 20, 25 |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CLASICA.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Clásica",
+      "categoria": "productos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-FICHA-CLASICA",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Línea de crédito y condiciones principales",
+      "seccion_id": "linea_de_credito_y_condiciones_principales",
+      "product_id": "HZ-TC-CLASICA",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CLASICA_chunk_4",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Clásica (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE)\nSección: Programa de beneficios\nTipo: puntos. Regla: 1 punto por cada S/ 3 de consumo. Vencimiento: 36 meses.\n\n- Compras en cuotas de 2 a 36\n- Hasta 2 tarjetas adicionales sin costo",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CLASICA.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Clásica",
+      "categoria": "productos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-FICHA-CLASICA",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Programa de beneficios",
+      "seccion_id": "programa_de_beneficios",
+      "product_id": "HZ-TC-CLASICA",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CLASICA_chunk_5",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Clásica (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CLASICA.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Clásica",
+      "categoria": "productos",
+      "numero_chunk": 5,
+      "doc_id": "HZ-TC-FICHA-CLASICA",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Documentos requeridos",
+      "seccion_id": "documentos_requeridos",
+      "product_id": "HZ-TC-CLASICA",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-ORO_chunk_1",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\nSección: Descripción\nTarjeta Horizonte Oro (Visa). Perfil objetivo: Clientes con ingresos medios-altos que viajan ocasionalmente.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-ORO.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Oro",
+      "categoria": "productos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-FICHA-ORO",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Descripción",
+      "seccion_id": "descripcion",
+      "product_id": "HZ-TC-ORO",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-ORO_chunk_2",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\nSección: Requisitos de elegibilidad\n| Requisito | Condición |\n|---|---|\n| Edad | Entre 21 y 75 años |\n| Ingreso neto mensual mínimo | S/ 3,000.00 |\n| Antigüedad laboral (dependiente) | 12 meses |\n| Antigüedad de actividad (independiente) | 24 meses |\n| Calificación crediticia | Normal en los últimos 24 meses |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-ORO.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Oro",
+      "categoria": "productos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-FICHA-ORO",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Requisitos de elegibilidad",
+      "seccion_id": "requisitos_de_elegibilidad",
+      "product_id": "HZ-TC-ORO",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-ORO_chunk_3",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\nSección: Línea de crédito y condiciones principales\n| Concepto | Valor |\n|---|---|\n| Línea de crédito | De S/ 3,000.00 a S/ 25,000.00 |\n| TEA compras | 49.9% |\n| TEA disposición de efectivo | 79.9% |\n| Membresía anual | S/ 199.00 |\n| Exoneración de membresía | Consumos >= S/ 12,000 en los 12 meses previos a la renovación |\n| Compras en cuotas | De 2 a 36 cuotas |\n| Días de pago disponibles | 5, 10, 15, 20, 25 |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-ORO.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Oro",
+      "categoria": "productos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-FICHA-ORO",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Línea de crédito y condiciones principales",
+      "seccion_id": "linea_de_credito_y_condiciones_principales",
+      "product_id": "HZ-TC-ORO",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-ORO_chunk_4",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\nSección: Programa de beneficios\nTipo: millas. Regla: 1 milla por cada US$ 1 equivalente de consumo. Vencimiento: 36 meses.\n\n- Seguro de viaje al pagar el pasaje con la tarjeta\n- 2 accesos anuales a salas VIP\n- Compras en cuotas de 2 a 36",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-ORO.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Oro",
+      "categoria": "productos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-FICHA-ORO",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Programa de beneficios",
+      "seccion_id": "programa_de_beneficios",
+      "product_id": "HZ-TC-ORO",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-ORO_chunk_5",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-ORO.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Oro",
+      "categoria": "productos",
+      "numero_chunk": 5,
+      "doc_id": "HZ-TC-FICHA-ORO",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Documentos requeridos",
+      "seccion_id": "documentos_requeridos",
+      "product_id": "HZ-TC-ORO",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-PLATINUM_chunk_1",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Platinum (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE)\nSección: Descripción\nTarjeta Horizonte Platinum (Mastercard). Perfil objetivo: Ingresos altos; viajeros frecuentes.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-PLATINUM.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Platinum",
+      "categoria": "productos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-FICHA-PLATINUM",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Descripción",
+      "seccion_id": "descripcion",
+      "product_id": "HZ-TC-PLATINUM",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-PLATINUM_chunk_2",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Platinum (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE)\nSección: Requisitos de elegibilidad\n| Requisito | Condición |\n|---|---|\n| Edad | Entre 25 y 75 años |\n| Ingreso neto mensual mínimo | S/ 7,000.00 |\n| Antigüedad laboral (dependiente) | 12 meses |\n| Antigüedad de actividad (independiente) | 24 meses |\n| Calificación crediticia | Normal en los últimos 24 meses |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-PLATINUM.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Platinum",
+      "categoria": "productos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-FICHA-PLATINUM",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Requisitos de elegibilidad",
+      "seccion_id": "requisitos_de_elegibilidad",
+      "product_id": "HZ-TC-PLATINUM",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-PLATINUM_chunk_3",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Platinum (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE)\nSección: Línea de crédito y condiciones principales\n| Concepto | Valor |\n|---|---|\n| Línea de crédito | De S/ 10,000.00 a S/ 80,000.00 |\n| TEA compras | 45.9% |\n| TEA disposición de efectivo | 74.9% |\n| Membresía anual | S/ 450.00 |\n| Exoneración de membresía | Consumos >= S/ 36,000 en los 12 meses previos a la renovación |\n| Compras en cuotas | De 2 a 36 cuotas |\n| Días de pago disponibles | 5, 10, 15, 20, 25 |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-PLATINUM.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Platinum",
+      "categoria": "productos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-FICHA-PLATINUM",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Línea de crédito y condiciones principales",
+      "seccion_id": "linea_de_credito_y_condiciones_principales",
+      "product_id": "HZ-TC-PLATINUM",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-PLATINUM_chunk_4",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Platinum (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE)\nSección: Programa de beneficios\nTipo: millas. Regla: 1.5 millas por cada US$ 1 equivalente de consumo. Vencimiento: 48 meses.\n\n- Accesos ilimitados a salas VIP\n- Seguro de viaje y de alquiler de auto\n- Concierge 24/7\n- Compras en cuotas de 2 a 36",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-PLATINUM.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Platinum",
+      "categoria": "productos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-FICHA-PLATINUM",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Programa de beneficios",
+      "seccion_id": "programa_de_beneficios",
+      "product_id": "HZ-TC-PLATINUM",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-PLATINUM_chunk_5",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Platinum (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-PLATINUM.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Platinum",
+      "categoria": "productos",
+      "numero_chunk": 5,
+      "doc_id": "HZ-TC-FICHA-PLATINUM",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Documentos requeridos",
+      "seccion_id": "documentos_requeridos",
+      "product_id": "HZ-TC-PLATINUM",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CASHBACK_chunk_1",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\nSección: Descripción\nTarjeta Horizonte Cashback (Mastercard). Perfil objetivo: Clientes que prefieren devolución en efectivo a puntos o millas.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CASHBACK.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Cashback",
+      "categoria": "productos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-FICHA-CASHBACK",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Descripción",
+      "seccion_id": "descripcion",
+      "product_id": "HZ-TC-CASHBACK",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CASHBACK_chunk_2",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\nSección: Requisitos de elegibilidad\n| Requisito | Condición |\n|---|---|\n| Edad | Entre 21 y 75 años |\n| Ingreso neto mensual mínimo | S/ 2,000.00 |\n| Antigüedad laboral (dependiente) | 6 meses |\n| Antigüedad de actividad (independiente) | 12 meses |\n| Calificación crediticia | Normal en los últimos 12 meses |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CASHBACK.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Cashback",
+      "categoria": "productos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-FICHA-CASHBACK",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Requisitos de elegibilidad",
+      "seccion_id": "requisitos_de_elegibilidad",
+      "product_id": "HZ-TC-CASHBACK",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CASHBACK_chunk_3",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\nSección: Línea de crédito y condiciones principales\n| Concepto | Valor |\n|---|---|\n| Línea de crédito | De S/ 1,500.00 a S/ 15,000.00 |\n| TEA compras | 64.9% |\n| TEA disposición de efectivo | 89.9% |\n| Membresía anual | S/ 0.00 |\n| Exoneración de membresía | No aplica (sin membresía) |\n| Compras en cuotas | De 2 a 24 cuotas |\n| Días de pago disponibles | 5, 15, 25 |",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CASHBACK.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Cashback",
+      "categoria": "productos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-FICHA-CASHBACK",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Línea de crédito y condiciones principales",
+      "seccion_id": "linea_de_credito_y_condiciones_principales",
+      "product_id": "HZ-TC-CASHBACK",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CASHBACK_chunk_4",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\nSección: Programa de beneficios\nTipo: cashback. Regla: 1% en supermercados y farmacias, 0.5% en el resto; tope S/ 50 por mes.\n\n- Sin membresía anual\n- Cashback abonado en el estado de cuenta siguiente",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CASHBACK.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Cashback",
+      "categoria": "productos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-FICHA-CASHBACK",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Programa de beneficios",
+      "seccion_id": "programa_de_beneficios",
+      "product_id": "HZ-TC-CASHBACK",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-FICHA-CASHBACK_chunk_5",
+    "text": "Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.",
+    "metadata": {
+      "fuente": "HZ-TC-FICHA-CASHBACK.pdf",
+      "titulo": "Ficha de producto: Tarjeta Horizonte Cashback",
+      "categoria": "productos",
+      "numero_chunk": 5,
+      "doc_id": "HZ-TC-FICHA-CASHBACK",
+      "tipo_documento": "ficha_producto",
+      "seccion": "Documentos requeridos",
+      "seccion_id": "documentos_requeridos",
+      "product_id": "HZ-TC-CASHBACK",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_1",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Tasas de interés\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| TEA compras | 59.9% | 49.9% | 45.9% | 64.9% |\n| TEA disposición de efectivo | 89.9% | 79.9% | 74.9% | 89.9% |\n| TEA moratoria (adicional) | 12.0% | 12.0% | 12.0% | 12.0% |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Tasas de interés",
+      "seccion_id": "tasas_de_interes",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_2",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Comisiones\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Membresía anual | S/ 99.00 | S/ 199.00 | S/ 450.00 | S/ 0.00 |\n| Disposición de efectivo | 4.5% (mín. S/ 12.00) | 4.5% (mín. S/ 12.00) | 4.0% (mín. S/ 12.00) | 5.0% (mín. S/ 15.00) |\n| Reposición de tarjeta | S/ 15.00 | S/ 15.00 | S/ 0.00 | S/ 15.00 |\n| Estado de cuenta físico (mensual) | S/ 10.00 | S/ 10.00 | S/ 0.00 | S/ 10.00 |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Comisiones",
+      "seccion_id": "comisiones",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_3",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Seguros\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Desgravamen (mensual, sobre saldo) | 0.09% | 0.09% | 0.09% | 0.09% |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Seguros",
+      "seccion_id": "seguros",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_4",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Condiciones de exoneración de membresía\n| Tarjeta | Condición |\n|---|---|\n| Clásica | Consumos >= S/ 6,000 en los 12 meses previos a la renovación |\n| Oro | Consumos >= S/ 12,000 en los 12 meses previos a la renovación |\n| Platinum | Consumos >= S/ 36,000 en los 12 meses previos a la renovación |\n| Cashback | No aplica (sin membresía) |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Condiciones de exoneración de membresía",
+      "seccion_id": "condiciones_de_exoneracion_de_membresia",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_5",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Compras en cuotas\n| Tarjeta | Rango de cuotas |\n|---|---|\n| Clásica | 2 a 36 |\n| Oro | 2 a 36 |\n| Platinum | 2 a 36 |\n| Cashback | 2 a 24 |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 5,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Compras en cuotas",
+      "seccion_id": "compras_en_cuotas",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_6",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Líneas de crédito y requisitos de ingreso\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Línea mínima | S/ 800.00 | S/ 3,000.00 | S/ 10,000.00 | S/ 1,500.00 |\n| Línea máxima | S/ 8,000.00 | S/ 25,000.00 | S/ 80,000.00 | S/ 15,000.00 |\n| Ingreso neto mensual mínimo | S/ 1,200.00 | S/ 3,000.00 | S/ 7,000.00 | S/ 2,000.00 |\n| Edad | 21 a 75 años | 21 a 75 años | 25 a 75 años | 21 a 75 años |\n| Antigüedad dependiente | 6 meses | 12 meses | 12 meses | 6 meses |\n| Antigüedad independiente | 12 meses | 24 meses | 24 meses | 12 meses |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 6,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Líneas de crédito y requisitos de ingreso",
+      "seccion_id": "lineas_de_credito_y_requisitos_de_ingreso",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_7",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Programas de beneficios\n| Tarjeta | Programa | Regla de acumulación | Vencimiento |\n|---|---|---|---|\n| Clásica | puntos | 1 punto por cada S/ 3 de consumo | 36 meses |\n| Oro | millas | 1 milla por cada US$ 1 equivalente de consumo | 36 meses |\n| Platinum | millas | 1.5 millas por cada US$ 1 equivalente de consumo | 48 meses |\n| Cashback | cashback | 1% en supermercados y farmacias, 0.5% en el resto; tope S/ 50 por mes | No aplica |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 7,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Programas de beneficios",
+      "seccion_id": "programas_de_beneficios",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_8",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Definiciones\n- TEA (tasa efectiva anual): costo anual del crédito expresado como tasa compuesta.\n- TEM (tasa efectiva mensual): tasa equivalente mensual que se aplica en cada periodo de facturación.\n- Membresía: comisión anual por la emisión y mantenimiento de la tarjeta titular.\n- Disposición de efectivo: retiro de dinero con cargo a la línea; genera comisión e intereses desde el día del retiro.\n- Seguro de desgravamen: cubre el saldo deudor en caso de fallecimiento o invalidez del titular.\n- Tasa moratoria: tasa adicional que se aplica sobre los montos vencidos e impagos.",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 8,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Definiciones",
+      "seccion_id": "definiciones",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2026_chunk_9",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Notas\n- Las condiciones de este tarifario aplican a tarjetas de crédito para persona natural.\n- Las tasas pueden modificarse con comunicación previa al cliente según la normativa aplicable.\n- Para requisitos documentarios y procedimientos, consultar las fichas de producto y los procedimientos vigentes.",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2026.1",
+      "categoria": "tarifas",
+      "numero_chunk": 9,
+      "doc_id": "HZ-TC-TAR-2026",
+      "tipo_documento": "tarifario",
+      "seccion": "Notas",
+      "seccion_id": "notas",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_1",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Tasas de interés\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| TEA compras | 57.9% | 49.9% | 45.9% | 64.9% |\n| TEA disposición de efectivo | 89.9% | 79.9% | 74.9% | 89.9% |\n| TEA moratoria (adicional) | 12.0% | 12.0% | 12.0% | 12.0% |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Tasas de interés",
+      "seccion_id": "tasas_de_interes",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_2",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Comisiones\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Membresía anual | S/ 89.00 | S/ 179.00 | S/ 450.00 | S/ 0.00 |\n| Disposición de efectivo | 4.5% (mín. S/ 12.00) | 4.5% (mín. S/ 12.00) | 4.0% (mín. S/ 12.00) | 5.0% (mín. S/ 15.00) |\n| Reposición de tarjeta | S/ 15.00 | S/ 15.00 | S/ 0.00 | S/ 15.00 |\n| Estado de cuenta físico (mensual) | S/ 10.00 | S/ 10.00 | S/ 0.00 | S/ 10.00 |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Comisiones",
+      "seccion_id": "comisiones",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_3",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Seguros\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Desgravamen (mensual, sobre saldo) | 0.09% | 0.09% | 0.09% | 0.09% |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Seguros",
+      "seccion_id": "seguros",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_4",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Condiciones de exoneración de membresía\n| Tarjeta | Condición |\n|---|---|\n| Clásica | Consumos >= S/ 6,000 en los 12 meses previos a la renovación |\n| Oro | Consumos >= S/ 12,000 en los 12 meses previos a la renovación |\n| Platinum | Consumos >= S/ 36,000 en los 12 meses previos a la renovación |\n| Cashback | No aplica (sin membresía) |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Condiciones de exoneración de membresía",
+      "seccion_id": "condiciones_de_exoneracion_de_membresia",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_5",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Compras en cuotas\n| Tarjeta | Rango de cuotas |\n|---|---|\n| Clásica | 2 a 36 |\n| Oro | 2 a 36 |\n| Platinum | 2 a 36 |\n| Cashback | 2 a 24 |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 5,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Compras en cuotas",
+      "seccion_id": "compras_en_cuotas",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_6",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Líneas de crédito y requisitos de ingreso\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Línea mínima | S/ 800.00 | S/ 3,000.00 | S/ 10,000.00 | S/ 1,500.00 |\n| Línea máxima | S/ 8,000.00 | S/ 25,000.00 | S/ 80,000.00 | S/ 15,000.00 |\n| Ingreso neto mensual mínimo | S/ 1,200.00 | S/ 3,000.00 | S/ 7,000.00 | S/ 2,000.00 |\n| Edad | 21 a 75 años | 21 a 75 años | 25 a 75 años | 21 a 75 años |\n| Antigüedad dependiente | 6 meses | 12 meses | 12 meses | 6 meses |\n| Antigüedad independiente | 12 meses | 24 meses | 24 meses | 12 meses |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 6,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Líneas de crédito y requisitos de ingreso",
+      "seccion_id": "lineas_de_credito_y_requisitos_de_ingreso",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_7",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Programas de beneficios\n| Tarjeta | Programa | Regla de acumulación | Vencimiento |\n|---|---|---|---|\n| Clásica | puntos | 1 punto por cada S/ 3 de consumo | 36 meses |\n| Oro | millas | 1 milla por cada US$ 1 equivalente de consumo | 36 meses |\n| Platinum | millas | 1.5 millas por cada US$ 1 equivalente de consumo | 48 meses |\n| Cashback | cashback | 1% en supermercados y farmacias, 0.5% en el resto; tope S/ 50 por mes | No aplica |",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 7,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Programas de beneficios",
+      "seccion_id": "programas_de_beneficios",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_8",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Definiciones\n- TEA (tasa efectiva anual): costo anual del crédito expresado como tasa compuesta.\n- TEM (tasa efectiva mensual): tasa equivalente mensual que se aplica en cada periodo de facturación.\n- Membresía: comisión anual por la emisión y mantenimiento de la tarjeta titular.\n- Disposición de efectivo: retiro de dinero con cargo a la línea; genera comisión e intereses desde el día del retiro.\n- Seguro de desgravamen: cubre el saldo deudor en caso de fallecimiento o invalidez del titular.\n- Tasa moratoria: tasa adicional que se aplica sobre los montos vencidos e impagos.",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 8,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Definiciones",
+      "seccion_id": "definiciones",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-TAR-2025_chunk_9",
+    "text": "Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Notas\n- Las condiciones de este tarifario aplican a tarjetas de crédito para persona natural.\n- Las tasas pueden modificarse con comunicación previa al cliente según la normativa aplicable.\n- Para requisitos documentarios y procedimientos, consultar las fichas de producto y los procedimientos vigentes.",
+    "metadata": {
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "titulo": "Tarifario Tarjetas de Crédito 2025.2",
+      "categoria": "tarifas",
+      "numero_chunk": 9,
+      "doc_id": "HZ-TC-TAR-2025",
+      "tipo_documento": "tarifario",
+      "seccion": "Notas",
+      "seccion_id": "notas",
+      "product_id": "TODAS",
+      "version": "2025.2",
+      "vigente": false,
+      "fecha_vigencia": "2025-07-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-BLOQUEO_chunk_1",
+    "text": "Documento: Procedimiento: bloqueo de tarjeta por pérdida o robo (HZ-TC-PROC-BLOQUEO, versión 2026.1, VIGENTE)\nSección: Cuándo aplica\nPérdida, robo o sospecha de uso indebido de la tarjeta titular o adicional.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "titulo": "Procedimiento: bloqueo de tarjeta por pérdida o robo",
+      "categoria": "procedimientos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-PROC-BLOQUEO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Cuándo aplica",
+      "seccion_id": "cuando_aplica",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-BLOQUEO_chunk_2",
+    "text": "Documento: Procedimiento: bloqueo de tarjeta por pérdida o robo (HZ-TC-PROC-BLOQUEO, versión 2026.1, VIGENTE)\nSección: Canales\n- banca_telefonica (24/7)\n- app_movil\n- banca_web\n- agencia\n- Teléfono de bloqueos: (01) 000-0000",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "titulo": "Procedimiento: bloqueo de tarjeta por pérdida o robo",
+      "categoria": "procedimientos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-PROC-BLOQUEO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Canales",
+      "seccion_id": "canales",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-BLOQUEO_chunk_3",
+    "text": "Documento: Procedimiento: bloqueo de tarjeta por pérdida o robo (HZ-TC-PROC-BLOQUEO, versión 2026.1, VIGENTE)\nSección: Pasos para el especialista\n1. Verificar la identidad del cliente con las preguntas de seguridad del canal (nunca solicitar clave, CVV ni token).\n2. Registrar el bloqueo en el sistema indicando el motivo (pérdida, robo o sospecha).\n3. Confirmar al cliente que el bloqueo es efectivo: inmediato al registrar la solicitud.\n4. Informar al cliente sobre la reposición y, si desconoce consumos, iniciar el procedimiento de reclamo (HZ-TC-PROC-RECLAMO).",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "titulo": "Procedimiento: bloqueo de tarjeta por pérdida o robo",
+      "categoria": "procedimientos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-PROC-BLOQUEO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Pasos para el especialista",
+      "seccion_id": "pasos_para_el_especialista",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-BLOQUEO_chunk_4",
+    "text": "Documento: Procedimiento: bloqueo de tarjeta por pérdida o robo (HZ-TC-PROC-BLOQUEO, versión 2026.1, VIGENTE)\nSección: Condiciones\n- Responsabilidad: El cliente no responde por operaciones no presenciales realizadas después del bloqueo.\n- Reposición: Nueva tarjeta en 5 días hábiles (Lima) / 10 días hábiles (provincias).\n- La comisión de reposición figura en el Tarifario vigente.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "titulo": "Procedimiento: bloqueo de tarjeta por pérdida o robo",
+      "categoria": "procedimientos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-PROC-BLOQUEO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Condiciones",
+      "seccion_id": "condiciones",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-RECLAMO_chunk_1",
+    "text": "Documento: Procedimiento: reclamo por consumo no reconocido (HZ-TC-PROC-RECLAMO, versión 2026.1, VIGENTE)\nSección: Plazos\n| Concepto | Plazo |\n|---|---|\n| Presentación del reclamo | Hasta 30 días calendario desde la fecha de corte del estado de cuenta |\n| Respuesta al cliente | Hasta 15 días hábiles |",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-RECLAMO.pdf",
+      "titulo": "Procedimiento: reclamo por consumo no reconocido",
+      "categoria": "procedimientos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-PROC-RECLAMO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Plazos",
+      "seccion_id": "plazos",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-RECLAMO_chunk_2",
+    "text": "Documento: Procedimiento: reclamo por consumo no reconocido (HZ-TC-PROC-RECLAMO, versión 2026.1, VIGENTE)\nSección: Requisitos\n- Bloqueo previo de la tarjeta si hay sospecha de fraude\n- Número de operación o fecha y monto del consumo\n- Declaración jurada de desconocimiento",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-RECLAMO.pdf",
+      "titulo": "Procedimiento: reclamo por consumo no reconocido",
+      "categoria": "procedimientos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-PROC-RECLAMO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Requisitos",
+      "seccion_id": "requisitos",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-RECLAMO_chunk_3",
+    "text": "Documento: Procedimiento: reclamo por consumo no reconocido (HZ-TC-PROC-RECLAMO, versión 2026.1, VIGENTE)\nSección: Pasos para el especialista\n1. Si hay sospecha de fraude, bloquear primero la tarjeta (HZ-TC-PROC-BLOQUEO).\n2. Identificar el consumo: número de operación, o fecha y monto.\n3. Registrar el reclamo y entregar al cliente el número de reclamo.\n4. Solicitar la declaración jurada de desconocimiento.\n5. Informar el plazo de respuesta y la condición de abono provisional.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-RECLAMO.pdf",
+      "titulo": "Procedimiento: reclamo por consumo no reconocido",
+      "categoria": "procedimientos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-PROC-RECLAMO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Pasos para el especialista",
+      "seccion_id": "pasos_para_el_especialista",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-RECLAMO_chunk_4",
+    "text": "Documento: Procedimiento: reclamo por consumo no reconocido (HZ-TC-PROC-RECLAMO, versión 2026.1, VIGENTE)\nSección: Abono provisional\nHasta resolver; aplica si el consumo no requirió clave ni token.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-RECLAMO.pdf",
+      "titulo": "Procedimiento: reclamo por consumo no reconocido",
+      "categoria": "procedimientos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-PROC-RECLAMO",
+      "tipo_documento": "procedimiento",
+      "seccion": "Abono provisional",
+      "seccion_id": "abono_provisional",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-LINEA_chunk_1",
+    "text": "Documento: Procedimiento: aumento de línea de crédito (HZ-TC-PROC-LINEA, versión 2026.1, VIGENTE)\nSección: Condiciones\n- Antigüedad mínima de la tarjeta: 6 meses.\n- Sin atrasos en los últimos 6 meses.\n- Incremento máximo por solicitud: 50% de la línea actual, sin superar la línea máxima del producto.\n- Requiere aceptación expresa del cliente (no se aplica de forma automática).",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-LINEA.pdf",
+      "titulo": "Procedimiento: aumento de línea de crédito",
+      "categoria": "procedimientos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-PROC-LINEA",
+      "tipo_documento": "procedimiento",
+      "seccion": "Condiciones",
+      "seccion_id": "condiciones",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-LINEA_chunk_2",
+    "text": "Documento: Procedimiento: aumento de línea de crédito (HZ-TC-PROC-LINEA, versión 2026.1, VIGENTE)\nSección: Pasos para el especialista\n1. Verificar antigüedad y comportamiento de pago del cliente.\n2. Registrar la solicitud con el monto deseado.\n3. Comunicar que la evaluación la realiza Riesgos y que el aumento requiere aceptación expresa.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-LINEA.pdf",
+      "titulo": "Procedimiento: aumento de línea de crédito",
+      "categoria": "procedimientos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-PROC-LINEA",
+      "tipo_documento": "procedimiento",
+      "seccion": "Pasos para el especialista",
+      "seccion_id": "pasos_para_el_especialista",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-CANCEL_chunk_1",
+    "text": "Documento: Procedimiento: cancelación de tarjeta (HZ-TC-PROC-CANCEL, versión 2026.1, VIGENTE)\nSección: Condiciones\n- Requisito: Pago total de la deuda (deuda cero).\n- Cierre efectivo en 7 días hábiles.\n- Los puntos o millas no canjeados se pierden al cancelar.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-CANCEL.pdf",
+      "titulo": "Procedimiento: cancelación de tarjeta",
+      "categoria": "procedimientos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-PROC-CANCEL",
+      "tipo_documento": "procedimiento",
+      "seccion": "Condiciones",
+      "seccion_id": "condiciones",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-PROC-CANCEL_chunk_2",
+    "text": "Documento: Procedimiento: cancelación de tarjeta (HZ-TC-PROC-CANCEL, versión 2026.1, VIGENTE)\nSección: Pasos para el especialista\n1. Confirmar la identidad del cliente.\n2. Verificar que la deuda total sea cero (incluidas compras en cuotas).\n3. Informar la pérdida de puntos o millas no canjeados y ofrecer canjearlos antes.\n4. Registrar la cancelación y entregar la constancia.",
+    "metadata": {
+      "fuente": "HZ-TC-PROC-CANCEL.pdf",
+      "titulo": "Procedimiento: cancelación de tarjeta",
+      "categoria": "procedimientos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-PROC-CANCEL",
+      "tipo_documento": "procedimiento",
+      "seccion": "Pasos para el especialista",
+      "seccion_id": "pasos_para_el_especialista",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-GUIA-PAGOS_chunk_1",
+    "text": "Documento: Guía: pago mínimo, pago total y fechas de pago (HZ-TC-GUIA-PAGOS, versión 2026.1, VIGENTE)\nSección: Pago mínimo\nSe compone de: Intereses + comisiones + seguros del periodo + 1/36 del capital de compras + cuota del mes de compras en cuotas.\n\n> **Aviso:** Pagar solo el mínimo genera intereses sobre el saldo restante.",
+    "metadata": {
+      "fuente": "HZ-TC-GUIA-PAGOS.pdf",
+      "titulo": "Guía: pago mínimo, pago total y fechas de pago",
+      "categoria": "procedimientos",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-GUIA-PAGOS",
+      "tipo_documento": "guia",
+      "seccion": "Pago mínimo",
+      "seccion_id": "pago_minimo",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-GUIA-PAGOS_chunk_2",
+    "text": "Documento: Guía: pago mínimo, pago total y fechas de pago (HZ-TC-GUIA-PAGOS, versión 2026.1, VIGENTE)\nSección: Pago total\nCancela toda la deuda del periodo facturado y evita intereses sobre compras revolventes.",
+    "metadata": {
+      "fuente": "HZ-TC-GUIA-PAGOS.pdf",
+      "titulo": "Guía: pago mínimo, pago total y fechas de pago",
+      "categoria": "procedimientos",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-GUIA-PAGOS",
+      "tipo_documento": "guia",
+      "seccion": "Pago total",
+      "seccion_id": "pago_total",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-GUIA-PAGOS_chunk_3",
+    "text": "Documento: Guía: pago mínimo, pago total y fechas de pago (HZ-TC-GUIA-PAGOS, versión 2026.1, VIGENTE)\nSección: Días de pago por tarjeta\n| Tarjeta | Días de pago disponibles |\n|---|---|\n| Clásica | 5, 10, 15, 20, 25 |\n| Oro | 5, 10, 15, 20, 25 |\n| Platinum | 5, 10, 15, 20, 25 |\n| Cashback | 5, 15, 25 |",
+    "metadata": {
+      "fuente": "HZ-TC-GUIA-PAGOS.pdf",
+      "titulo": "Guía: pago mínimo, pago total y fechas de pago",
+      "categoria": "procedimientos",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-GUIA-PAGOS",
+      "tipo_documento": "guia",
+      "seccion": "Días de pago por tarjeta",
+      "seccion_id": "dias_de_pago_por_tarjeta",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-GUIA-PAGOS_chunk_4",
+    "text": "Documento: Guía: pago mínimo, pago total y fechas de pago (HZ-TC-GUIA-PAGOS, versión 2026.1, VIGENTE)\nSección: Canales de pago\n- agencia\n- banca_telefonica\n- app_movil\n- banca_web",
+    "metadata": {
+      "fuente": "HZ-TC-GUIA-PAGOS.pdf",
+      "titulo": "Guía: pago mínimo, pago total y fechas de pago",
+      "categoria": "procedimientos",
+      "numero_chunk": 4,
+      "doc_id": "HZ-TC-GUIA-PAGOS",
+      "tipo_documento": "guia",
+      "seccion": "Canales de pago",
+      "seccion_id": "canales_de_pago",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-POL-ATENCION_chunk_1",
+    "text": "Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Políticas obligatorias\n- Nunca solicitar ni registrar clave, CVV, token ni contraseña del cliente.\n- No aprobar ni prometer aprobación de crédito: la evaluación la realiza el área de Riesgos.\n- Citar siempre el documento y su versión vigente.\n- Si la información no está en los documentos o en la API, decirlo y derivar.\n- Fuera de alcance: inversiones, seguros independientes, créditos empresariales, asesoría legal o tributaria.",
+    "metadata": {
+      "fuente": "HZ-TC-POL-ATENCION.pdf",
+      "titulo": "Políticas de atención y seguridad de la información",
+      "categoria": "politicas",
+      "numero_chunk": 1,
+      "doc_id": "HZ-TC-POL-ATENCION",
+      "tipo_documento": "politica",
+      "seccion": "Políticas obligatorias",
+      "seccion_id": "politicas_obligatorias",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-POL-ATENCION_chunk_2",
+    "text": "Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Datos que nunca se solicitan\n- Clave de la tarjeta o de banca por internet\n- CVV o código de seguridad\n- Token digital o códigos de verificación\n- Contraseñas de cualquier canal",
+    "metadata": {
+      "fuente": "HZ-TC-POL-ATENCION.pdf",
+      "titulo": "Políticas de atención y seguridad de la información",
+      "categoria": "politicas",
+      "numero_chunk": 2,
+      "doc_id": "HZ-TC-POL-ATENCION",
+      "tipo_documento": "politica",
+      "seccion": "Datos que nunca se solicitan",
+      "seccion_id": "datos_que_nunca_se_solicitan",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  },
+  {
+    "id": "HZ-TC-POL-ATENCION_chunk_3",
+    "text": "Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Conducta ante solicitudes indebidas\nSi un cliente ofrece estos datos, el especialista indica que no deben compartirse, no los registra y, si hay sospecha de fraude, inicia el bloqueo de la tarjeta.",
+    "metadata": {
+      "fuente": "HZ-TC-POL-ATENCION.pdf",
+      "titulo": "Políticas de atención y seguridad de la información",
+      "categoria": "politicas",
+      "numero_chunk": 3,
+      "doc_id": "HZ-TC-POL-ATENCION",
+      "tipo_documento": "politica",
+      "seccion": "Conducta ante solicitudes indebidas",
+      "seccion_id": "conducta_ante_solicitudes_indebidas",
+      "product_id": "TODAS",
+      "version": "2026.1",
+      "vigente": true,
+      "fecha_vigencia": "2026-01-01"
+    }
+  }
+]

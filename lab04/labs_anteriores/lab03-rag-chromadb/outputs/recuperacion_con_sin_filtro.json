@@ -1,0 +1,175 @@
+{
+  "fecha": "2026-11-26T14:22:07",
+  "checkpoint_5": {
+    "chunks_almacenados": 57,
+    "todos_los_chunks_almacenados": true,
+    "recupera_sin_filtro": true,
+    "muestra_procedencia": true,
+    "filtro_categoria_respetado": true,
+    "filtro_vigente_respetado": true,
+    "distancia_min_sin_filtro": 0.3341,
+    "distancia_min_con_filtro": 0.3341
+  },
+  "pregunta_categoria": "¿Qué debe hacer el especialista si el cliente reporta el robo de su tarjeta?",
+  "sin_filtro": [
+    {
+      "consulta": "sin filtro",
+      "posición": 1,
+      "id": "HZ-TC-PROC-BLOQUEO_chunk_3",
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "categoria": "procedimientos",
+      "seccion": "Pasos para el especialista",
+      "vigente": true,
+      "distancia": 0.3341,
+      "similitud": 0.6659
+    },
+    {
+      "consulta": "sin filtro",
+      "posición": 2,
+      "id": "HZ-TC-POL-ATENCION_chunk_3",
+      "fuente": "HZ-TC-POL-ATENCION.pdf",
+      "categoria": "politicas",
+      "seccion": "Conducta ante solicitudes indebidas",
+      "vigente": true,
+      "distancia": 0.3566,
+      "similitud": 0.6434
+    },
+    {
+      "consulta": "sin filtro",
+      "posición": 3,
+      "id": "HZ-TC-PROC-RECLAMO_chunk_3",
+      "fuente": "HZ-TC-PROC-RECLAMO.pdf",
+      "categoria": "procedimientos",
+      "seccion": "Pasos para el especialista",
+      "vigente": true,
+      "distancia": 0.4082,
+      "similitud": 0.5918
+    }
+  ],
+  "con_filtro_categoria": [
+    {
+      "consulta": "categoria = procedimientos",
+      "posición": 1,
+      "id": "HZ-TC-PROC-BLOQUEO_chunk_3",
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "categoria": "procedimientos",
+      "seccion": "Pasos para el especialista",
+      "vigente": true,
+      "distancia": 0.3341,
+      "similitud": 0.6659
+    },
+    {
+      "consulta": "categoria = procedimientos",
+      "posición": 2,
+      "id": "HZ-TC-PROC-RECLAMO_chunk_3",
+      "fuente": "HZ-TC-PROC-RECLAMO.pdf",
+      "categoria": "procedimientos",
+      "seccion": "Pasos para el especialista",
+      "vigente": true,
+      "distancia": 0.4082,
+      "similitud": 0.5918
+    },
+    {
+      "consulta": "categoria = procedimientos",
+      "posición": 3,
+      "id": "HZ-TC-PROC-BLOQUEO_chunk_1",
+      "fuente": "HZ-TC-PROC-BLOQUEO.pdf",
+      "categoria": "procedimientos",
+      "seccion": "Cuándo aplica",
+      "vigente": true,
+      "distancia": 0.4314,
+      "similitud": 0.5686
+    }
+  ],
+  "pregunta_vigencia": "¿Cuánto es la membresía anual y la comisión por disposición de efectivo de la Clásica?",
+  "filtro_vigente": [
+    {
+      "consulta": "categoria = tarifas",
+      "posición": 1,
+      "id": "HZ-TC-TAR-2026_chunk_2",
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "categoria": "tarifas",
+      "seccion": "Comisiones",
+      "vigente": true,
+      "distancia": 0.4078,
+      "similitud": 0.5922
+    },
+    {
+      "consulta": "categoria = tarifas",
+      "posición": 2,
+      "id": "HZ-TC-TAR-2025_chunk_2",
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "categoria": "tarifas",
+      "seccion": "Comisiones",
+      "vigente": false,
+      "distancia": 0.4137,
+      "similitud": 0.5863
+    },
+    {
+      "consulta": "categoria = tarifas",
+      "posición": 3,
+      "id": "HZ-TC-TAR-2026_chunk_4",
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "categoria": "tarifas",
+      "seccion": "Condiciones de exoneración de membresía",
+      "vigente": true,
+      "distancia": 0.4665,
+      "similitud": 0.5335
+    },
+    {
+      "consulta": "categoria = tarifas",
+      "posición": 4,
+      "id": "HZ-TC-TAR-2025_chunk_4",
+      "fuente": "HZ-TC-TAR-2025.pdf",
+      "categoria": "tarifas",
+      "seccion": "Condiciones de exoneración de membresía",
+      "vigente": false,
+      "distancia": 0.4686,
+      "similitud": 0.5314
+    },
+    {
+      "consulta": "categoria = tarifas AND vigente = True",
+      "posición": 1,
+      "id": "HZ-TC-TAR-2026_chunk_2",
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "categoria": "tarifas",
+      "seccion": "Comisiones",
+      "vigente": true,
+      "distancia": 0.4078,
+      "similitud": 0.5922
+    },
+    {
+      "consulta": "categoria = tarifas AND vigente = True",
+      "posición": 2,
+      "id": "HZ-TC-TAR-2026_chunk_4",
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "categoria": "tarifas",
+      "seccion": "Condiciones de exoneración de membresía",
+      "vigente": true,
+      "distancia": 0.4665,
+      "similitud": 0.5335
+    },
+    {
+      "consulta": "categoria = tarifas AND vigente = True",
+      "posición": 3,
+      "id": "HZ-TC-TAR-2026_chunk_3",
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "categoria": "tarifas",
+      "seccion": "Seguros",
+      "vigente": true,
+      "distancia": 0.4862,
+      "similitud": 0.5138
+    },
+    {
+      "consulta": "categoria = tarifas AND vigente = True",
+      "posición": 4,
+      "id": "HZ-TC-TAR-2026_chunk_7",
+      "fuente": "HZ-TC-TAR-2026.pdf",
+      "categoria": "tarifas",
+      "seccion": "Programas de beneficios",
+      "vigente": true,
+      "distancia": 0.5164,
+      "similitud": 0.4836
+    }
+  ]
+}

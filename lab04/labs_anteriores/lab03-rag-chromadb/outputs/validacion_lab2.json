@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-11-26T14:21:52",
+  "evidencias": [
+    {
+      "funcionalidad": "System prompt con alcance y restricciones (Checkpoint 2)",
+      "evidencia": "outputs/pruebas_alcance.json",
+      "cumple": true
+    },
+    {
+      "funcionalidad": "Sesión con memoria de corto plazo",
+      "evidencia": "outputs/memoria_sesion.json",
+      "cumple": true
+    },
+    {
+      "funcionalidad": "Compactación implementada y probada (Checkpoint 3)",
+      "evidencia": "outputs/compactacion_config_final.json",
+      "cumple": true
+    },
+    {
+      "funcionalidad": "Prompt v1 versionado",
+      "evidencia": "prompts/copiloto_v1.md",
+      "cumple": true
+    },
+    {
+      "funcionalidad": "Notebook ejecutado sin errores (24 celdas de código)",
+      "evidencia": "01_agente_copiloto_tarjetas.ipynb",
+      "cumple": true
+    },
+    {
+      "funcionalidad": "Notebook ejecutado sin errores (8 celdas de código)",
+      "evidencia": "02_clasificador_intencion.ipynb",
+      "cumple": true
+    }
+  ],
+  "validacion_lab2_ok": true
+}

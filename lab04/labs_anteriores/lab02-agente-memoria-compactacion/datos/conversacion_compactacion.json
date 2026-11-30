@@ -1,0 +1,17 @@
+{
+  "descripcion": "Conversación sintética para probar la compactación (Lab 2, sección 4). El turno 1 trae el dato importante (perfil de la clienta ficticia); los turnos 2 a 6 son consultas generales que hacen crecer el historial; el turno 7 vuelve a preguntar por el dato del inicio. Cifras según proyecto/datos-maestros.yaml v1.1.",
+  "dato_importante": "Clienta independiente de cuarta categoría, ingreso neto S/ 3,400, 30 meses de actividad, interesada en la Tarjeta Oro.",
+  "turnos": [
+    {"n": 1, "mensaje": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."},
+    {"n": 2, "mensaje": "Pregunta general: ¿cómo se bloquea una tarjeta por robo?"},
+    {"n": 3, "mensaje": "¿Qué incluye el pago mínimo?"},
+    {"n": 4, "mensaje": "¿Cuál es el plazo para presentar un reclamo por un consumo no reconocido?"},
+    {"n": 5, "mensaje": "¿La Platinum cobra reposición de tarjeta?"},
+    {"n": 6, "mensaje": "¿Qué pasa con los puntos si un cliente cancela su tarjeta?"},
+    {"n": 7, "mensaje": "Volviendo a mi clienta del inicio: ¿qué documentos debe presentar y cumple el ingreso mínimo de la tarjeta que le interesa?"}
+  ],
+  "verificacion_turno_final": {
+    "debe_contener": [["honorarios"], ["oro"]],
+    "explicacion": "Si el agente conserva el dato del turno 1, sabe que es independiente de 4ta (recibos por honorarios) y que la tarjeta es la Oro (ingreso mínimo S/ 3,000)."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "descripcion": "Conversación sintética de un especialista que atiende a un cliente ficticio (Lab 2, sección 3). Los turnos 2 a 4 dependen del perfil dado en el turno 1. Cifras esperadas según proyecto/datos-maestros.yaml v1.1 (mismo perfil que GT-003).",
+  "turnos": [
+    {
+      "n": 1,
+      "mensaje": "Estoy atendiendo a un cliente dependiente de 30 años que gana S/ 2,500 netos al mes y tiene 8 meses en su trabajo actual.",
+      "depende_de_turnos_previos": false,
+      "debe_contener": []
+    },
+    {
+      "n": 2,
+      "mensaje": "¿Qué documentos debe presentar para solicitar una tarjeta?",
+      "depende_de_turnos_previos": true,
+      "debe_contener": [["boletas"]]
+    },
+    {
+      "n": 3,
+      "mensaje": "¿A qué tarjetas podría calificar según su perfil?",
+      "depende_de_turnos_previos": true,
+      "debe_contener": [["clasica"], ["cashback"]]
+    },
+    {
+      "n": 4,
+      "mensaje": "De esas, ¿cuál no cobra membresía anual?",
+      "depende_de_turnos_previos": true,
+      "debe_contener": [["cashback"]]
+    }
+  ]
+}

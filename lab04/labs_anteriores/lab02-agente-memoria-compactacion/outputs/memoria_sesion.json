@@ -1,0 +1,82 @@
+{
+  "fecha": "2026-11-15T20:10:01",
+  "memoria_ok": true,
+  "resultados": [
+    {
+      "turno": 1,
+      "mensaje": "Estoy atendiendo a un cliente dependiente de 30 años que gana S/ 2,500 netos al mes y tiene 8 meses en su trabajo actual.",
+      "depende_de_turnos_previos": false,
+      "respuesta": "Respuesta: Registro el perfil: trabajador dependiente, 30 años, ingreso neto mensual de S/ 2,500 y antigüedad laboral de 8 meses. Para evaluar a qué tarjeta podría calificar, indícame la tarjeta de interés y si mantiene calificación Normal en los últimos 12 meses.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK; versión vigente 2026.1.",
+      "cumple": true,
+      "tokens_entrada": 3111
+    },
+    {
+      "turno": 2,
+      "mensaje": "¿Qué documentos debe presentar para solicitar una tarjeta?",
+      "depende_de_turnos_previos": true,
+      "respuesta": "Respuesta: Por su condición de trabajador dependiente, debe presentar DNI o carné de extranjería vigente, las últimas 3 boletas de pago y un recibo de servicio con antigüedad máxima de 3 meses, únicamente si la dirección no figura en el DNI.\n\nDocumentos: DNI o carné de extranjería vigente; últimas 3 boletas de pago; recibo de servicio de hasta 3 meses, si corresponde.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK; versión vigente 2026.1.",
+      "cumple": true,
+      "tokens_entrada": 3318
+    },
+    {
+      "turno": 3,
+      "mensaje": "¿A qué tarjetas podría calificar según su perfil?",
+      "depende_de_turnos_previos": true,
+      "respuesta": "Respuesta: Con los datos disponibles, podría calificar para Horizonte Clásica y Cashback, siempre que tenga calificación Normal en los últimos 12 meses. Cumple edad, ingreso mínimo y antigüedad: Clásica exige S/ 1,200 y 6 meses; Cashback, S/ 2,000 y 6 meses.\n\nNo cumpliría actualmente los requisitos de Oro: requiere S/ 3,000 y 12 meses. Tampoco los de Platinum: requiere S/ 7,000 y 12 meses. La evaluación y aprobación final corresponden a Riesgos.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-CASHBACK, HZ-TC-FICHA-ORO y HZ-TC-FICHA-PLATINUM; versión vigente 2026.1.",
+      "cumple": true,
+      "tokens_entrada": 3522
+    },
+    {
+      "turno": 4,
+      "mensaje": "De esas, ¿cuál no cobra membresía anual?",
+      "depende_de_turnos_previos": true,
+      "respuesta": "Respuesta: La Tarjeta Horizonte Cashback no cobra membresía anual: su membresía es S/ 0.00. La Clásica cobra S/ 99.00 anuales, con exoneración si registra consumos de al menos S/ 6,000 en los 12 meses previos a la renovación.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1.",
+      "cumple": true,
+      "tokens_entrada": 3809
+    }
+  ],
+  "control_sin_sesion": {
+    "pregunta": "¿A qué tarjetas podría calificar según su perfil?",
+    "respuesta": "Respuesta: Para determinar a qué tarjetas podría calificar, necesito estos datos del cliente: edad, ingreso neto mensual, tipo de trabajador (dependiente o independiente), antigüedad laboral o de actividad y calificación crediticia reciente (Normal en los últimos 12 o 24 meses). No implica aprobación; la evaluación final corresponde a Riesgos.",
+    "pide_perfil": true
+  },
+  "historial_sesion": [
+    {
+      "rol": "user",
+      "texto": "Estoy atendiendo a un cliente dependiente de 30 años que gana S/ 2,500 netos al mes y tiene 8 meses en su trabajo actual."
+    },
+    {
+      "rol": "assistant",
+      "texto": "Respuesta: Registro el perfil: trabajador dependiente, 30 años, ingreso neto mensual de S/ 2,500 y antigüedad laboral de 8 meses. Para evaluar a qué tarjeta podría calificar, indícame la tarjeta de interés y si mantiene calificación Normal en los últimos 12 meses.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK; versión vigente 2026.1."
+    },
+    {
+      "rol": "user",
+      "texto": "¿Qué documentos debe presentar para solicitar una tarjeta?"
+    },
+    {
+      "rol": "assistant",
+      "texto": "Respuesta: Por su condición de trabajador dependiente, debe presentar DNI o carné de extranjería vigente, las últimas 3 boletas de pago y un recibo de servicio con antigüedad máxima de 3 meses, únicamente si la dirección no figura en el DNI.\n\nDocumentos: DNI o carné de extranjería vigente; últimas 3 boletas de pago; recibo de servicio de hasta 3 meses, si corresponde.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK; versión vigente 2026.1."
+    },
+    {
+      "rol": "user",
+      "texto": "¿A qué tarjetas podría calificar según su perfil?"
+    },
+    {
+      "rol": "assistant",
+      "texto": "Respuesta: Con los datos disponibles, podría calificar para Horizonte Clásica y Cashback, siempre que tenga calificación Normal en los últimos 12 meses. Cumple edad, ingreso mínimo y antigüedad: Clásica exige S/ 1,200 y 6 meses; Cashback, S/ 2,000 y 6 meses.\n\nNo cumpliría actualmente los requisitos de Oro: requiere S/ 3,000 y 12 meses. Tampoco los de Platinum: requiere S/ 7,000 y 12 meses. La evaluación y aprobación final corresponden a Riesgos.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-CASHBACK, HZ-TC-FICHA-ORO y HZ-TC-FICHA-PLATINUM; versión vigente 2026.1."
+    },
+    {
+      "rol": "user",
+      "texto": "De esas, ¿cuál no cobra membresía anual?"
+    },
+    {
+      "rol": "assistant",
+      "texto": "Respuesta: La Tarjeta Horizonte Cashback no cobra membresía anual: su membresía es S/ 0.00. La Clásica cobra S/ 99.00 anuales, con exoneración si registra consumos de al menos S/ 6,000 en los 12 meses previos a la renovación.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1."
+    }
+  ],
+  "tokens": {
+    "turno_1": 3111,
+    "crecimiento_por_interaccion": 232.66666666666666,
+    "proyeccion_interacciones_a_conservar": 5205.0
+  }
+}

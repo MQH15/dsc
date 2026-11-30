@@ -1,0 +1,50 @@
+{
+  "checkpoint_6": true,
+  "consultas": [
+    {
+      "tipo": "documental",
+      "consulta": "¿Qué plazo tiene el cliente para presentar un reclamo por un consumo no reconocido?",
+      "tool_esperada": "buscar_documentos",
+      "tools_usadas": [
+        "buscar_documentos"
+      ],
+      "usa_tool_esperada": true,
+      "cita_fuente": true,
+      "respuesta": "Respuesta: El cliente tiene hasta 30 días calendario desde la fecha de corte del estado de cuenta para presentar el reclamo por consumo no reconocido.\n\nFuente: Procedimiento: reclamo por consumo no reconocido, HZ-TC-PROC-RECLAMO.pdf, versión vigente 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_fs4teL4KJF61daHKhyAiiJJG",
+          "tool": "buscar_documentos",
+          "argumentos": {
+            "categoria": "procedimientos",
+            "pregunta": "¿Cuál es el plazo vigente que tiene el cliente para presentar un reclamo por un consumo no reconocido en una tarjeta de crédito de Banco Horizonte? Indicar procedimiento, documento y versión vigente."
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"3 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.\", \"sugerencias\": [], \"datos\": [{\"id\": \"HZ-TC-PROC-RECLAMO_chunk_3\", \"fuente\": \"HZ-TC-PROC-RECLAMO.pdf\", \"doc_id\": \"HZ-TC-PROC-RECLAMO\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Pasos para el especialista\", \"distancia\": 0.2185, \"texto\": \"Documento: Procedimiento: reclamo por consumo no reconocido (HZ-TC-PROC-RECLAMO, versión 2026.1, VIGENTE)\\nSección: Pasos para el especialista\\n1. Si hay sospecha de fraude, bloquear primero la tarjeta (HZ-TC-PROC-BLOQUEO).\\n2. Identificar el consumo: número de operación, o fecha y monto.\\n3. Registrar el reclamo y entregar al cliente el número de reclamo.\\n4. Solicitar la declaración jurada de desconocimiento.\\n5. Informar el plazo de respuesta y la condición de abono provisional.\"}, {\"id\": \"HZ-TC-PROC-RECLAMO_chunk_1\", \"fuente\": \"HZ-TC-PROC-RECLAMO.pdf\", \"doc_id\": \"HZ-TC-PROC-RECLAMO\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Plazos\", \"distancia\": 0.2344, \"texto\": \"Documento: Procedimiento: reclamo por consumo no reconocido (HZ-TC-PROC-RECLAMO, versió"
+        }
+      ]
+    },
+    {
+      "tipo": "operación simulada",
+      "consulta": "¿Cuánto pagaría al mes por una compra de S/ 2,000 en 6 cuotas con la Tarjeta Oro?",
+      "tool_esperada": "simular_cuotas",
+      "tools_usadas": [
+        "simular_cuotas"
+      ],
+      "usa_tool_esperada": true,
+      "cita_fuente": true,
+      "respuesta": "Respuesta: En una simulación referencial, pagarías 6 cuotas de S/ 374.48 por una compra de S/ 2,000 con la Tarjeta Horizonte Oro. El total sería S/ 2,246.91, incluido un interés simulado de S/ 246.91. No incluye seguro de desgravamen ni otras comisiones. No es una oferta ni aprobación.\n\nFuente: API simulada de productos, HZ-TC-TAR-2026, versión 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_dAdRU8dcHwc3W2ihcLP5uDRo",
+          "tool": "simular_cuotas",
+          "argumentos": {
+            "monto": 2000,
+            "n_cuotas": 6,
+            "product_id": "HZ-TC-ORO"
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"Simulación: 6 cuotas de S/ 374.48.\", \"sugerencias\": [], \"datos\": {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"monto\": 2000.0, \"n_cuotas\": 6, \"tea_compras_pct\": 49.9, \"tem_pct\": 3.4309, \"cuota\": 374.48, \"total\": 2246.91, \"interes\": 246.91, \"nota\": \"No incluye el seguro de desgravamen ni otras comisiones. Resultado SIMULADO con datos ficticios de Banco Horizonte; no es una oferta ni una aprobación.\", \"fuentes\": [\"API simulada de productos\", \"HZ-TC-TAR-2026 (TEA de compras, versión 2026.1)\"]}, \"simulado\": true}"
+        }
+      ]
+    }
+  ]
+}

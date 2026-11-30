@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-11-15T20:09:34",
+  "evidencias": [
+    {
+      "evidencia": "Document Intelligence: JSON listo para indexar",
+      "archivo": "outputs/documentos_para_indexar.json",
+      "existe": true,
+      "elementos": 2
+    },
+    {
+      "evidencia": "Document Intelligence: prebuilt-invoice",
+      "archivo": "outputs/eecc_prebuilt_invoice_raw.json",
+      "existe": true,
+      "elementos": 9
+    },
+    {
+      "evidencia": "Content Safety: resultados por categoría",
+      "archivo": "outputs/content_safety_resultados.json",
+      "existe": true,
+      "elementos": 2
+    },
+    {
+      "evidencia": "Blocklist ctd-tc-blocklist: coincidencias",
+      "archivo": "outputs/blocklist_resultados.json",
+      "existe": true,
+      "elementos": 3
+    },
+    {
+      "evidencia": "Notebook ejecutado: 15/15 celdas, 0 con error",
+      "archivo": "01_document_intelligence_tarjetas.ipynb",
+      "existe": true,
+      "elementos": 0
+    },
+    {
+      "evidencia": "Notebook ejecutado: 11/11 celdas, 0 con error",
+      "archivo": "02_content_safety_blocklist_tarjetas.ipynb",
+      "existe": true,
+      "elementos": 0
+    }
+  ],
+  "errores_401_403_lab1": 0
+}
