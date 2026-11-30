@@ -1,0 +1,14 @@
+{
+  "texto": "Clima simulado en Lima: Nublado. Estación: Primavera. Temperatura: 16 °C. ¿Está soleado?: No. Son datos ficticios, no el clima real.",
+  "tokens_entrada": 326,
+  "tool_calls": [
+    {
+      "call_id": "call_LrmKicVEo154bTAnzGIu4vEw",
+      "tool": "weather_tool",
+      "argumentos": {
+        "ubicacion": "Lima"
+      },
+      "resultado": "Clima simulado en Lima: Nublado. Estación: Primavera. Temperatura: 16 °C. ¿Está soleado?: No. Son datos ficticios, no el clima real."
+    }
+  ]
+}

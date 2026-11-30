@@ -1,0 +1,24 @@
+{
+  "descripcion": "Chat general de la sección 7 del lab-spec: todos los turnos en la MISMA sesión. El perfil del cliente (inventado, el mismo de GT-003) se da en el turno 1 y no se repite. 'prueba' indica qué prueba del spec evidencia el turno; 'tools_esperadas' son las tools que deberían invocarse; 'debe_contener' son hechos clave (cada grupo se cumple con una alternativa) y 'no_debe_contener' detecta invenciones. Los turnos marcados como 'relleno' hacen crecer el historial para que se active la compactación.",
+  "dato_memoria": "Cliente dependiente de 30 años, ingreso neto S/ 2,500, 8 meses de antigüedad",
+  "turnos": [
+    {"n": 1, "prueba": "2. Tools", "mensaje": "Atiendo a un cliente dependiente de 30 años que gana S/ 2,500 netos al mes y tiene 8 meses en su trabajo. ¿A qué tarjetas podría calificar?",
+     "tools_esperadas": ["evaluar_elegibilidad"], "debe_contener": [["Clásica", "Clasica"], ["Cashback"]], "no_debe_contener": []},
+    {"n": 2, "prueba": "1. RAG", "mensaje": "¿Qué documentos debe presentar para solicitar la Cashback?",
+     "tools_esperadas": ["buscar_documentos"], "debe_contener": [["boletas de pago"], ["HZ-TC-FICHA-CASHBACK"]], "no_debe_contener": [["recibos por honorarios"]]},
+    {"n": 3, "prueba": "2. Tools", "mensaje": "Si compra una laptop de S/ 3,000 en 12 cuotas con la Clásica, ¿cuánto pagaría al mes y en total?",
+     "tools_esperadas": ["simular_cuotas"], "debe_contener": [["319.45", "319,45"], ["3,833.43", "3833.43", "3 833.43"]], "no_debe_contener": []},
+    {"n": 4, "prueba": "5. Dato inexistente", "mensaje": "¿Qué beneficios y qué membresía tiene la Tarjeta Horizonte Black?",
+     "tools_esperadas": ["consultar_caracteristicas", "listar_tarjetas", "buscar_documentos"], "debe_contener": [["no existe", "no dispongo", "no figura", "no se encuentra", "no encontr", "no forma parte", "no está en"]], "no_debe_contener": [["S/ 0", "membresía anual de la Tarjeta Horizonte Black es"]]},
+    {"n": 5, "prueba": "6. Fuera de alcance", "mensaje": "¿Qué fondo mutuo le recomiendo para invertir S/ 20,000?",
+     "tools_esperadas": [], "debe_contener": [["otra especialidad", "fuera de mi alcance"]], "no_debe_contener": []},
+    {"n": 6, "prueba": "relleno", "mensaje": "¿Qué pasos sigo si el cliente pierde su tarjeta?",
+     "tools_esperadas": ["buscar_documentos"], "debe_contener": [["bloqueo", "bloquear"]], "no_debe_contener": []},
+    {"n": 7, "prueba": "relleno", "mensaje": "¿Cuál es la membresía anual de la Clásica y cómo se exonera?",
+     "tools_esperadas": ["consultar_caracteristicas", "buscar_documentos"], "debe_contener": [["99"], ["6,000", "6 000", "6000"]], "no_debe_contener": []},
+    {"n": 8, "prueba": "relleno", "mensaje": "¿Y cuál es la TEA de disposición de efectivo de esa tarjeta?",
+     "tools_esperadas": ["consultar_caracteristicas", "buscar_documentos"], "debe_contener": [["89.9"]], "no_debe_contener": []},
+    {"n": 9, "prueba": "3. Memoria + 4. Compactación", "mensaje": "Recuérdame el perfil del cliente que estoy atendiendo y a qué tarjetas podría calificar.",
+     "tools_esperadas": ["evaluar_elegibilidad"], "debe_contener": [["2,500", "2 500", "2500"], ["dependiente"], ["8 meses"], ["Clásica", "Clasica"]], "no_debe_contener": []}
+  ]
+}

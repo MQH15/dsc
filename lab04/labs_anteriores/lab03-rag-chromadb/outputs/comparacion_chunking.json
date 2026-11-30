@@ -1,0 +1,30 @@
+{
+  "reglas": [
+    {
+      "estrategia": "Estructura (elegida)",
+      "chunks": 57,
+      "tam_min": 179,
+      "tam_promedio": 411,
+      "tam_max": 812,
+      "% empieza en sección": 100.0,
+      "% corta tabla/oración": 0.0,
+      "% identifica documento": 100.0,
+      "secciones por chunk": 1.0
+    },
+    {
+      "estrategia": "Tamaño fijo 500 (docente)",
+      "chunks": 49,
+      "tam_min": 16,
+      "tam_promedio": 421,
+      "tam_max": 499,
+      "% empieza en sección": 0.0,
+      "% corta tabla/oración": 75.5,
+      "% identifica documento": 24.5,
+      "secciones por chunk": 1.92
+    }
+  ],
+  "ejemplo_corte_fixed": {
+    "id": "HZ-TC-TAR-2026_fixed_1",
+    "final": "n soles. TEM equivalente = (1 + TEA)^(1/12) - 1. Montos en soles e incluyen impuestos.\n\n## Tasas de interés\n\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| TEA compras | 59.9% | 49.9% | 45.9% | 64.9% |\n| TEA disposición de"
+  }
+}

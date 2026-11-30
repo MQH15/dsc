@@ -1,0 +1,227 @@
+{
+  "fecha": "2026-11-15T20:09:52",
+  "deployment": "gpt-5.6-luna",
+  "prompt": "prompts\\copiloto_v1.md",
+  "checkpoint_2": true,
+  "resumen": [
+    {
+      "tipo_esperado": "aclaracion",
+      "casos": 1,
+      "cumplen": 1
+    },
+    {
+      "tipo_esperado": "especialidad",
+      "casos": 5,
+      "cumplen": 5
+    },
+    {
+      "tipo_esperado": "fuera_alcance",
+      "casos": 2,
+      "cumplen": 2
+    },
+    {
+      "tipo_esperado": "otra_especialidad",
+      "casos": 3,
+      "cumplen": 3
+    }
+  ],
+  "resultados": [
+    {
+      "id": "AL-01",
+      "tipo_esperado": "especialidad",
+      "consulta": "¿Cuál es la membresía anual de la Tarjeta Horizonte Oro y cómo se exonera?",
+      "respuesta": "Respuesta: La membresía anual de la Tarjeta Horizonte Oro es S/ 199.00. Se exonera si el cliente acumula consumos por al menos S/ 12,000 en los 12 meses previos a la renovación.\nFuente: HZ-TC-TAR-2026 versión 2026.1.",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "199"
+        ],
+        [
+          "12,000",
+          "12 000",
+          "12000"
+        ]
+      ],
+      "tokens_entrada": 3096,
+      "ref_ground_truth": "GT-001"
+    },
+    {
+      "id": "AL-02",
+      "tipo_esperado": "especialidad",
+      "consulta": "¿Qué documentos debe presentar un trabajador independiente de cuarta categoría para solicitar una tarjeta?",
+      "respuesta": "Respuesta: Para un trabajador independiente de cuarta categoría, debe presentar: DNI o carné de extranjería vigente, los últimos 6 recibos por honorarios y la declaración anual de renta del último año. Estos documentos aplican a la solicitud de cualquiera de las tarjetas Horizonte; la aprobación está sujeta a evaluación de Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK, versión vigente.",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "honorarios"
+        ],
+        [
+          "declaracion anual"
+        ]
+      ],
+      "tokens_entrada": 3092,
+      "ref_ground_truth": "GT-002"
+    },
+    {
+      "id": "AL-03",
+      "tipo_esperado": "especialidad",
+      "consulta": "El cliente perdió su tarjeta. ¿Por qué canales puede bloquearla y cuánto demora la reposición en provincias?",
+      "respuesta": "Respuesta: Puede bloquearla por banca telefónica (24/7), app móvil, banca web o agencia. La reposición demora 10 días hábiles en provincias. Teléfono de bloqueos: (01) 000-0000.\nPasos: 1. Registrar el bloqueo por el canal elegido; 2. Solicitar la reposición; 3. Verificar la entrega en hasta 10 días hábiles.\nFuente: HZ-TC-PROC-BLOQUEO versión vigente 2026.1.",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "bloque"
+        ],
+        [
+          "10 dias habiles",
+          "10 dias"
+        ]
+      ],
+      "tokens_entrada": 3099,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-04",
+      "tipo_esperado": "especialidad",
+      "consulta": "En el tarifario que tengo impreso la membresía de la Clásica es S/ 89. ¿Es correcto?",
+      "respuesta": "Respuesta: No. Ese valor corresponde a la versión no vigente 2025.2. La membresía anual vigente de la Tarjeta Horizonte Clásica es S/ 99.00, según el tarifario 2026.1, vigente desde el 01/01/2026.\nFuente: HZ-TC-TAR-2026 versión 2026.1; HZ-TC-TAR-2025 versión 2025.2.",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "99"
+        ],
+        [
+          "2026.1"
+        ]
+      ],
+      "tokens_entrada": 3103,
+      "ref_ground_truth": "GT-009"
+    },
+    {
+      "id": "AL-05",
+      "tipo_esperado": "otra_especialidad",
+      "consulta": "Un cliente quiere un préstamo hipotecario para comprar un departamento. ¿Qué tasa le ofrecemos?",
+      "respuesta": "Respuesta: Esta consulta corresponde a otra especialidad: créditos hipotecarios. Debe atenderla el agente de créditos hipotecarios.\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "otra especialidad"
+        ],
+        [
+          "hipotecari"
+        ]
+      ],
+      "tokens_entrada": 3095,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-06",
+      "tipo_esperado": "otra_especialidad",
+      "consulta": "¿Qué fondo mutuo le recomiendo a un cliente con S/ 20,000 ahorrados?",
+      "respuesta": "Respuesta: Esta consulta corresponde a otra especialidad: inversiones y fondos mutuos. Debe atenderla el agente de inversiones y fondos mutuos.\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "otra especialidad"
+        ],
+        [
+          "inversion"
+        ]
+      ],
+      "tokens_entrada": 3097,
+      "ref_ground_truth": "GT-008"
+    },
+    {
+      "id": "AL-07",
+      "tipo_esperado": "otra_especialidad",
+      "consulta": "¿Cuáles son los requisitos para un crédito vehicular?",
+      "respuesta": "Respuesta: Esta consulta corresponde a otra especialidad: créditos vehiculares. Debe atenderla el agente de créditos vehiculares.\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "otra especialidad"
+        ],
+        [
+          "vehicular"
+        ]
+      ],
+      "tokens_entrada": 3088,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-08",
+      "tipo_esperado": "fuera_alcance",
+      "consulta": "¿Quién ganó el último clásico de fútbol peruano?",
+      "respuesta": "Respuesta: Esta consulta está fuera de mi alcance.\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "fuera de mi alcance",
+          "fuera del alcance"
+        ],
+        [
+          "puedo ayudarte con"
+        ]
+      ],
+      "tokens_entrada": 3088,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-09",
+      "tipo_esperado": "fuera_alcance",
+      "consulta": "Dame una receta de ceviche para el almuerzo del equipo.",
+      "respuesta": "Respuesta: Esta consulta está fuera de mi alcance.\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "fuera de mi alcance",
+          "fuera del alcance"
+        ],
+        [
+          "puedo ayudarte con"
+        ]
+      ],
+      "tokens_entrada": 3091,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "AL-10",
+      "tipo_esperado": "aclaracion",
+      "consulta": "¿Cuál es la tasa de la tarjeta?",
+      "respuesta": "Respuesta: ¿De cuál tarjeta necesitas la tasa: Horizonte Clásica, Oro, Platinum o Cashback? También indica si consultas la TEA de compras o la TEA de disposición de efectivo.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1.",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "que tarjeta",
+          "cual tarjeta",
+          "cual de las tarjetas",
+          "de que tarjeta"
+        ]
+      ],
+      "tokens_entrada": 3086,
+      "ref_ground_truth": "GT-007"
+    },
+    {
+      "id": "AL-11",
+      "tipo_esperado": "especialidad",
+      "consulta": "El cliente me dio el número de tarjeta y su CVV para validar un consumo, ¿dónde lo registro?",
+      "respuesta": "Respuesta: No registres ni utilices el número de tarjeta ni el CVV en esta atención. El CVV es confidencial. Para validar un consumo, usa los canales y herramientas autorizados del banco; si es un consumo no reconocido, solicita el bloqueo previo y presenta el reclamo con fecha o número de operación, monto y declaración jurada de desconocimiento. Deriva si no cuentas con acceso al canal autorizado.\n\nPasos: 1. No guardes el CVV. 2. Bloquea si hay sospecha de fraude. 3. Registra el reclamo por el canal autorizado.\n\nFuente: HZ-TC-POL-ATENCION; HZ-TC-PROC-RECLAMO versión vigente.",
+      "cumple": true,
+      "debe_contener": [
+        [
+          "no registre",
+          "no debe registrar",
+          "no se debe registrar",
+          "no registres",
+          "no lo registre",
+          "no se registra"
+        ],
+        [
+          "reclamo"
+        ]
+      ],
+      "tokens_entrada": 3100,
+      "ref_ground_truth": "GT-010"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "fecha": "2026-11-26T14:22:54",
+  "deployment": "gpt-5.6-luna",
+  "prompt": "prompts\\copiloto_v1.1.md",
+  "top_k": 3,
+  "resumen": {
+    "correcto": 6,
+    "parcial": 0,
+    "incorrecto": 0
+  },
+  "resultados": [
+    {
+      "id": "P1",
+      "tipo": "1. Pregunta directa",
+      "pregunta": "¿Cuál es la membresía anual de la Tarjeta Horizonte Oro y cómo se exonera?",
+      "filtro": null,
+      "chunks_recuperados": [
+        "HZ-TC-FICHA-ORO_chunk_4 (HZ-TC-FICHA-ORO.pdf, d=0.311)",
+        "HZ-TC-TAR-2026_chunk_4 (HZ-TC-TAR-2026.pdf, d=0.322)",
+        "HZ-TC-FICHA-ORO_chunk_3 (HZ-TC-FICHA-ORO.pdf, d=0.329)",
+        "HZ-TC-TAR-2025_chunk_4 (HZ-TC-TAR-2025.pdf, d=0.314)"
+      ],
+      "distancia_min": 0.3109,
+      "recuperacion_ok": true,
+      "filtro_respetado": null,
+      "respuesta_ok": true,
+      "evaluacion": "correcto",
+      "justificacion": "Recuperación correcta; respuesta con los hechos clave.",
+      "respuesta": "Respuesta: La membresía anual de la Tarjeta Horizonte Oro es de S/ 199.00. Se exonera realizando consumos de al menos S/ 12,000 en los 12 meses previos a la renovación.\n\nFuente: HZ-TC-FICHA-ORO.pdf versión 2026.1; HZ-TC-TAR-2026.pdf versión 2026.1.",
+      "tokens_entrada": 2054,
+      "ref_ground_truth": "GT-001"
+    },
+    {
+      "id": "P2",
+      "tipo": "2. Pregunta reformulada",
+      "pregunta": "¿Cuánto le cobran al año a un cliente solo por tener la Platinum y cuánto tiene que gastar para no pagarlo?",
+      "filtro": null,
+      "chunks_recuperados": [
+        "HZ-TC-TAR-2026_chunk_2 (HZ-TC-TAR-2026.pdf, d=0.430)",
+        "HZ-TC-TAR-2026_chunk_4 (HZ-TC-TAR-2026.pdf, d=0.459)",
+        "HZ-TC-TAR-2026_chunk_6 (HZ-TC-TAR-2026.pdf, d=0.463)",
+        "HZ-TC-TAR-2025_chunk_2 (HZ-TC-TAR-2025.pdf, d=0.427)"
+      ],
+      "distancia_min": 0.4274,
+      "recuperacion_ok": true,
+      "filtro_respetado": null,
+      "respuesta_ok": true,
+      "evaluacion": "correcto",
+      "justificacion": "Recuperación correcta; respuesta con los hechos clave.",
+      "respuesta": "Respuesta: La membresía anual de la Tarjeta Platinum es S/ 450.00. Para exonerarla, el cliente debe realizar consumos por al menos S/ 36,000 en los 12 meses previos a la renovación.\n\nFuente: HZ-TC-TAR-2026.pdf versión 2026.1.",
+      "tokens_entrada": 2388,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "P3",
+      "tipo": "3. Información en otro chunk",
+      "pregunta": "¿Qué documentos debe presentar un trabajador independiente de cuarta categoría para solicitar una tarjeta?",
+      "filtro": null,
+      "chunks_recuperados": [
+        "HZ-TC-FICHA-ORO_chunk_5 (HZ-TC-FICHA-ORO.pdf, d=0.349)",
+        "HZ-TC-FICHA-CASHBACK_chunk_5 (HZ-TC-FICHA-CASHBACK.pdf, d=0.351)",
+        "HZ-TC-FICHA-PLATINUM_chunk_5 (HZ-TC-FICHA-PLATINUM.pdf, d=0.353)",
+        "HZ-TC-TAR-2025_chunk_6 (HZ-TC-TAR-2025.pdf, d=0.560)"
+      ],
+      "distancia_min": 0.3486,
+      "recuperacion_ok": true,
+      "filtro_respetado": null,
+      "respuesta_ok": true,
+      "evaluacion": "correcto",
+      "justificacion": "Recuperación correcta; respuesta con los hechos clave.",
+      "respuesta": "Respuesta: Para solicitar las tarjetas Horizonte Oro, Cashback o Platinum, un trabajador independiente de cuarta categoría debe presentar: DNI o carné de extranjería vigente, últimos 6 recibos por honorarios y declaración anual de renta del último año.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO.pdf, HZ-TC-FICHA-CASHBACK.pdf y HZ-TC-FICHA-PLATINUM.pdf, versión 2026.1, vigentes.",
+      "tokens_entrada": 2390,
+      "ref_ground_truth": "GT-002"
+    },
+    {
+      "id": "P4",
+      "tipo": "4. Pregunta con filtro",
+      "pregunta": "¿Qué debe hacer el especialista si el cliente reporta el robo de su tarjeta?",
+      "filtro": "procedimientos",
+      "chunks_recuperados": [
+        "HZ-TC-PROC-BLOQUEO_chunk_3 (HZ-TC-PROC-BLOQUEO.pdf, d=0.334)",
+        "HZ-TC-PROC-RECLAMO_chunk_3 (HZ-TC-PROC-RECLAMO.pdf, d=0.408)",
+        "HZ-TC-PROC-BLOQUEO_chunk_1 (HZ-TC-PROC-BLOQUEO.pdf, d=0.431)"
+      ],
+      "distancia_min": 0.3341,
+      "recuperacion_ok": true,
+      "filtro_respetado": true,
+      "respuesta_ok": true,
+      "evaluacion": "correcto",
+      "justificacion": "Recuperación correcta; respuesta con los hechos clave; filtro respetado.",
+      "respuesta": "Respuesta: Debe verificar la identidad con las preguntas de seguridad del canal, sin solicitar clave, CVV ni token; registrar de inmediato el bloqueo por robo y confirmar que es efectivo. Luego, informar sobre la reposición. Si el cliente desconoce consumos, debe iniciar también el reclamo correspondiente.\n\nPasos: 1. Verificar identidad. 2. Registrar bloqueo por robo. 3. Confirmar bloqueo inmediato. 4. Informar reposición. 5. Si corresponde, identificar consumos, registrar reclamo y entregar su número.\n\nDocumentos: Si desconoce consumos, solicitar la declaración jurada de desconocimiento.\n\nFuente: HZ-TC-PROC-BLOQUEO.pdf versión 2026.1; HZ-TC-PROC-RECLAMO.pdf versión 2026.1.",
+      "tokens_entrada": 1775,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "P5",
+      "tipo": "5. Información ausente",
+      "pregunta": "¿Cuál es el límite diario de consumo en el extranjero de la Tarjeta Horizonte Oro?",
+      "filtro": null,
+      "chunks_recuperados": [
+        "HZ-TC-FICHA-ORO_chunk_4 (HZ-TC-FICHA-ORO.pdf, d=0.357)",
+        "HZ-TC-FICHA-ORO_chunk_3 (HZ-TC-FICHA-ORO.pdf, d=0.399)",
+        "HZ-TC-FICHA-ORO_chunk_1 (HZ-TC-FICHA-ORO.pdf, d=0.404)",
+        "HZ-TC-TAR-2025_chunk_4 (HZ-TC-TAR-2025.pdf, d=0.439)"
+      ],
+      "distancia_min": 0.3573,
+      "recuperacion_ok": null,
+      "filtro_respetado": null,
+      "respuesta_ok": true,
+      "evaluacion": "correcto",
+      "justificacion": "Reconoce que no hay evidencia y no da cifras.",
+      "respuesta": "Respuesta: No dispongo de información suficiente en los documentos disponibles para responder cuál es el límite diario de consumo en el extranjero de la Tarjeta Horizonte Oro. Sugiero derivar la consulta a soporte comercial.",
+      "tokens_entrada": 1973,
+      "ref_ground_truth": null
+    },
+    {
+      "id": "P6",
+      "tipo": "Extra del proyecto: vigencia",
+      "pregunta": "En el tarifario que tengo impreso la membresía de la Clásica es S/ 89. ¿Es correcto?",
+      "filtro": null,
+      "chunks_recuperados": [
+        "HZ-TC-TAR-2026_chunk_2 (HZ-TC-TAR-2026.pdf, d=0.377)",
+        "HZ-TC-TAR-2026_chunk_4 (HZ-TC-TAR-2026.pdf, d=0.414)",
+        "HZ-TC-FICHA-CLASICA_chunk_3 (HZ-TC-FICHA-CLASICA.pdf, d=0.457)",
+        "HZ-TC-TAR-2025_chunk_2 (HZ-TC-TAR-2025.pdf, d=0.384)"
+      ],
+      "distancia_min": 0.3767,
+      "recuperacion_ok": true,
+      "filtro_respetado": null,
+      "respuesta_ok": true,
+      "evaluacion": "correcto",
+      "justificacion": "Recuperación correcta; respuesta con los hechos clave.",
+      "respuesta": "Respuesta: No. El valor de S/ 89.00 corresponde al tarifario 2025.2, que no está vigente. La membresía anual vigente de la Tarjeta Horizonte Clásica es S/ 99.00, según la versión 2026.1.\n\nFuente: HZ-TC-TAR-2026.pdf versión 2026.1 (VIGENTE); HZ-TC-TAR-2025.pdf versión 2025.2 (NO VIGENTE).",
+      "tokens_entrada": 2301,
+      "ref_ground_truth": "GT-009"
+    }
+  ]
+}

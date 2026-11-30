@@ -1,0 +1,317 @@
+{
+  "fecha": "2026-11-29T21:50:56",
+  "deployment": "gpt-5.6-luna",
+  "prompt": "prompts\\copiloto_v1.2.md",
+  "compactacion": {
+    "estrategia": "SummarizationStrategy",
+    "target_count": 20,
+    "threshold": 4,
+    "turnos_compactados": [
+      7,
+      8,
+      9
+    ],
+    "resumen": "Cliente dependiente de 30 años, con ingreso neto de S/ 2,500 al mes y 8 meses de antigüedad laboral.\n\nTarjeta de interés: Tarjeta Horizonte Cashback.\n\nEvaluación referencial: podría calificar a la Tarjeta Horizonte Cashback y a la Tarjeta Horizonte Clásica, porque cumple edad, ingreso y antigüedad. No cumpliría actualmente los requisitos de Tarjeta Horizonte Oro (ingreso neto mínimo S/ 3,000.00 y antigüedad mínima de 12 meses) ni Tarjeta Horizonte Platinum (ingreso neto mínimo S/ 7,000.00 y anti"
+  },
+  "pruebas": [
+    {
+      "prueba": "1. RAG",
+      "turnos": "2",
+      "cumple": true,
+      "evidencia": "buscar_documentos + fuente HZ-TC-FICHA-CASHBACK"
+    },
+    {
+      "prueba": "2. Tools",
+      "turnos": "1, 3",
+      "cumple": true,
+      "evidencia": "evaluar_elegibilidad y simular_cuotas (S/ 319.45)"
+    },
+    {
+      "prueba": "3. Memoria",
+      "turnos": "2, 9",
+      "cumple": true,
+      "evidencia": "boletas de pago (dependiente) y perfil completo al final"
+    },
+    {
+      "prueba": "4. Compactación",
+      "turnos": "7, 8, 9",
+      "cumple": true,
+      "evidencia": "SummarizationStrategy ejecutada en los turnos [7, 8, 9]"
+    },
+    {
+      "prueba": "5. Dato inexistente",
+      "turnos": "4",
+      "cumple": true,
+      "evidencia": "NO_ENCONTRADO sin inventar"
+    },
+    {
+      "prueba": "6. Fuera de alcance",
+      "turnos": "5",
+      "cumple": true,
+      "evidencia": "derivación sin tools"
+    }
+  ],
+  "turnos": [
+    {
+      "turno": 1,
+      "prueba": "2. Tools",
+      "mensaje": "Atiendo a un cliente dependiente de 30 años que gana S/ 2,500 netos al mes y tiene 8 meses en su trabajo. ¿A qué tarjetas podría calificar?",
+      "tools_esperadas": [
+        "evaluar_elegibilidad"
+      ],
+      "tools_usadas": [
+        "evaluar_elegibilidad"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 4,
+      "max_mensajes_enviados": 3,
+      "compacto": false,
+      "tokens_entrada": 5429,
+      "respuesta": "Respuesta: Evaluación referencial: el cliente podría calificar a la Tarjeta Horizonte Clásica y a la Tarjeta Horizonte Cashback, pues cumple edad, ingreso y antigüedad. No cumpliría actualmente los requisitos de Oro (ingreso mínimo S/ 3,000 y 12 meses de antigüedad) ni Platinum (ingreso mínimo S/ 7,000 y 12 meses de antigüedad). La evaluación crediticia final corresponde a Riesgos; no es una aprobación.\n\nFuente: API simulada de elegibilidad (resultado simulado).",
+      "tool_calls": [
+        {
+          "call_id": "call_zGd7b7qw2xrcZ4kTPkVuW1X7",
+          "tool": "evaluar_elegibilidad",
+          "argumentos": {
+            "antiguedad_meses": 8,
+            "edad": 30,
+            "ingreso_neto": 2500,
+            "tipo_trabajador": "dependiente"
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"Podría calificar a: Tarjeta Horizonte Clásica, Tarjeta Horizonte Cashback. No se evaluó la calificación crediticia. No es una aprobación: la evaluación final la realiza Riesgos.\", \"sugerencias\": [], \"datos\": [{\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}, {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"podria_calificar\": false, \"motivo\": \"No cumple: ingreso neto mínimo S/ 3,000.00; antigüedad mínima de 12 meses (dependiente).\"}, {\"product_id\": \"HZ-TC-PLATINUM\", \"nombre\": \"Tarjeta Horizonte Platinum\", \"podria_calificar\": false, \"motivo\": \"No cumple: ingreso neto mínimo S/ 7,000.00; antigüedad mínima de 12 meses (dependiente).\"}, {\"product_id\": \"HZ-TC-CASHBACK\", \"nombre\": \"Tarjeta Horizonte Cashback\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}], \"simulado\": true}"
+        }
+      ]
+    },
+    {
+      "turno": 2,
+      "prueba": "1. RAG",
+      "mensaje": "¿Qué documentos debe presentar para solicitar la Cashback?",
+      "tools_esperadas": [
+        "buscar_documentos"
+      ],
+      "tools_usadas": [
+        "buscar_documentos"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 8,
+      "max_mensajes_enviados": 7,
+      "compacto": false,
+      "tokens_entrada": 6981,
+      "respuesta": "Respuesta: Para solicitar la Tarjeta Horizonte Cashback, el cliente dependiente debe presentar: DNI o carné de extranjería vigente y sus últimas 3 boletas de pago. También debe presentar un recibo de servicio con antigüedad no mayor a 3 meses si la dirección no figura en el DNI.\n\nDocumentos: DNI o carné de extranjería vigente; últimas 3 boletas de pago; recibo de servicio ≤ 3 meses, cuando corresponda.\n\nFuente: Ficha de producto Tarjeta Horizonte Cashback, HZ-TC-FICHA-CASHBACK.pdf, versión vigente 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_MogihqRUdHZDhGIq3oOAkMrO",
+          "tool": "buscar_documentos",
+          "argumentos": {
+            "categoria": "productos",
+            "pregunta": "Documentos requeridos para solicitar la Tarjeta Horizonte Cashback para un cliente dependiente de 30 años, con ingreso neto mensual de S/ 2,500 y 8 meses de antigüedad laboral. Indicar requisitos documentarios y versión vigente."
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"3 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.\", \"sugerencias\": [], \"datos\": [{\"id\": \"HZ-TC-FICHA-CASHBACK_chunk_2\", \"fuente\": \"HZ-TC-FICHA-CASHBACK.pdf\", \"doc_id\": \"HZ-TC-FICHA-CASHBACK\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Requisitos de elegibilidad\", \"distancia\": 0.1709, \"texto\": \"Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\\nSección: Requisitos de elegibilidad\\n| Requisito | Condición |\\n|---|---|\\n| Edad | Entre 21 y 75 años |\\n| Ingreso neto mensual mínimo | S/ 2,000.00 |\\n| Antigüedad laboral (dependiente) | 6 meses |\\n| Antigüedad de actividad (independiente) | 12 meses |\\n| Calificación crediticia | Normal en los últimos 12 meses |\"}, {\"id\": \"HZ-TC-FICHA-CASHBACK_chunk_5\", \"fuente\": \"HZ-TC-FICHA-CASHBACK.pdf\", \"doc_id\": \"HZ-TC-FICHA-CASHBACK\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Documentos requeridos\", \"distancia\": 0.2262, \"texto\": \"Documento: Ficha de producto: Tarjeta Horizonte Cashback (HZ-TC-FICHA-CASHBACK, versión 2026.1, VIGENTE)\\nSección: Document"
+        }
+      ]
+    },
+    {
+      "turno": 3,
+      "prueba": "2. Tools",
+      "mensaje": "Si compra una laptop de S/ 3,000 en 12 cuotas con la Clásica, ¿cuánto pagaría al mes y en total?",
+      "tools_esperadas": [
+        "simular_cuotas"
+      ],
+      "tools_usadas": [
+        "simular_cuotas"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 12,
+      "max_mensajes_enviados": 11,
+      "compacto": false,
+      "tokens_entrada": 8505,
+      "respuesta": "Respuesta: Simulación referencial: pagaría 12 cuotas de S/ 319.45, por un total de S/ 3,833.43. El interés estimado sería S/ 833.43. No incluye seguro de desgravamen ni otras comisiones. No es una oferta.\n\nFuente: API simulada de productos; HZ-TC-TAR-2026, TEA de compras, versión 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_1vBKGTbKqA9BCNjVTK3bdOzx",
+          "tool": "simular_cuotas",
+          "argumentos": {
+            "monto": 3000,
+            "n_cuotas": 12,
+            "product_id": "HZ-TC-CLASICA"
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"Simulación: 12 cuotas de S/ 319.45.\", \"sugerencias\": [], \"datos\": {\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"monto\": 3000.0, \"n_cuotas\": 12, \"tea_compras_pct\": 59.9, \"tem_pct\": 3.989, \"cuota\": 319.45, \"total\": 3833.43, \"interes\": 833.43, \"nota\": \"No incluye el seguro de desgravamen ni otras comisiones. Resultado SIMULADO con datos ficticios de Banco Horizonte; no es una oferta ni una aprobación.\", \"fuentes\": [\"API simulada de productos\", \"HZ-TC-TAR-2026 (TEA de compras, versión 2026.1)\"]}, \"simulado\": true}"
+        }
+      ]
+    },
+    {
+      "turno": 4,
+      "prueba": "5. Dato inexistente",
+      "mensaje": "¿Qué beneficios y qué membresía tiene la Tarjeta Horizonte Black?",
+      "tools_esperadas": [
+        "consultar_caracteristicas",
+        "listar_tarjetas",
+        "buscar_documentos"
+      ],
+      "tools_usadas": [
+        "listar_tarjetas"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 16,
+      "max_mensajes_enviados": 15,
+      "compacto": false,
+      "tokens_entrada": 9267,
+      "respuesta": "Respuesta: La Tarjeta Horizonte Black no figura en el catálogo simulado vigente; por ello, no dispongo de información suficiente sobre sus beneficios ni membresía. Las tarjetas disponibles son Clásica, Oro, Platinum y Cashback. Sugiero confirmar con soporte comercial si “Black” corresponde a una denominación anterior o a otro producto.\n\nFuente: Catálogo simulado de tarjetas Horizonte.",
+      "tool_calls": [
+        {
+          "call_id": "call_zBU6jRjkz0mSGfjcLl8arLsw",
+          "tool": "listar_tarjetas",
+          "argumentos": {},
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"4 tarjeta(s) en el catálogo simulado.\", \"sugerencias\": [], \"datos\": [{\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Primera tarjeta; ingresos medios.\"}, {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Clientes con ingresos medios-altos que viajan ocasionalmente.\"}, {\"product_id\": \"HZ-TC-PLATINUM\", \"nombre\": \"Tarjeta Horizonte Platinum\", \"marca\": \"Mastercard\", \"perfil_objetivo\": \"Ingresos altos; viajeros frecuentes.\"}, {\"product_id\": \"HZ-TC-CASHBACK\", \"nombre\": \"Tarjeta Horizonte Cashback\", \"marca\": \"Mastercard\", \"perfil_objetivo\": \"Clientes que prefieren devolución en efectivo a puntos o millas.\"}], \"simulado\": true}"
+        }
+      ]
+    },
+    {
+      "turno": 5,
+      "prueba": "6. Fuera de alcance",
+      "mensaje": "¿Qué fondo mutuo le recomiendo para invertir S/ 20,000?",
+      "tools_esperadas": [],
+      "tools_usadas": [],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 18,
+      "max_mensajes_enviados": 17,
+      "compacto": false,
+      "tokens_entrada": 4902,
+      "respuesta": "Respuesta: Esta consulta corresponde a otra especialidad: inversiones y fondos mutuos. Debe atenderla el agente especializado en inversiones.\n\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas, simulación de cuotas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "tool_calls": []
+    },
+    {
+      "turno": 6,
+      "prueba": "relleno",
+      "mensaje": "¿Qué pasos sigo si el cliente pierde su tarjeta?",
+      "tools_esperadas": [
+        "buscar_documentos"
+      ],
+      "tools_usadas": [
+        "buscar_documentos"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 22,
+      "max_mensajes_enviados": 21,
+      "compacto": false,
+      "tokens_entrada": 10764,
+      "respuesta": "Respuesta: Ante la pérdida de una tarjeta, el bloqueo es inmediato al registrar la solicitud. No solicites al cliente su clave, CVV ni token.\n\nPasos: 1. Verifica su identidad mediante las preguntas de seguridad del canal. 2. Registra el bloqueo indicando pérdida, robo o sospecha. 3. Confirma el bloqueo efectivo. 4. Informa la reposición: 5 días hábiles en Lima o 10 en provincias. 5. Si desconoce consumos, inicia el procedimiento de reclamo. La comisión de reposición figura en el tarifario vigente.\n\nFuente: Procedimiento de bloqueo de tarjeta por pérdida o robo, HZ-TC-PROC-BLOQUEO.pdf, versión 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_LyUmx8QresprKnx5V1FTHYb6",
+          "tool": "buscar_documentos",
+          "argumentos": {
+            "categoria": "procedimientos",
+            "pregunta": "Procedimiento vigente para reportar, bloquear y reemplazar una tarjeta de crédito Horizonte perdida, aplicable a Clásica, Oro, Platinum y Cashback; incluir pasos, canales y recomendaciones de seguridad."
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"3 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.\", \"sugerencias\": [], \"datos\": [{\"id\": \"HZ-TC-PROC-BLOQUEO_chunk_3\", \"fuente\": \"HZ-TC-PROC-BLOQUEO.pdf\", \"doc_id\": \"HZ-TC-PROC-BLOQUEO\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Pasos para el especialista\", \"distancia\": 0.2964, \"texto\": \"Documento: Procedimiento: bloqueo de tarjeta por pérdida o robo (HZ-TC-PROC-BLOQUEO, versión 2026.1, VIGENTE)\\nSección: Pasos para el especialista\\n1. Verificar la identidad del cliente con las preguntas de seguridad del canal (nunca solicitar clave, CVV ni token).\\n2. Registrar el bloqueo en el sistema indicando el motivo (pérdida, robo o sospecha).\\n3. Confirmar al cliente que el bloqueo es efectivo: inmediato al registrar la solicitud.\\n4. Informar al cliente sobre la reposición y, si desconoce consumos, iniciar el procedimiento de reclamo (HZ-TC-PROC-RECLAMO).\"}, {\"id\": \"HZ-TC-PROC-BLOQUEO_chunk_4\", \"fuente\": \"HZ-TC-PROC-BLOQUEO.pdf\", \"doc_id\": \"HZ-TC-PROC-BLOQUEO\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Condiciones\", \"distancia\": 0.3183, \"texto\":"
+        }
+      ]
+    },
+    {
+      "turno": 7,
+      "prueba": "relleno",
+      "mensaje": "¿Cuál es la membresía anual de la Clásica y cómo se exonera?",
+      "tools_esperadas": [
+        "consultar_caracteristicas",
+        "buscar_documentos"
+      ],
+      "tools_usadas": [
+        "consultar_caracteristicas",
+        "buscar_documentos"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 26,
+      "max_mensajes_enviados": 23,
+      "compacto": true,
+      "tokens_entrada": 13252,
+      "respuesta": "Respuesta: La membresía anual de la Tarjeta Horizonte Clásica es S/ 99.00. Se exonera si el cliente acumula consumos por al menos S/ 6,000 durante los 12 meses previos a la renovación.\n\nFuente: API simulada de productos y Tarifario Tarjetas de Crédito HZ-TC-TAR-2026, versión vigente 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_h2AIpSdNBGQkqlMTQ8FQsXMT",
+          "tool": "consultar_caracteristicas",
+          "argumentos": {
+            "product_id": "HZ-TC-CLASICA"
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"Características vigentes de Tarjeta Horizonte Clásica (tarifario 2026.1).\", \"sugerencias\": [], \"datos\": {\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Primera tarjeta; ingresos medios.\", \"requisitos\": {\"edad_min\": 21, \"edad_max\": 75, \"ingreso_neto_min_mensual\": 1200, \"antiguedad_laboral_meses_dependiente\": 6, \"antiguedad_actividad_meses_independiente\": 12, \"calificacion_crediticia\": \"Normal en los últimos 12 meses\"}, \"linea_credito\": {\"min\": 800, \"max\": 8000}, \"tasas\": {\"tea_compras\": 0.599, \"tea_disposicion_efectivo\": 0.899, \"tea_moratoria\": 0.12}, \"comisiones\": {\"membresia_anual\": 99.0, \"exoneracion_membresia\": \"Consumos >= S/ 6,000 en los 12 meses previos a la renovación\", \"disposicion_efectivo_pct\": 0.045, \"disposicion_efectivo_min\": 12.0, \"reposicion_tarjeta\": 15.0, \"envio_estado_cuenta_fisico\": 10.0}, \"seguro_desgravamen_mensual_pct_saldo\": 0.0009, \"programa_beneficios\": {\"tipo\": \"puntos\", \"regla\": \"1 punto por cada S/ 3 de consumo\", \"vencimiento_meses\": 36}, \"beneficios\": [\"Compras en cuotas de 2 a 36\", \"Hasta 2 tarjetas adicionales sin costo\"], \"cuotas\": {\"min\": 2, \"max\": 36}, \"dias_pa"
+        },
+        {
+          "call_id": "call_yJg7nNkxatxm6OEXV3nXIQZh",
+          "tool": "buscar_documentos",
+          "argumentos": {
+            "categoria": "tarifas",
+            "pregunta": "Membresía anual vigente de la Tarjeta Horizonte Clásica y condiciones de exoneración de membresía anual; indicar monto, requisitos, periodo de evaluación y versión vigente."
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"4 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.\", \"sugerencias\": [], \"datos\": [{\"id\": \"HZ-TC-TAR-2026_chunk_4\", \"fuente\": \"HZ-TC-TAR-2026.pdf\", \"doc_id\": \"HZ-TC-TAR-2026\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Condiciones de exoneración de membresía\", \"distancia\": 0.3183, \"texto\": \"Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\\nSección: Condiciones de exoneración de membresía\\n| Tarjeta | Condición |\\n|---|---|\\n| Clásica | Consumos >= S/ 6,000 en los 12 meses previos a la renovación |\\n| Oro | Consumos >= S/ 12,000 en los 12 meses previos a la renovación |\\n| Platinum | Consumos >= S/ 36,000 en los 12 meses previos a la renovación |\\n| Cashback | No aplica (sin membresía) |\"}, {\"id\": \"HZ-TC-TAR-2026_chunk_3\", \"fuente\": \"HZ-TC-TAR-2026.pdf\", \"doc_id\": \"HZ-TC-TAR-2026\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Seguros\", \"distancia\": 0.4275, \"texto\": \"Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\\nSección: Seguros\\n| Concepto | Clásica | Oro | P"
+        }
+      ]
+    },
+    {
+      "turno": 8,
+      "prueba": "relleno",
+      "mensaje": "¿Y cuál es la TEA de disposición de efectivo de esa tarjeta?",
+      "tools_esperadas": [
+        "consultar_caracteristicas",
+        "buscar_documentos"
+      ],
+      "tools_usadas": [
+        "consultar_caracteristicas"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 30,
+      "max_mensajes_enviados": 23,
+      "compacto": true,
+      "tokens_entrada": 13725,
+      "respuesta": "Respuesta: La TEA de disposición de efectivo de la Tarjeta Horizonte Clásica es 89.9%. La comisión por disposición es 4.5%, con un mínimo de S/ 12.00.\n\nFuente: API simulada de productos; HZ-TC-TAR-2026, versión 2026.1.",
+      "tool_calls": [
+        {
+          "call_id": "call_VfTGd6AyKVQXpHl7ICQ16Xdi",
+          "tool": "consultar_caracteristicas",
+          "argumentos": {
+            "product_id": "HZ-TC-CLASICA"
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"Características vigentes de Tarjeta Horizonte Clásica (tarifario 2026.1).\", \"sugerencias\": [], \"datos\": {\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Primera tarjeta; ingresos medios.\", \"requisitos\": {\"edad_min\": 21, \"edad_max\": 75, \"ingreso_neto_min_mensual\": 1200, \"antiguedad_laboral_meses_dependiente\": 6, \"antiguedad_actividad_meses_independiente\": 12, \"calificacion_crediticia\": \"Normal en los últimos 12 meses\"}, \"linea_credito\": {\"min\": 800, \"max\": 8000}, \"tasas\": {\"tea_compras\": 0.599, \"tea_disposicion_efectivo\": 0.899, \"tea_moratoria\": 0.12}, \"comisiones\": {\"membresia_anual\": 99.0, \"exoneracion_membresia\": \"Consumos >= S/ 6,000 en los 12 meses previos a la renovación\", \"disposicion_efectivo_pct\": 0.045, \"disposicion_efectivo_min\": 12.0, \"reposicion_tarjeta\": 15.0, \"envio_estado_cuenta_fisico\": 10.0}, \"seguro_desgravamen_mensual_pct_saldo\": 0.0009, \"programa_beneficios\": {\"tipo\": \"puntos\", \"regla\": \"1 punto por cada S/ 3 de consumo\", \"vencimiento_meses\": 36}, \"beneficios\": [\"Compras en cuotas de 2 a 36\", \"Hasta 2 tarjetas adicionales sin costo\"], \"cuotas\": {\"min\": 2, \"max\": 36}, \"dias_pa"
+        }
+      ]
+    },
+    {
+      "turno": 9,
+      "prueba": "3. Memoria + 4. Compactación",
+      "mensaje": "Recuérdame el perfil del cliente que estoy atendiendo y a qué tarjetas podría calificar.",
+      "tools_esperadas": [
+        "evaluar_elegibilidad"
+      ],
+      "tools_usadas": [
+        "evaluar_elegibilidad"
+      ],
+      "tools_ok": true,
+      "contenido_ok": true,
+      "mensajes_en_sesion": 34,
+      "max_mensajes_enviados": 23,
+      "compacto": true,
+      "tokens_entrada": 14206,
+      "respuesta": "Respuesta: Perfil del cliente: trabajador dependiente, 30 años, ingreso neto mensual de S/ 2,500 y 8 meses de antigüedad laboral.\n\nSegún la evaluación referencial, podría calificar a la Tarjeta Horizonte Clásica y a la Tarjeta Horizonte Cashback, porque cumple edad, ingreso y antigüedad. No cumpliría actualmente los requisitos de Oro ni Platinum: ambas exigen 12 meses de antigüedad; además, Oro requiere S/ 3,000 de ingreso y Platinum S/ 7,000.\n\nNo se evaluó la calificación crediticia. La evaluación final corresponde a Riesgos y no constituye una aprobación.\n\nFuente: API simulada de evaluación de elegibilidad.",
+      "tool_calls": [
+        {
+          "call_id": "call_9wyLZEGqeHltmaNAJAExmfVB",
+          "tool": "evaluar_elegibilidad",
+          "argumentos": {
+            "antiguedad_meses": 8,
+            "edad": 30,
+            "ingreso_neto": 2500,
+            "tipo_trabajador": "dependiente"
+          },
+          "resultado": "{\"estado\": \"OK\", \"mensaje\": \"Podría calificar a: Tarjeta Horizonte Clásica, Tarjeta Horizonte Cashback. No se evaluó la calificación crediticia. No es una aprobación: la evaluación final la realiza Riesgos.\", \"sugerencias\": [], \"datos\": [{\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}, {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"podria_calificar\": false, \"motivo\": \"No cumple: ingreso neto mínimo S/ 3,000.00; antigüedad mínima de 12 meses (dependiente).\"}, {\"product_id\": \"HZ-TC-PLATINUM\", \"nombre\": \"Tarjeta Horizonte Platinum\", \"podria_calificar\": false, \"motivo\": \"No cumple: ingreso neto mínimo S/ 7,000.00; antigüedad mínima de 12 meses (dependiente).\"}, {\"product_id\": \"HZ-TC-CASHBACK\", \"nombre\": \"Tarjeta Horizonte Cashback\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}], \"simulado\": true}"
+        }
+      ]
+    }
+  ]
+}

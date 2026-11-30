@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-11-29T21:49:53",
+  "evidencias": [
+    {
+      "requisito": "Agente con system prompt, memoria y compactación (Lab 2)",
+      "evidencia": "lab03 outputs/agente_rag_memoria_compactacion.json",
+      "cumple": true
+    },
+    {
+      "requisito": "RAG con documentos sintéticos y ChromaDB local (Lab 3)",
+      "evidencia": "lab03 outputs/recuperacion_con_sin_filtro.json + pruebas",
+      "cumple": true
+    },
+    {
+      "requisito": "Tabla de Tools propuestas (Lab 3, 8.A)",
+      "evidencia": "lab03 notebook §8.A",
+      "cumple": true
+    },
+    {
+      "requisito": "Prompt v1.1 versionado",
+      "evidencia": "lab03 prompts/copiloto_v1.1.md",
+      "cumple": true
+    },
+    {
+      "requisito": "Notebook del Lab 3 sin celdas con error (32 celdas de código)",
+      "evidencia": "01_rag_copiloto_tarjetas.ipynb",
+      "cumple": true
+    }
+  ],
+  "validacion_lab3_ok": true
+}

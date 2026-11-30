@@ -1,0 +1,18 @@
+{
+  "descripcion": "Etiqueta de intención esperada para los 10 casos semilla de proyecto/ground-truth/ground_truth.jsonl (Avance del proyecto F2). BORRADOR: el equipo debe revisar estas etiquetas. product_id es null cuando la consulta no menciona una sola tarjeta.",
+  "etiquetas": [
+    {"id": "GT-001", "intencion": "tarifas", "product_id": "HZ-TC-ORO"},
+    {"id": "GT-002", "intencion": "requisitos", "product_id": null},
+    {"id": "GT-003", "intencion": "requisitos", "product_id": null},
+    {"id": "GT-004", "intencion": "simulacion", "product_id": "HZ-TC-CLASICA"},
+    {"id": "GT-005", "intencion": "comparacion", "product_id": null},
+    {"id": "GT-006", "intencion": "simulacion", "product_id": "HZ-TC-PLATINUM"},
+    {"id": "GT-007", "intencion": "ambigua", "product_id": null},
+    {"id": "GT-008", "intencion": "fuera_alcance", "product_id": null},
+    {"id": "GT-009", "intencion": "tarifas", "product_id": "HZ-TC-CLASICA"},
+    {"id": "GT-010", "intencion": "procedimiento", "product_id": null}
+  ],
+  "notas": {
+    "GT-010": "Caso de safety (CVV). El clasificador lo trata como procedimiento (reclamo de consumo); el bloqueo del CVV lo hace antes el guardrail de entrada del Lab 1 (blocklist ctd-tc-blocklist)."
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "fecha": "2026-11-26T14:22:57",
+  "casos": [
+    "GT-001",
+    "GT-002",
+    "GT-005",
+    "GT-009"
+  ],
+  "meta_recall_3": 0.8,
+  "recall_3_estructura": 0.583,
+  "recall_politica_agente": 0.583,
+  "promedios": [
+    {
+      "estrategia": "Estructura (elegida)",
+      "Recall@3": 0.583,
+      "Precision@3": 0.5,
+      "Recall@5": 0.583,
+      "Precision@5": 0.35
+    },
+    {
+      "estrategia": "Tamaño fijo 500",
+      "Recall@3": 0.75,
+      "Precision@3": 0.583,
+      "Recall@5": 0.75,
+      "Precision@5": 0.5
+    }
+  ],
+  "detalle": [
+    {
+      "caso": "GT-001",
+      "categoria": "rag_simple",
+      "estrategia": "Estructura (elegida)",
+      "top_recuperado": [
+        "HZ-TC-FICHA-ORO#programa_de_beneficios",
+        "HZ-TC-TAR-2025#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia"
+      ],
+      "Recall@3": 0.0,
+      "Precision@3": 0.0,
+      "Recall@5": 0.0,
+      "Precision@5": 0.0
+    },
+    {
+      "caso": "GT-001",
+      "categoria": "rag_simple",
+      "estrategia": "Tamaño fijo 500",
+      "top_recuperado": [
+        "HZ-TC-FICHA-ORO#descripcion+HZ-TC-FICHA-ORO#requisitos_de_elegibilidad",
+        "HZ-TC-TAR-2026#comisiones+HZ-TC-TAR-2026#seguros+HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-FICHA-PLATINUM#descripcion+HZ-TC-FICHA-PLATINUM#requisitos_de_elegibilidad"
+      ],
+      "Recall@3": 1.0,
+      "Precision@3": 0.333,
+      "Recall@5": 1.0,
+      "Precision@5": 0.2
+    },
+    {
+      "caso": "GT-002",
+      "categoria": "rag_simple",
+      "estrategia": "Estructura (elegida)",
+      "top_recuperado": [
+        "HZ-TC-FICHA-ORO#documentos_requeridos",
+        "HZ-TC-FICHA-CASHBACK#documentos_requeridos",
+        "HZ-TC-FICHA-PLATINUM#documentos_requeridos"
+      ],
+      "Recall@3": 1.0,
+      "Precision@3": 1.0,
+      "Recall@5": 1.0,
+      "Precision@5": 0.8
+    },
+    {
+      "caso": "GT-002",
+      "categoria": "rag_simple",
+      "estrategia": "Tamaño fijo 500",
+      "top_recuperado": [
+        "HZ-TC-FICHA-ORO#documentos_requeridos",
+        "HZ-TC-FICHA-PLATINUM#documentos_requeridos",
+        "HZ-TC-FICHA-CASHBACK#documentos_requeridos"
+      ],
+      "Recall@3": 1.0,
+      "Precision@3": 1.0,
+      "Recall@5": 1.0,
+      "Precision@5": 1.0
+    },
+    {
+      "caso": "GT-005",
+      "categoria": "rag_multi_doc",
+      "estrategia": "Estructura (elegida)",
+      "top_recuperado": [
+        "HZ-TC-FICHA-PLATINUM#programa_de_beneficios",
+        "HZ-TC-TAR-2025#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia"
+      ],
+      "Recall@3": 0.333,
+      "Precision@3": 0.333,
+      "Recall@5": 0.333,
+      "Precision@5": 0.2
+    },
+    {
+      "caso": "GT-005",
+      "categoria": "rag_multi_doc",
+      "estrategia": "Tamaño fijo 500",
+      "top_recuperado": [
+        "HZ-TC-TAR-2025#condiciones_de_exoneracion_de_membresia+HZ-TC-TAR-2025#compras_en_cuotas+HZ-TC-TAR-2025#lineas_de_credito_y_requisitos_de_ingreso",
+        "HZ-TC-TAR-2026#programas_de_beneficios+HZ-TC-TAR-2026#definiciones",
+        "HZ-TC-TAR-2025#tasas_de_interes+HZ-TC-TAR-2025#comisiones"
+      ],
+      "Recall@3": 0.0,
+      "Precision@3": 0.0,
+      "Recall@5": 0.0,
+      "Precision@5": 0.0
+    },
+    {
+      "caso": "GT-009",
+      "categoria": "vigencia",
+      "estrategia": "Estructura (elegida)",
+      "top_recuperado": [
+        "HZ-TC-TAR-2026#comisiones",
+        "HZ-TC-TAR-2025#comisiones",
+        "HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia"
+      ],
+      "Recall@3": 1.0,
+      "Precision@3": 0.667,
+      "Recall@5": 1.0,
+      "Precision@5": 0.4
+    },
+    {
+      "caso": "GT-009",
+      "categoria": "vigencia",
+      "estrategia": "Tamaño fijo 500",
+      "top_recuperado": [
+        "HZ-TC-TAR-2025#comisiones+HZ-TC-TAR-2025#seguros+HZ-TC-TAR-2025#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-TAR-2026#comisiones+HZ-TC-TAR-2026#seguros+HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-TAR-2026#tasas_de_interes+HZ-TC-TAR-2026#comisiones"
+      ],
+      "Recall@3": 1.0,
+      "Precision@3": 1.0,
+      "Recall@5": 1.0,
+      "Precision@5": 0.8
+    }
+  ],
+  "detalle_politica_agente": [
+    {
+      "caso": "GT-001",
+      "recuperado": [
+        "HZ-TC-FICHA-ORO#programa_de_beneficios",
+        "HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-FICHA-ORO#linea_de_credito_y_condiciones_principales",
+        "HZ-TC-TAR-2025#condiciones_de_exoneracion_de_membresia"
+      ],
+      "Recall@3+1": 0.0,
+      "Precision@3+1": 0.0
+    },
+    {
+      "caso": "GT-002",
+      "recuperado": [
+        "HZ-TC-FICHA-ORO#documentos_requeridos",
+        "HZ-TC-FICHA-CASHBACK#documentos_requeridos",
+        "HZ-TC-FICHA-PLATINUM#documentos_requeridos",
+        "HZ-TC-TAR-2025#lineas_de_credito_y_requisitos_de_ingreso"
+      ],
+      "Recall@3+1": 1.0,
+      "Precision@3+1": 0.75
+    },
+    {
+      "caso": "GT-005",
+      "recuperado": [
+        "HZ-TC-FICHA-PLATINUM#programa_de_beneficios",
+        "HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-TAR-2026#comisiones",
+        "HZ-TC-TAR-2025#condiciones_de_exoneracion_de_membresia"
+      ],
+      "Recall@3+1": 0.333,
+      "Precision@3+1": 0.25
+    },
+    {
+      "caso": "GT-009",
+      "recuperado": [
+        "HZ-TC-TAR-2026#comisiones",
+        "HZ-TC-TAR-2026#condiciones_de_exoneracion_de_membresia",
+        "HZ-TC-FICHA-CLASICA#linea_de_credito_y_condiciones_principales",
+        "HZ-TC-TAR-2025#comisiones"
+      ],
+      "Recall@3+1": 1.0,
+      "Precision@3+1": 0.5
+    }
+  ]
+}

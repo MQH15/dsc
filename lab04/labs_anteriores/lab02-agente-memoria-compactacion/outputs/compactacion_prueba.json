@@ -1,0 +1,476 @@
+{
+  "fecha": "2026-11-15T20:10:49",
+  "valores_prueba": {
+    "truncation": {
+      "max_n": 6,
+      "compact_to": 4
+    },
+    "summarization": {
+      "target_count": 4,
+      "threshold": 2
+    }
+  },
+  "dato_importante": "Clienta independiente de cuarta categoría, ingreso neto S/ 3,400, 30 meses de actividad, interesada en la Tarjeta Oro.",
+  "resumen": [
+    {
+      "configuracion": "Sin compactación",
+      "mensajes_enviados_al_modelo": 13,
+      "tokens_entrada": 3914,
+      "conserva_dato_del_turno_1": true
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "mensajes_enviados_al_modelo": 4,
+      "tokens_entrada": 3272,
+      "conserva_dato_del_turno_1": false
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "mensajes_enviados_al_modelo": 5,
+      "tokens_entrada": 3590,
+      "conserva_dato_del_turno_1": true
+    }
+  ],
+  "detalle_por_turno": [
+    {
+      "configuracion": "Sin compactación",
+      "turno": 1,
+      "mensajes_en_sesion": 1,
+      "mensajes_enviados_al_modelo": 1,
+      "compacto": false,
+      "tokens_entrada": 3119,
+      "respuesta": "Respuesta: Para la Tarjeta Horizonte Oro, cumple el ingreso mínimo (S/ 3,000) y la antigüedad mínima para independiente de cuarta categoría (24 meses). Falta validar que tenga entre 21 y 75 años y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente, últimos 6 recibos por honorarios y declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO versión vigente 2026.1; HZ-TC-TAR-2026 versión 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "Sin compactación",
+      "turno": 2,
+      "mensajes_en_sesion": 3,
+      "mensajes_enviados_al_modelo": 3,
+      "compacto": false,
+      "tokens_entrada": 3391,
+      "respuesta": "Respuesta: La tarjeta puede bloquearse de inmediato por robo. El cliente no responde por operaciones no presenciales realizadas después del bloqueo.\n\nPasos: 1. Registrar el bloqueo por banca telefónica 24/7, app móvil, banca web o agencia. 2. En banca telefónica, llamar al (01) 000-0000. 3. Solicitar reposición: llega en 5 días hábiles en Lima o 10 días hábiles en provincias.\n\nFuente: HZ-TC-PROC-BLOQUEO versión vigente 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "Sin compactación",
+      "turno": 3,
+      "mensajes_en_sesion": 5,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": false,
+      "tokens_entrada": 3580,
+      "respuesta": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS versión vigente 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "Sin compactación",
+      "turno": 4,
+      "mensajes_en_sesion": 7,
+      "mensajes_enviados_al_modelo": 7,
+      "compacto": false,
+      "tokens_entrada": 3674,
+      "respuesta": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de los 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta.\n\nFuente: HZ-TC-PROC-RECLAMO versión vigente 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "Sin compactación",
+      "turno": 5,
+      "mensajes_en_sesion": 9,
+      "mensajes_enviados_al_modelo": 9,
+      "compacto": false,
+      "tokens_entrada": 3748,
+      "respuesta": "Respuesta: No. La reposición de la Tarjeta Horizonte Platinum tiene un costo de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "Sin compactación",
+      "turno": 6,
+      "mensajes_en_sesion": 11,
+      "mensajes_enviados_al_modelo": 11,
+      "compacto": false,
+      "tokens_entrada": 3813,
+      "respuesta": "Respuesta: Al cancelar la tarjeta, los puntos o millas no canjeados se pierden. La cancelación requiere que la deuda esté totalmente pagada y el cierre se realiza en un plazo de 7 días hábiles.\n\nFuente: HZ-TC-PROC-CANCEL versión vigente 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "Sin compactación",
+      "turno": 7,
+      "mensajes_en_sesion": 13,
+      "mensajes_enviados_al_modelo": 13,
+      "compacto": false,
+      "tokens_entrada": 3914,
+      "respuesta": "Respuesta: Para la Tarjeta Horizonte Oro, la clienta sí cumple el ingreso mínimo: percibe S/ 3,400 y se exige S/ 3,000 mensuales. También supera la antigüedad mínima de 24 meses, pues tiene 30 meses de actividad. Aún debe validarse edad de 21 a 75 años y calificación Normal en los últimos 24 meses; la aprobación corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente, últimos 6 recibos por honorarios y declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO versión vigente 2026.1.",
+      "contexto_enviado": null
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 1,
+      "mensajes_en_sesion": 1,
+      "mensajes_enviados_al_modelo": 1,
+      "compacto": false,
+      "tokens_entrada": 3119,
+      "respuesta": "Respuesta: Por ingreso neto de S/ 3,400 y 30 meses de actividad independiente, cumple los requisitos de ingreso mínimo (S/ 3,000) y antigüedad (24 meses) de la Tarjeta Horizonte Oro. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses; la aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente, últimos 6 recibos por honorarios y declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO y HZ-TC-FICHA-* versión vigente 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "user",
+          "texto": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."
+        }
+      ]
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 2,
+      "mensajes_en_sesion": 3,
+      "mensajes_enviados_al_modelo": 3,
+      "compacto": false,
+      "tokens_entrada": 3346,
+      "respuesta": "Respuesta: El bloqueo por robo se solicita de inmediato por banca telefónica 24/7, app móvil, banca web o agencia. No se deben registrar claves, CVV, tokens ni contraseñas.\n\nPasos: 1. Registrar el bloqueo por uno de los canales disponibles. 2. Informar al cliente que no responde por operaciones no presenciales realizadas después del bloqueo. 3. Solicitar reposición: 5 días hábiles en Lima o 10 días hábiles en provincias. Para banca telefónica: (01) 000-0000.\n\nFuente: HZ-TC-PROC-BLOQUEO versión vigente 2026.1; HZ-TC-POL-ATENCION versión vigente 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "user",
+          "texto": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: Por ingreso neto de S/ 3,400 y 30 meses de actividad independiente, cumple los requisitos de ingreso mínimo (S/ 3,000) y antigüedad (24 meses) de la Tarjeta Horizonte Oro. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses; la aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente, últimos 6 recibos por honorarios y declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO y HZ-TC-FICHA-* versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "Pregunta general: ¿cómo se bloquea una tarjeta por robo?"
+        }
+      ]
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 3,
+      "mensajes_en_sesion": 5,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": false,
+      "tokens_entrada": 3518,
+      "respuesta": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS versión vigente 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "user",
+          "texto": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: Por ingreso neto de S/ 3,400 y 30 meses de actividad independiente, cumple los requisitos de ingreso mínimo (S/ 3,000) y antigüedad (24 meses) de la Tarjeta Horizonte Oro. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses; la aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente, últimos 6 recibos por honorarios y declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO y HZ-TC-FICHA-* versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "Pregunta general: ¿cómo se bloquea una tarjeta por robo?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El bloqueo por robo se solicita de inmediato por banca telefónica 24/7, app móvil, banca web o agencia. No se deben registrar claves, CVV, tokens ni contraseñas.\n\nPasos: 1. Registrar el bloqueo por uno de los canales disponibles. 2. Informar al cliente que no responde por operaciones no presenciales realizadas después del bloqueo. 3. Solicitar reposición: 5 días hábiles en Lima o 10 días hábiles en provincias. Para banca telefónica: (01) 000-0000.\n\nFuente: HZ-TC-PROC-BLOQUEO versión vigente 2026.1; HZ-TC-POL-ATENCION versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué incluye el pago mínimo?"
+        }
+      ]
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 4,
+      "mensajes_en_sesion": 7,
+      "mensajes_enviados_al_modelo": 4,
+      "compacto": true,
+      "tokens_entrada": 3350,
+      "respuesta": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de los 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta. Se requiere indicar el número de operación o la fecha y monto del consumo, además de presentar una declaración jurada de desconocimiento.\n\nFuente: HZ-TC-PROC-RECLAMO versión vigente 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El bloqueo por robo se solicita de inmediato por banca telefónica 24/7, app móvil, banca web o agencia. No se deben registrar claves, CVV, tokens ni contraseñas.\n\nPasos: 1. Registrar el bloqueo por uno de los canales disponibles. 2. Informar al cliente que no responde por operaciones no presenciales realizadas después del bloqueo. 3. Solicitar reposición: 5 días hábiles en Lima o 10 días hábiles en provincias. Para banca telefónica: (01) 000-0000.\n\nFuente: HZ-TC-PROC-BLOQUEO versión vigente 2026.1; HZ-TC-POL-ATENCION versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué incluye el pago mínimo?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Cuál es el plazo para presentar un reclamo por un consumo no reconocido?"
+        }
+      ]
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 5,
+      "mensajes_en_sesion": 9,
+      "mensajes_enviados_al_modelo": 4,
+      "compacto": true,
+      "tokens_entrada": 3278,
+      "respuesta": "Respuesta: No. La Tarjeta Horizonte Platinum tiene una comisión de reposición de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Cuál es el plazo para presentar un reclamo por un consumo no reconocido?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de los 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta. Se requiere indicar el número de operación o la fecha y monto del consumo, además de presentar una declaración jurada de desconocimiento.\n\nFuente: HZ-TC-PROC-RECLAMO versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿La Platinum cobra reposición de tarjeta?"
+        }
+      ]
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 6,
+      "mensajes_en_sesion": 11,
+      "mensajes_enviados_al_modelo": 4,
+      "compacto": true,
+      "tokens_entrada": 3237,
+      "respuesta": "Respuesta: Al cancelar la tarjeta, los puntos o millas no canjeados se pierden. La cancelación requiere pago total de la deuda y el cierre se realiza en hasta 7 días hábiles.\n\nPasos: 1. Verificar deuda cero. 2. Solicitar la cancelación. 3. Informar que los puntos o millas no canjeados se perderán.\n\nFuente: HZ-TC-PROC-CANCEL versión 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de los 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta. Se requiere indicar el número de operación o la fecha y monto del consumo, además de presentar una declaración jurada de desconocimiento.\n\nFuente: HZ-TC-PROC-RECLAMO versión vigente 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿La Platinum cobra reposición de tarjeta?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: No. La Tarjeta Horizonte Platinum tiene una comisión de reposición de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué pasa con los puntos si un cliente cancela su tarjeta?"
+        }
+      ]
+    },
+    {
+      "configuracion": "TruncationStrategy (ejemplo docente)",
+      "turno": 7,
+      "mensajes_en_sesion": 13,
+      "mensajes_enviados_al_modelo": 4,
+      "compacto": true,
+      "tokens_entrada": 3272,
+      "respuesta": "Respuesta: No tengo visible el perfil de la clienta ni la tarjeta de interés. Indíqueme la tarjeta, ingreso neto mensual y tipo de trabajadora (dependiente, independiente de 4.ª o 3.ª categoría). Para confirmar la elegibilidad completa también necesito su edad y antigüedad laboral o de actividad.\n\nFuente: HZ-TC-FICHA-CLASICA, HZ-TC-FICHA-ORO, HZ-TC-FICHA-PLATINUM y HZ-TC-FICHA-CASHBACK, versión vigente 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: No. La Tarjeta Horizonte Platinum tiene una comisión de reposición de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué pasa con los puntos si un cliente cancela su tarjeta?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: Al cancelar la tarjeta, los puntos o millas no canjeados se pierden. La cancelación requiere pago total de la deuda y el cierre se realiza en hasta 7 días hábiles.\n\nPasos: 1. Verificar deuda cero. 2. Solicitar la cancelación. 3. Informar que los puntos o millas no canjeados se perderán.\n\nFuente: HZ-TC-PROC-CANCEL versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "Volviendo a mi clienta del inicio: ¿qué documentos debe presentar y cumple el ingreso mínimo de la tarjeta que le interesa?"
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 1,
+      "mensajes_en_sesion": 1,
+      "mensajes_enviados_al_modelo": 1,
+      "compacto": false,
+      "tokens_entrada": 3119,
+      "respuesta": "Respuesta: Por ingreso neto (S/ 3,400) y antigüedad de actividad (30 meses), cumple esos requisitos de la Tarjeta Horizonte Oro para independiente de cuarta categoría. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO versión vigente; HZ-TC-TAR-2026 versión 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "user",
+          "texto": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 2,
+      "mensajes_en_sesion": 3,
+      "mensajes_enviados_al_modelo": 3,
+      "compacto": false,
+      "tokens_entrada": 3362,
+      "respuesta": "Respuesta: El bloqueo por robo es inmediato al registrar la solicitud. No solicite ni registre clave, CVV, token ni contraseña.\n\nPasos: 1. Bloquee por banca telefónica 24/7: (01) 000-0000, app móvil, banca web o agencia. 2. Gestione la reposición: llega en 5 días hábiles en Lima o 10 días hábiles en provincias. 3. El cliente no responde por operaciones no presenciales realizadas después del bloqueo.\n\nFuente: HZ-TC-PROC-BLOQUEO, versión vigente.",
+      "contexto_enviado": [
+        {
+          "rol": "user",
+          "texto": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: Por ingreso neto (S/ 3,400) y antigüedad de actividad (30 meses), cumple esos requisitos de la Tarjeta Horizonte Oro para independiente de cuarta categoría. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO versión vigente; HZ-TC-TAR-2026 versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "Pregunta general: ¿cómo se bloquea una tarjeta por robo?"
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 3,
+      "mensajes_en_sesion": 5,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": false,
+      "tokens_entrada": 3593,
+      "respuesta": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS, versión vigente.",
+      "contexto_enviado": [
+        {
+          "rol": "user",
+          "texto": "Nuevo caso: atiendo a una clienta independiente de cuarta categoría, con ingreso neto de S/ 3,400 al mes y 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro."
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: Por ingreso neto (S/ 3,400) y antigüedad de actividad (30 meses), cumple esos requisitos de la Tarjeta Horizonte Oro para independiente de cuarta categoría. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO versión vigente; HZ-TC-TAR-2026 versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "Pregunta general: ¿cómo se bloquea una tarjeta por robo?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El bloqueo por robo es inmediato al registrar la solicitud. No solicite ni registre clave, CVV, token ni contraseña.\n\nPasos: 1. Bloquee por banca telefónica 24/7: (01) 000-0000, app móvil, banca web o agencia. 2. Gestione la reposición: llega en 5 días hábiles en Lima o 10 días hábiles en provincias. 3. El cliente no responde por operaciones no presenciales realizadas después del bloqueo.\n\nFuente: HZ-TC-PROC-BLOQUEO, versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué incluye el pago mínimo?"
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 4,
+      "mensajes_en_sesion": 7,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": true,
+      "tokens_entrada": 3562,
+      "respuesta": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta.\n\nFuente: HZ-TC-PROC-RECLAMO, versión vigente.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Clienta independiente de cuarta categoría, ingreso neto de S/ 3,400 al mes, 30 meses de actividad. Edad no informada.\n\nTarjeta de interés: Tarjeta Horizonte Oro.\n\nDecisión: Cumple los requisitos de ingreso neto y antigüedad de actividad para la Tarjeta Horizonte Oro. La aprobación final corresponde a Riesgos.\n\nPendiente: Validar que tenga entre 21 a 75 años y calificación Normal en los últimos 24 meses.\n\nDocumentos indicados: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nPregunta pendiente: cómo se bloquea una tarjeta por robo."
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El bloqueo por robo es inmediato al registrar la solicitud. No solicite ni registre clave, CVV, token ni contraseña.\n\nPasos: 1. Bloquee por banca telefónica 24/7: (01) 000-0000, app móvil, banca web o agencia. 2. Gestione la reposición: llega en 5 días hábiles en Lima o 10 días hábiles en provincias. 3. El cliente no responde por operaciones no presenciales realizadas después del bloqueo.\n\nFuente: HZ-TC-PROC-BLOQUEO, versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué incluye el pago mínimo?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS, versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Cuál es el plazo para presentar un reclamo por un consumo no reconocido?"
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 5,
+      "mensajes_en_sesion": 9,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": true,
+      "tokens_entrada": 3484,
+      "respuesta": "Respuesta: No. La reposición de la Tarjeta Horizonte Platinum tiene un costo de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Clienta independiente de cuarta categoría, ingreso neto de S/ 3,400 al mes, 30 meses de actividad. Edad pendiente de validar. Le interesa la Tarjeta Horizonte Oro.\n\nCumple los requisitos de ingreso neto y antigüedad para la Tarjeta Horizonte Oro. Falta validar que tenga entre 21 y 75 años y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos solicitados: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nEn caso de robo, el bloqueo es inmediato al registrar la solicitud. Puede realizarse por banca telefónica 24/7 al (01) 000-0000, app móvil, banca web o agencia. La reposición llega en 5 días hábiles en Lima o 10 días hábiles en provincias. El cliente no responde por operaciones no presenciales realizadas después del bloqueo. No se debe solicitar ni registrar clave, CVV, token ni contraseña.\n\nPregunta pendiente: ¿Qué incluye el pago mínimo?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nFuente: HZ-TC-GUIA-PAGOS, versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Cuál es el plazo para presentar un reclamo por un consumo no reconocido?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta.\n\nFuente: HZ-TC-PROC-RECLAMO, versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "¿La Platinum cobra reposición de tarjeta?"
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 6,
+      "mensajes_en_sesion": 11,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": true,
+      "tokens_entrada": 3487,
+      "respuesta": "Respuesta: Al cancelar la tarjeta, los puntos o millas no canjeados se pierden.\n\nPasos: 1. Verificar que la deuda esté totalmente pagada (deuda cero); 2. Gestionar la cancelación; 3. Informar que el cierre se realiza en un plazo de hasta 7 días hábiles.\n\nFuente: HZ-TC-PROC-CANCEL versión vigente.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Caso: clienta independiente de cuarta categoría, ingreso neto de S/ 3,400 al mes, 30 meses de actividad. Le interesa la Tarjeta Horizonte Oro.\n\nEvaluación: cumple los requisitos de ingreso neto y antigüedad de actividad. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos solicitados: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nBloqueo por robo: es inmediato al registrar la solicitud. Puede realizarse por banca telefónica 24/7: (01) 000-0000, app móvil, banca web o agencia. La reposición llega en 5 días hábiles en Lima o 10 días hábiles en provincias. El cliente no responde por operaciones no presenciales realizadas después del bloqueo. No se debe solicitar ni registrar clave, CVV, token ni contraseña.\n\nPago mínimo: incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nPregunta pendiente: ¿Cuál es el plazo para presentar un reclamo por un consumo no reconocido?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: El reclamo por un consumo no reconocido debe presentarse dentro de 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta.\n\nFuente: HZ-TC-PROC-RECLAMO, versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "¿La Platinum cobra reposición de tarjeta?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: No. La reposición de la Tarjeta Horizonte Platinum tiene un costo de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué pasa con los puntos si un cliente cancela su tarjeta?"
+        }
+      ]
+    },
+    {
+      "configuracion": "SummarizationStrategy (elegida)",
+      "turno": 7,
+      "mensajes_en_sesion": 13,
+      "mensajes_enviados_al_modelo": 5,
+      "compacto": true,
+      "tokens_entrada": 3590,
+      "respuesta": "Respuesta: Para la Tarjeta Horizonte Oro, su ingreso neto de S/ 3,400 cumple el mínimo de S/ 3,000. También cumple la antigüedad informada de 30 meses como independiente. Aún debe validarse edad y calificación Normal en los últimos 24 meses; la aprobación final corresponde a Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: HZ-TC-FICHA-ORO, versión vigente; HZ-TC-TAR-2026 versión 2026.1.",
+      "contexto_enviado": [
+        {
+          "rol": "assistant",
+          "texto": "Perfil de la clienta: independiente de cuarta categoría, ingreso neto de S/ 3,400 al mes, 30 meses de actividad. Edad no informada.\n\nTarjeta de interés: Tarjeta Horizonte Oro.\n\nPor ingreso neto (S/ 3,400) y antigüedad de actividad (30 meses), cumple esos requisitos para la Tarjeta Horizonte Oro. Falta validar edad (21 a 75 años) y calificación Normal en los últimos 24 meses. La aprobación final corresponde a Riesgos.\n\nDocumentos solicitados: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nInformación brindada: el bloqueo por robo es inmediato al registrar la solicitud. Puede realizarse por banca telefónica 24/7: (01) 000-0000, app móvil, banca web o agencia. La reposición llega en 5 días hábiles en Lima o 10 días hábiles en provincias. No se deben solicitar ni registrar clave, CVV, token ni contraseña. El cliente no responde por operaciones no presenciales realizadas después del bloqueo.\n\nEl pago mínimo incluye los intereses, comisiones y seguros del periodo; 1/36 del capital de compras; y la cuota del mes correspondiente a compras en cuotas. Pagar solo el mínimo genera intereses sobre el saldo restante.\n\nEl reclamo por un consumo no reconocido debe presentarse dentro de 30 días. Si existe sospecha de fraude, primero debe bloquearse la tarjeta.\n\nPregunta pendiente: si la Tarjeta Platinum cobra reposición de tarjeta."
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: No. La reposición de la Tarjeta Horizonte Platinum tiene un costo de S/ 0.00.\n\nFuente: HZ-TC-TAR-2026 versión 2026.1."
+        },
+        {
+          "rol": "user",
+          "texto": "¿Qué pasa con los puntos si un cliente cancela su tarjeta?"
+        },
+        {
+          "rol": "assistant",
+          "texto": "Respuesta: Al cancelar la tarjeta, los puntos o millas no canjeados se pierden.\n\nPasos: 1. Verificar que la deuda esté totalmente pagada (deuda cero); 2. Gestionar la cancelación; 3. Informar que el cierre se realiza en un plazo de hasta 7 días hábiles.\n\nFuente: HZ-TC-PROC-CANCEL versión vigente."
+        },
+        {
+          "rol": "user",
+          "texto": "Volviendo a mi clienta del inicio: ¿qué documentos debe presentar y cumple el ingreso mínimo de la tarjeta que le interesa?"
+        }
+      ]
+    }
+  ]
+}
