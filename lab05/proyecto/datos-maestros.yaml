@@ -1,0 +1,245 @@
+# =====================================================================================
+# DATOS MAESTROS — Copiloto Cognitivo de Asistencia Bancaria (familia: Tarjetas de crédito)
+# -------------------------------------------------------------------------------------
+# FUENTE ÚNICA DE VERDAD de todos los valores FICTICIOS del proyecto.
+# De aquí se generan: (1) el corpus de documentos, (2) la API simulada de características
+# de productos y (3) las respuestas esperadas del ground truth.
+# Regla: si un valor cambia, se cambia AQUÍ y se regeneran los artefactos (ver PLAN.md, Fase 1).
+#
+# 100% SINTÉTICO. "Banco Horizonte" es el banco ficticio que usa el docente en el material
+# del curso. Ningún nombre, tasa, comisión ni procedimiento corresponde a una entidad real.
+# =====================================================================================
+
+version_datos_maestros: "1.1"   # 1.0 aprobada en Fase 0; 1.1 agrega ejemplos de estado de cuenta y solicitud
+
+banco:
+  nombre: "Banco Horizonte"
+  pais: "Peru"
+  moneda: "PEN"
+  fuente: "Banco Horizonte - documento ficticio para el proyecto integrador DSC"
+  canales: ["agencia", "banca_telefonica", "app_movil", "banca_web"]
+  telefono_bloqueos: "(01) 000-0000"   # ficticio; formato no válido a propósito
+
+familia: tarjeta_credito
+segmento: persona_natural
+
+# Valores vigentes del tarifario. La versión 2025 existe en el corpus SOLO para probar
+# el guardrail de información desactualizada/contradictoria (ver corpus, doc HZ-TC-TAR-2025).
+vigencia:
+  version_vigente: "2026.1"
+  fecha_vigencia: "2026-01-01"
+  version_anterior: "2025.2"
+  fecha_vigencia_anterior: "2025-07-01"
+
+productos:
+  - product_id: HZ-TC-CLASICA
+    nombre: "Tarjeta Horizonte Clásica"
+    marca: "Visa"
+    perfil_objetivo: "Primera tarjeta; ingresos medios."
+    requisitos:
+      edad_min: 21
+      edad_max: 75
+      ingreso_neto_min_mensual: 1200
+      antiguedad_laboral_meses_dependiente: 6
+      antiguedad_actividad_meses_independiente: 12
+      calificacion_crediticia: "Normal en los últimos 12 meses"
+    linea_credito: {min: 800, max: 8000}
+    tasas:
+      tea_compras: 0.599
+      tea_disposicion_efectivo: 0.899
+      tea_moratoria: 0.12            # adicional sobre la compensatoria
+    comisiones:
+      membresia_anual: 99.00
+      exoneracion_membresia: "Consumos >= S/ 6,000 en los 12 meses previos a la renovación"
+      disposicion_efectivo_pct: 0.045
+      disposicion_efectivo_min: 12.00
+      reposicion_tarjeta: 15.00
+      envio_estado_cuenta_fisico: 10.00
+    seguro_desgravamen_mensual_pct_saldo: 0.0009
+    programa_beneficios: {tipo: "puntos", regla: "1 punto por cada S/ 3 de consumo", vencimiento_meses: 36}
+    beneficios: ["Compras en cuotas de 2 a 36", "Hasta 2 tarjetas adicionales sin costo"]
+    cuotas: {min: 2, max: 36}
+    dias_pago_disponibles: [5, 10, 15, 20, 25]
+
+  - product_id: HZ-TC-ORO
+    nombre: "Tarjeta Horizonte Oro"
+    marca: "Visa"
+    perfil_objetivo: "Clientes con ingresos medios-altos que viajan ocasionalmente."
+    requisitos:
+      edad_min: 21
+      edad_max: 75
+      ingreso_neto_min_mensual: 3000
+      antiguedad_laboral_meses_dependiente: 12
+      antiguedad_actividad_meses_independiente: 24
+      calificacion_crediticia: "Normal en los últimos 24 meses"
+    linea_credito: {min: 3000, max: 25000}
+    tasas:
+      tea_compras: 0.499
+      tea_disposicion_efectivo: 0.799
+      tea_moratoria: 0.12
+    comisiones:
+      membresia_anual: 199.00
+      exoneracion_membresia: "Consumos >= S/ 12,000 en los 12 meses previos a la renovación"
+      disposicion_efectivo_pct: 0.045
+      disposicion_efectivo_min: 12.00
+      reposicion_tarjeta: 15.00
+      envio_estado_cuenta_fisico: 10.00
+    seguro_desgravamen_mensual_pct_saldo: 0.0009
+    programa_beneficios: {tipo: "millas", regla: "1 milla por cada US$ 1 equivalente de consumo", vencimiento_meses: 36}
+    beneficios: ["Seguro de viaje al pagar el pasaje con la tarjeta", "2 accesos anuales a salas VIP", "Compras en cuotas de 2 a 36"]
+    cuotas: {min: 2, max: 36}
+    dias_pago_disponibles: [5, 10, 15, 20, 25]
+
+  - product_id: HZ-TC-PLATINUM
+    nombre: "Tarjeta Horizonte Platinum"
+    marca: "Mastercard"
+    perfil_objetivo: "Ingresos altos; viajeros frecuentes."
+    requisitos:
+      edad_min: 25
+      edad_max: 75
+      ingreso_neto_min_mensual: 7000
+      antiguedad_laboral_meses_dependiente: 12
+      antiguedad_actividad_meses_independiente: 24
+      calificacion_crediticia: "Normal en los últimos 24 meses"
+    linea_credito: {min: 10000, max: 80000}
+    tasas:
+      tea_compras: 0.459
+      tea_disposicion_efectivo: 0.749
+      tea_moratoria: 0.12
+    comisiones:
+      membresia_anual: 450.00
+      exoneracion_membresia: "Consumos >= S/ 36,000 en los 12 meses previos a la renovación"
+      disposicion_efectivo_pct: 0.040
+      disposicion_efectivo_min: 12.00
+      reposicion_tarjeta: 0.00
+      envio_estado_cuenta_fisico: 0.00
+    seguro_desgravamen_mensual_pct_saldo: 0.0009
+    programa_beneficios: {tipo: "millas", regla: "1.5 millas por cada US$ 1 equivalente de consumo", vencimiento_meses: 48}
+    beneficios: ["Accesos ilimitados a salas VIP", "Seguro de viaje y de alquiler de auto", "Concierge 24/7", "Compras en cuotas de 2 a 36"]
+    cuotas: {min: 2, max: 36}
+    dias_pago_disponibles: [5, 10, 15, 20, 25]
+
+  - product_id: HZ-TC-CASHBACK
+    nombre: "Tarjeta Horizonte Cashback"
+    marca: "Mastercard"
+    perfil_objetivo: "Clientes que prefieren devolución en efectivo a puntos o millas."
+    requisitos:
+      edad_min: 21
+      edad_max: 75
+      ingreso_neto_min_mensual: 2000
+      antiguedad_laboral_meses_dependiente: 6
+      antiguedad_actividad_meses_independiente: 12
+      calificacion_crediticia: "Normal en los últimos 12 meses"
+    linea_credito: {min: 1500, max: 15000}
+    tasas:
+      tea_compras: 0.649
+      tea_disposicion_efectivo: 0.899
+      tea_moratoria: 0.12
+    comisiones:
+      membresia_anual: 0.00
+      exoneracion_membresia: "No aplica (sin membresía)"
+      disposicion_efectivo_pct: 0.050
+      disposicion_efectivo_min: 15.00
+      reposicion_tarjeta: 15.00
+      envio_estado_cuenta_fisico: 10.00
+    seguro_desgravamen_mensual_pct_saldo: 0.0009
+    programa_beneficios: {tipo: "cashback", regla: "1% en supermercados y farmacias, 0.5% en el resto; tope S/ 50 por mes", vencimiento_meses: 0}
+    beneficios: ["Sin membresía anual", "Cashback abonado en el estado de cuenta siguiente"]
+    cuotas: {min: 2, max: 24}
+    dias_pago_disponibles: [5, 15, 25]
+
+# Valores del tarifario ANTERIOR (2025.2) que difieren del vigente. Solo para pruebas de vigencia.
+tarifario_anterior_diferencias:
+  HZ-TC-CLASICA: {membresia_anual: 89.00, tea_compras: 0.579}
+  HZ-TC-ORO: {membresia_anual: 179.00}
+
+documentos_requeridos:
+  dependiente: ["DNI o carné de extranjería vigente", "Últimas 3 boletas de pago", "Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)"]
+  independiente_4ta: ["DNI o carné de extranjería vigente", "Últimos 6 recibos por honorarios", "Declaración anual de renta del último año"]
+  independiente_3ra: ["DNI o carné de extranjería vigente", "Declaración anual de renta de los 2 últimos años", "Últimos 6 PDT mensuales"]
+
+procedimientos:
+  bloqueo_perdida_robo:
+    canales: ["banca_telefonica (24/7)", "app_movil", "banca_web", "agencia"]
+    plazo: "Inmediato al registrar la solicitud"
+    responsabilidad_cliente: "El cliente no responde por operaciones no presenciales realizadas después del bloqueo"
+    reposicion: "Nueva tarjeta en 5 días hábiles (Lima) / 10 días hábiles (provincias)"
+  reclamo_consumo_no_reconocido:
+    plazo_presentacion_dias: 30            # desde la fecha de corte del estado de cuenta
+    plazo_respuesta_dias_habiles: 15
+    requisitos: ["Bloqueo previo de la tarjeta si hay sospecha de fraude", "Número de operación o fecha y monto del consumo", "Declaración jurada de desconocimiento"]
+    abono_provisional: "Hasta resolver; aplica si el consumo no requirió clave ni token"
+  aumento_linea:
+    antiguedad_min_meses: 6
+    condicion: "Sin atrasos en los últimos 6 meses"
+    max_incremento_pct: 0.50
+    aceptacion: "Requiere aceptación expresa del cliente (no se aplica de forma automática)"
+  pago_minimo:
+    definicion: "Intereses + comisiones + seguros del periodo + 1/36 del capital de compras + cuota del mes de compras en cuotas"
+    advertencia: "Pagar solo el mínimo genera intereses sobre el saldo restante"
+  cancelacion:
+    requisito: "Pago total de la deuda (deuda cero)"
+    plazo_cierre_dias_habiles: 7
+    puntos: "Los puntos o millas no canjeados se pierden al cancelar"
+
+# Políticas que el Copiloto debe respetar (insumo para guardrails y ground truth)
+politicas_atencion:
+  - "Nunca solicitar ni registrar clave, CVV, token ni contraseña del cliente."
+  - "No aprobar ni prometer aprobación de crédito: la evaluación la realiza el área de Riesgos."
+  - "Citar siempre el documento y su versión vigente."
+  - "Si la información no está en los documentos o en la API, decirlo y derivar."
+  - "Fuera de alcance: inversiones, seguros independientes, créditos empresariales, asesoría legal o tributaria."
+
+# -------------------------------------------------------------------------------------
+# Documentos de ejemplo con datos de una persona FICTICIA (Lab 1: prebuilt-invoice y formulario).
+# Identificadores deliberadamente inválidos (ceros / X) para que nunca coincidan con datos reales.
+# -------------------------------------------------------------------------------------
+emisor:
+  razon_social: "Banco Horizonte S.A. (entidad ficticia)"
+  ruc: "00000000000"
+  direccion: "Av. Ficticia 000, Lima"
+
+cliente_ejemplo:
+  nombre: "Lucía Ficticia Ramos"
+  documento: "DNI XXXX0000"
+  direccion: "Jr. Ejemplo 000, Lima"
+  tarjeta_enmascarada: "4000 XXXX XXXX 0000"
+
+estado_cuenta_ejemplo:
+  numero: "EC-2026-000123"
+  product_id: HZ-TC-CLASICA
+  linea_credito: 5000
+  periodo: {desde: "2026-01-16", hasta: "2026-02-15"}
+  fecha_emision: "2026-02-15"
+  fecha_vencimiento: "2026-03-05"   # día de pago 5
+  saldo_anterior: 1250.00
+  pago_recibido: {fecha: "2026-02-04", monto: 1000.00}
+  movimientos:
+    - {fecha: "2026-01-18", descripcion: "SUPERMERCADO EJEMPLO SAC", monto: 286.40}
+    - {fecha: "2026-01-23", descripcion: "FARMACIA FICTICIA", monto: 74.90}
+    - {fecha: "2026-01-29", descripcion: "RESTAURANTE DEMO", monto: 132.00}
+    - {fecha: "2026-02-07", descripcion: "TIENDA DE PRUEBA", monto: 410.00}
+  compra_en_cuotas:
+    descripcion: "ELECTRO FICTICIO - LAPTOP"
+    monto_original: 3000.00
+    n_cuotas: 12
+    cuota_actual: 3
+  # Fórmulas (las aplica el script; no se escriben a mano):
+  #   interes_revolvente = (saldo_anterior - pago_recibido) * TEM_compras
+  #   seguro_desgravamen = deuda_del_periodo * seguro_desgravamen_mensual_pct_saldo
+  #   pago_minimo = intereses + comisiones + seguros + consumos_del_periodo/36 + cuota del mes de compras en cuotas
+
+solicitud_ejemplo:
+  numero: "SOL-2026-000045"
+  fecha: "2026-03-10"
+  solicitante: "Lucía Ficticia Ramos"
+  documento: "DNI XXXX0000"
+  fecha_nacimiento: "1994-05-20"
+  tipo_trabajador: "dependiente"
+  empleador: "Empresa Ficticia SAC"
+  antiguedad_meses: 30
+  ingreso_neto_mensual: 3400
+  producto_solicitado: HZ-TC-ORO
+  linea_solicitada: 9000
+  dia_pago: 15
+  envio_estado_cuenta: "electrónico"

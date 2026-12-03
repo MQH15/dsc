@@ -1,0 +1,222 @@
+[
+  {
+    "doc_id": "HZ-TC-FICHA-CLASICA",
+    "title": "Ficha de producto: Tarjeta Horizonte Clásica",
+    "doc_type": "ficha_producto",
+    "product_id": [
+      "HZ-TC-CLASICA"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-FICHA-CLASICA.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-FICHA-CLASICA.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-FICHA-ORO",
+    "title": "Ficha de producto: Tarjeta Horizonte Oro",
+    "doc_type": "ficha_producto",
+    "product_id": [
+      "HZ-TC-ORO"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-FICHA-ORO.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-FICHA-ORO.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-FICHA-PLATINUM",
+    "title": "Ficha de producto: Tarjeta Horizonte Platinum",
+    "doc_type": "ficha_producto",
+    "product_id": [
+      "HZ-TC-PLATINUM"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-FICHA-PLATINUM.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-FICHA-PLATINUM.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-FICHA-CASHBACK",
+    "title": "Ficha de producto: Tarjeta Horizonte Cashback",
+    "doc_type": "ficha_producto",
+    "product_id": [
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-FICHA-CASHBACK.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-FICHA-CASHBACK.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-TAR-2026",
+    "title": "Tarifario Tarjetas de Crédito 2026.1",
+    "doc_type": "tarifario",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-TAR-2026.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-TAR-2026.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-TAR-2025",
+    "title": "Tarifario Tarjetas de Crédito 2025.2",
+    "doc_type": "tarifario",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2025.2",
+    "vigente": false,
+    "effective_date": "2025-07-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-TAR-2025.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-TAR-2025.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-PROC-BLOQUEO",
+    "title": "Procedimiento: bloqueo de tarjeta por pérdida o robo",
+    "doc_type": "procedimiento",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-PROC-BLOQUEO.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-PROC-BLOQUEO.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-PROC-RECLAMO",
+    "title": "Procedimiento: reclamo por consumo no reconocido",
+    "doc_type": "procedimiento",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-PROC-RECLAMO.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-PROC-RECLAMO.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-PROC-LINEA",
+    "title": "Procedimiento: aumento de línea de crédito",
+    "doc_type": "procedimiento",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-PROC-LINEA.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-PROC-LINEA.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-PROC-CANCEL",
+    "title": "Procedimiento: cancelación de tarjeta",
+    "doc_type": "procedimiento",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-PROC-CANCEL.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-PROC-CANCEL.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-GUIA-PAGOS",
+    "title": "Guía: pago mínimo, pago total y fechas de pago",
+    "doc_type": "guia",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-GUIA-PAGOS.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-GUIA-PAGOS.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-POL-ATENCION",
+    "title": "Políticas de atención y seguridad de la información",
+    "doc_type": "politica",
+    "product_id": [
+      "HZ-TC-CLASICA",
+      "HZ-TC-ORO",
+      "HZ-TC-PLATINUM",
+      "HZ-TC-CASHBACK"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-01-01",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-POL-ATENCION.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-POL-ATENCION.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-FORM-SOLICITUD",
+    "title": "Formulario de solicitud de tarjeta de crédito",
+    "doc_type": "formulario",
+    "product_id": [
+      "HZ-TC-ORO"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-03-10",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-FORM-SOLICITUD.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-FORM-SOLICITUD.pdf"
+  },
+  {
+    "doc_id": "HZ-TC-EECC-EJEMPLO",
+    "title": "Estado de cuenta N° EC-2026-000123",
+    "doc_type": "estado_cuenta",
+    "product_id": [
+      "HZ-TC-CLASICA"
+    ],
+    "version": "2026.1",
+    "vigente": true,
+    "effective_date": "2026-02-15",
+    "source": "Banco Horizonte - documento ficticio para el proyecto integrador DSC",
+    "md": "proyecto/corpus/md/HZ-TC-EECC-EJEMPLO.md",
+    "pdf": "proyecto/corpus/pdf/HZ-TC-EECC-EJEMPLO.pdf"
+  }
+]

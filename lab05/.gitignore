@@ -1,0 +1,17 @@
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Entornos y dependencias locales
+venv/
+.venv/
+env/
+
+# Índices generados (el notebook reconstruye ChromaDB)
+chroma_*/
+
+# Python y Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

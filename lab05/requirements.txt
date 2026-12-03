@@ -1,0 +1,14 @@
+# Versiones con las que se ejecutó el notebook (Python 3.11+)
+agent-framework-core==1.26.0
+agent-framework-openai==1.18.2
+azure-identity==1.27.0
+openai==3.51.0
+chromadb==1.5.9
+numpy==2.5.5
+pydantic==2.14.3
+python-dotenv==1.2.4
+PyYAML==6.0.3
+pandas==3.1.1
+ipykernel==7.4.0
+jupyter==1.1.1
+nbconvert==7.17.2
