@@ -1,0 +1,14 @@
+{
+  "texto": "Clima simulado en Lima: Lluvioso. Estación: Otoño. Temperatura: 16 °C. ¿Está soleado?: No. Son datos ficticios, no el clima real.",
+  "tokens_entrada": 329,
+  "tool_calls": [
+    {
+      "call_id": "call_VSZyFi0fQLnOC8Uyh3Qr4jXH",
+      "tool": "weather_tool",
+      "argumentos": {
+        "ubicacion": "Lima"
+      },
+      "resultado": "Clima simulado en Lima: Lluvioso. Estación: Otoño. Temperatura: 16 °C. ¿Está soleado?: No. Son datos ficticios, no el clima real."
+    }
+  ]
+}

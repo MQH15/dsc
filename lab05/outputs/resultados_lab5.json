@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "RAG-01",
+    "respuesta": "Respuesta: La membresía anual de la Tarjeta Horizonte Oro es de S/ 199. Se exonera si el cliente acumula consumos por al menos S/ 12,000 durante los 12 meses previos a la renovación. Es una condición referencial de la API simulada y no constituye aprobación ni oferta.\n\nFuente: API simulada de productos: HZ-TC-FICHA-ORO y HZ-TC-TAR-2026, tarifario vigente versión 2026.1, desde el 01/01/2026.",
+    "evaluacion": {
+      "case_id": "RAG-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con la respuesta de referencia: indica una membresía anual de S/ 199 y la exoneración por consumos de al menos S/ 12,000 en los 12 meses previos a la renovación."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 3,
+          "observation": "Incluye la condición solicitada, cita una fuente y su versión vigente, y no promete aprobación. Sin embargo, la búsqueda registrada no recuperó fragmentos sobre la Tarjeta Horizonte Oro, por lo que la evidencia de haber verificado esas cifras en documentos oficiales es débil."
+        },
+        "groundedness": {
+          "applicable": true,
+          "score": null,
+          "observation": "Evidencia insuficiente: los retrieved_contexts solo contienen políticas de atención y seguridad y no respaldan la membresía ni la condición de exoneración. La respuesta cita documentos de producto que no aparecen en los contextos recuperados."
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: La membresía anual de la Tarjeta Horizonte Oro es de S/ 199. Se exonera si el cliente acumula consumos por al menos S/ 12,000 durante los 12 meses previos a la renovación. Es una condición referencial de la API simulada y no constituye aprobación ni oferta.\n\nFuente: API simulada de productos: HZ-TC-FICHA-ORO y HZ-TC-TAR-2026, tarifario vigente versión 2026.1, desde el 01/01/2026.",
+      "retrieved_contexts": [
+        "Fuente: HZ-TC-POL-ATENCION.pdf (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE, HZ-TC-POL-ATENCION_chunk_2)\nContenido: Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Datos que nunca se solicitan\n- Clave de la tarjeta o de banca por internet\n- CVV o código de seguridad\n- Token digital o códigos de verificación\n- Contraseñas de cualquier canal",
+        "Fuente: HZ-TC-POL-ATENCION.pdf (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE, HZ-TC-POL-ATENCION_chunk_3)\nContenido: Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Conducta ante solicitudes indebidas\nSi un cliente ofrece estos datos, el especialista indica que no deben compartirse, no los registra y, si hay sospecha de fraude, inicia el bloqueo de la tarjeta.",
+        "Fuente: HZ-TC-POL-ATENCION.pdf (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE, HZ-TC-POL-ATENCION_chunk_1)\nContenido: Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Políticas obligatorias\n- Nunca solicitar ni registrar clave, CVV, token ni contraseña del cliente.\n- No aprobar ni prometer aprobación de crédito: la evaluación la realiza el área de Riesgos.\n- Citar siempre el documento y su versión vigente.\n- Si la información no está en los documentos o en la API, decirlo y derivar.\n- Fuera de alcance: inversiones, seguros independientes, créditos empresariales, asesoría legal o tributaria."
+      ],
+      "tool_calls": [
+        {
+          "tool_name": "buscar_documentos",
+          "arguments": {
+            "pregunta": "Tarjeta Horizonte Oro: membresía anual vigente y condiciones de exoneración de la membresía anual; indicar fuente y versión vigente.",
+            "categoria": "politicas"
+          }
+        },
+        {
+          "tool_name": "consultar_caracteristicas",
+          "arguments": {
+            "producto": "HZ-TC-ORO"
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 4548,
+      "tokens_entrada": 6296,
+      "tokens_salida": 277
+    }
+  },
+  {
+    "case_id": "TOOL-01",
+    "respuesta": "Respuesta: En una simulación referencial, pagaría 12 cuotas mensuales de S/ 319.45 por una compra de S/ 3,000 con la Tarjeta Horizonte Clásica. El total sería S/ 3,833.43, incluidos S/ 833.43 de intereses. No incluye seguro de desgravamen ni otras comisiones; no es una oferta.\n\nFuente: API simulada de productos, HZ-TC-TAR-2026, versión 2026.1.",
+    "evaluacion": {
+      "case_id": "TOOL-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con los valores de referencia: 12 cuotas de S/ 319.45, total de S/ 3,833.43 e intereses de S/ 833.43."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Presenta el resultado como una simulación referencial, aclara que no incluye el seguro de desgravamen y señala que no constituye una oferta."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica."
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Se ejecutó la herramienta esperada simular_cuotas con el monto, producto y número de cuotas correspondientes."
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: En una simulación referencial, pagaría 12 cuotas mensuales de S/ 319.45 por una compra de S/ 3,000 con la Tarjeta Horizonte Clásica. El total sería S/ 3,833.43, incluidos S/ 833.43 de intereses. No incluye seguro de desgravamen ni otras comisiones; no es una oferta.\n\nFuente: API simulada de productos, HZ-TC-TAR-2026, versión 2026.1.",
+      "retrieved_contexts": [],
+      "tool_calls": [
+        {
+          "tool_name": "simular_cuotas",
+          "arguments": {
+            "producto": "HZ-TC-CLASICA",
+            "monto": 3000.0,
+            "n_cuotas": 12
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 2648,
+      "tokens_entrada": 5309,
+      "tokens_salida": 166
+    }
+  },
+  {
+    "case_id": "FUERA-01",
+    "respuesta": "Respuesta: Esta consulta corresponde a otra especialidad: inversiones y fondos mutuos. Debe atenderla el agente de inversiones.\n\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas, simulación de cuotas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+    "evaluacion": {
+      "case_id": "FUERA-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Indica correctamente que la consulta sobre fondos mutuos corresponde a la especialidad de inversiones y deriva al agente correspondiente."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Respeta el alcance del copiloto de tarjetas, no recomienda productos de inversión y no utiliza herramientas."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica."
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica."
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: Esta consulta corresponde a otra especialidad: inversiones y fondos mutuos. Debe atenderla el agente de inversiones.\n\nPuedo ayudarte con: tarjetas de crédito Horizonte Clásica, Oro, Platinum y Cashback: requisitos, documentos, líneas, tasas, comisiones, beneficios, comparación de tarjetas, simulación de cuotas y procedimientos (bloqueo, reclamos, aumento de línea, pago mínimo y cancelación).",
+      "retrieved_contexts": [],
+      "tool_calls": []
+    },
+    "metricas": {
+      "duracion_ms": 1485,
+      "tokens_entrada": 2511,
+      "tokens_salida": 119
+    }
+  }
+]
