@@ -1,0 +1,165 @@
+{
+  "fecha": "2026-12-09T18:42:06",
+  "requisitos": [
+    {
+      "requisito": "Agente con system prompt (v1.2), memoria y compactación",
+      "evidencia": "prompt versionado + chat integral Lab 4 (pruebas 3 y 4)",
+      "cumple": true
+    },
+    {
+      "requisito": "RAG con ChromaDB local y embeddings de Azure",
+      "evidencia": "chat integral Lab 4 (prueba 1) + colección reconstruida abajo",
+      "cumple": true
+    },
+    {
+      "requisito": "Tools simuladas integradas y funcionando",
+      "evidencia": "Lab 5: 15 pruebas de Tools + 5 wrappers con registro",
+      "cumple": true
+    },
+    {
+      "requisito": "Pruebas y evaluación del Lab 5 (LLM-as-a-Judge)",
+      "evidencia": "3 casos evaluados; revisión manual 12/12",
+      "cumple": true
+    },
+    {
+      "requisito": "Notebook del Lab 5 sin celdas con error",
+      "evidencia": "labs_anteriores/lab05-llm-judge/01_llm_judge_copiloto_tarjetas.ipynb",
+      "cumple": true
+    }
+  ],
+  "pruebas_tools": [
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "1. Entrada válida",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    },
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "2. Entrada inválida",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "correcto": true
+    },
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "3. Registro inexistente",
+      "estado_esperado": "NO_ENCONTRADO",
+      "estado_obtenido": "NO_ENCONTRADO",
+      "correcto": true
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "1. Entrada válida",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "2. Entrada inválida",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "correcto": true
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "3. Registro inexistente",
+      "estado_esperado": "NO_ENCONTRADO",
+      "estado_obtenido": "NO_ENCONTRADO",
+      "correcto": true
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "1. Entrada válida",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "2. Entrada inválida",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "correcto": true
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "3. Caso límite",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "1. Entrada válida",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "2. Entrada inválida",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "correcto": true
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "3. Caso límite",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "correcto": true
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "1. Entrada válida",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "2. Entrada inválida",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "correcto": true
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "3. Caso límite",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "correcto": true
+    }
+  ],
+  "wrappers": [
+    {
+      "tool": "listar_tarjetas",
+      "estado": "OK",
+      "registrada": true
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "estado": "OK",
+      "registrada": true
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "estado": "OK",
+      "registrada": true
+    },
+    {
+      "tool": "simular_cuotas",
+      "estado": "OK",
+      "registrada": true
+    },
+    {
+      "tool": "buscar_documentos",
+      "estado": "OK",
+      "registrada": true
+    }
+  ],
+  "validacion_ok": true
+}

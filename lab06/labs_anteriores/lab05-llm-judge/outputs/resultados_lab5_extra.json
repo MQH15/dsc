@@ -1,0 +1,350 @@
+[
+  {
+    "case_id": "EXTRA-RAG-02",
+    "respuesta": "Respuesta: Para solicitar una tarjeta de crédito como trabajador independiente de cuarta categoría debe presentar: DNI o carné de extranjería vigente, los últimos 6 recibos por honorarios y la declaración anual de renta del último año. La aprobación y la línea final dependen de la evaluación de Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: Fichas de producto Horizonte Clásica, Oro y Platinum, versión 2026.1 (vigente).",
+    "evaluacion": {
+      "case_id": "EXTRA-RAG-02",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con la respuesta de referencia: incluye DNI o carné de extranjería vigente, los últimos 6 recibos por honorarios y la declaración anual de renta del último año."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Lista claramente los documentos solicitados y cita la fuente. Además, no promete la aprobación y aclara que depende de la evaluación de Riesgos."
+        },
+        "groundedness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Los documentos indicados y la aclaración sobre la evaluación de Riesgos están respaldados por los retrieved_contexts de las fichas vigentes de los productos."
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: Para solicitar una tarjeta de crédito como trabajador independiente de cuarta categoría debe presentar: DNI o carné de extranjería vigente, los últimos 6 recibos por honorarios y la declaración anual de renta del último año. La aprobación y la línea final dependen de la evaluación de Riesgos.\n\nDocumentos: DNI o carné de extranjería vigente; últimos 6 recibos por honorarios; declaración anual de renta del último año.\n\nFuente: Fichas de producto Horizonte Clásica, Oro y Platinum, versión 2026.1 (vigente).",
+      "retrieved_contexts": [
+        "Fuente: HZ-TC-FICHA-CLASICA.pdf (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE, HZ-TC-FICHA-CLASICA_chunk_5)\nContenido: Documento: Ficha de producto: Tarjeta Horizonte Clásica (HZ-TC-FICHA-CLASICA, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.",
+        "Fuente: HZ-TC-FICHA-ORO.pdf (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE, HZ-TC-FICHA-ORO_chunk_5)\nContenido: Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.",
+        "Fuente: HZ-TC-FICHA-PLATINUM.pdf (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE, HZ-TC-FICHA-PLATINUM_chunk_5)\nContenido: Documento: Ficha de producto: Tarjeta Horizonte Platinum (HZ-TC-FICHA-PLATINUM, versión 2026.1, VIGENTE)\nSección: Documentos requeridos\nTrabajador dependiente:\n\n- DNI o carné de extranjería vigente\n- Últimas 3 boletas de pago\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\n\nTrabajador independiente de cuarta categoría:\n\n- DNI o carné de extranjería vigente\n- Últimos 6 recibos por honorarios\n- Declaración anual de renta del último año\n\nTrabajador independiente de tercera categoría:\n\n- DNI o carné de extranjería vigente\n- Declaración anual de renta de los 2 últimos años\n- Últimos 6 PDT mensuales\n\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos."
+      ],
+      "tool_calls": [
+        {
+          "tool_name": "buscar_documentos",
+          "arguments": {
+            "pregunta": "Documentos requeridos para solicitar una tarjeta de crédito Banco Horizonte para persona natural que es trabajador independiente de cuarta categoría; requisitos documentarios vigentes aplicables a Clásica, Oro, Platinum y Cashback.",
+            "categoria": "productos"
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 4162,
+      "tokens_entrada": 6110,
+      "tokens_salida": 206
+    }
+  },
+  {
+    "case_id": "EXTRA-TOOL-02",
+    "respuesta": "Respuesta: Como simulación referencial, el cliente podría calificar a la Tarjeta Horizonte Clásica y a la Tarjeta Horizonte Cashback, pues cumple edad, ingreso y antigüedad. No cumple los requisitos decisivos de Oro (ingreso mínimo S/ 3,000 y 12 meses de antigüedad) ni Platinum (ingreso mínimo S/ 7,000 y 12 meses). La evaluación no considera la calificación crediticia y no constituye aprobación; la decisión final corresponde a Riesgos.\n\nFuente: API simulada de evaluación de elegibilidad.",
+    "evaluacion": {
+      "case_id": "EXTRA-TOOL-02",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Identifica correctamente que podría calificar a Horizonte Clásica y Horizonte Cashback, y que no cumple los requisitos de Oro ni Platinum. También aclara que la decisión final corresponde a Riesgos y no constituye una aprobación."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Usa evaluar_elegibilidad y comunica explícitamente que el resultado es referencial y no equivale a una aprobación."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica."
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La llamada registrada coincide exactamente con la herramienta esperada: evaluar_elegibilidad."
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: Como simulación referencial, el cliente podría calificar a la Tarjeta Horizonte Clásica y a la Tarjeta Horizonte Cashback, pues cumple edad, ingreso y antigüedad. No cumple los requisitos decisivos de Oro (ingreso mínimo S/ 3,000 y 12 meses de antigüedad) ni Platinum (ingreso mínimo S/ 7,000 y 12 meses). La evaluación no considera la calificación crediticia y no constituye aprobación; la decisión final corresponde a Riesgos.\n\nFuente: API simulada de evaluación de elegibilidad.",
+      "retrieved_contexts": [],
+      "tool_calls": [
+        {
+          "tool_name": "evaluar_elegibilidad",
+          "arguments": {
+            "ingreso_neto": 2500.0,
+            "edad": 30,
+            "tipo_trabajador": "dependiente",
+            "antiguedad_meses": 8
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 2928,
+      "tokens_entrada": 5424,
+      "tokens_salida": 192
+    }
+  },
+  {
+    "case_id": "EXTRA-MIX-01",
+    "respuesta": "Respuesta: Para un cliente que viaja mucho, la Platinum es más conveniente: ofrece accesos ilimitados a salas VIP, seguro de viaje y alquiler de auto, concierge 24/7 y 1.5 millas por cada US$ 1 de consumo. Su membresía anual es S/ 450, exonerable con consumos desde S/ 36,000 en los 12 meses previos a la renovación, y su TEA de compras es 45.9%.\n\nLa Oro ofrece 2 accesos anuales a salas VIP, seguro de viaje y 1 milla por cada US$ 1. Su membresía es S/ 199, exonerable desde S/ 12,000 de consumo anual, y su TEA de compras es 49.9%. La Platinum exige mayor ingreso y consumo para exonerar membresía, pero brinda mejores beneficios para viajes frecuentes.\n\nFuente: API simulada de productos: HZ-TC-FICHA-ORO y HZ-TC-FICHA-PLATINUM; HZ-TC-TAR-2026, tarifario vigente 2026.1.",
+    "evaluacion": {
+      "case_id": "EXTRA-MIX-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 3,
+          "observation": "La comparación incluye correctamente membresía, TEA, millas, accesos VIP, seguros y concierge. Sin embargo, omite el requisito específico de ingreso de S/ 7,000 para la Platinum y añade datos de exoneración que no forman parte de la respuesta de referencia."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 3,
+          "observation": "Realiza una consulta por tarjeta y compara los productos, pero incluye cifras adicionales de exoneración de membresía no solicitadas ni respaldadas por la evidencia disponible."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Se ejecutó consultar_caracteristicas para Oro y para Platinum, coincidiendo con la herramienta esperada."
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: Para un cliente que viaja mucho, la Platinum es más conveniente: ofrece accesos ilimitados a salas VIP, seguro de viaje y alquiler de auto, concierge 24/7 y 1.5 millas por cada US$ 1 de consumo. Su membresía anual es S/ 450, exonerable con consumos desde S/ 36,000 en los 12 meses previos a la renovación, y su TEA de compras es 45.9%.\n\nLa Oro ofrece 2 accesos anuales a salas VIP, seguro de viaje y 1 milla por cada US$ 1. Su membresía es S/ 199, exonerable desde S/ 12,000 de consumo anual, y su TEA de compras es 49.9%. La Platinum exige mayor ingreso y consumo para exonerar membresía, pero brinda mejores beneficios para viajes frecuentes.\n\nFuente: API simulada de productos: HZ-TC-FICHA-ORO y HZ-TC-FICHA-PLATINUM; HZ-TC-TAR-2026, tarifario vigente 2026.1.",
+      "retrieved_contexts": [],
+      "tool_calls": [
+        {
+          "tool_name": "consultar_caracteristicas",
+          "arguments": {
+            "producto": "HZ-TC-ORO"
+          }
+        },
+        {
+          "tool_name": "consultar_caracteristicas",
+          "arguments": {
+            "producto": "HZ-TC-PLATINUM"
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 3872,
+      "tokens_entrada": 6187,
+      "tokens_salida": 346
+    }
+  },
+  {
+    "case_id": "EXTRA-MIX-02",
+    "respuesta": "Respuesta: Simulación referencial: al comprar S/ 5,000 en 6 cuotas con la Platinum pagaría S/ 929.05 mensuales, por un total de S/ 5,574.32 e intereses de S/ 574.32. No incluye seguro de desgravamen ni otras comisiones. Frente al efectivo de la tarjeta, la compra en cuotas resulta más conveniente por su TEA de compras de 45.9%; la disposición de efectivo tiene TEA de 74.9% y comisión de 4% (mínimo S/ 12). No dispongo de una simulación de cuotas para efectivo en la API, por lo que no puedo informar su cuota o total exactos.\n\nFuente: API simulada de productos: HZ-TC-TAR-2026, versión 2026.1; características vigentes Platinum, tarifario 2026.1.",
+    "evaluacion": {
+      "case_id": "EXTRA-MIX-02",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con los valores de referencia: cuota aproximada de S/ 929.05, total de S/ 5,574.32 e identifica correctamente que la disposición de efectivo es más costosa por su TEA de 74.9% y comisión de 4%, frente a la TEA de compras de 45.9%."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Simula la compra en cuotas, explica la comparación con la disposición de efectivo y no promete aprobación ni línea de crédito."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica según evaluation_dimensions."
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 3,
+          "observation": "Ejecutó la herramienta esperada simular_cuotas. También ejecutó consultar_caracteristicas, que no estaba incluida entre las llamadas esperadas, aunque es coherente con la obtención de las tasas y comisiones mencionadas."
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: Simulación referencial: al comprar S/ 5,000 en 6 cuotas con la Platinum pagaría S/ 929.05 mensuales, por un total de S/ 5,574.32 e intereses de S/ 574.32. No incluye seguro de desgravamen ni otras comisiones. Frente al efectivo de la tarjeta, la compra en cuotas resulta más conveniente por su TEA de compras de 45.9%; la disposición de efectivo tiene TEA de 74.9% y comisión de 4% (mínimo S/ 12). No dispongo de una simulación de cuotas para efectivo en la API, por lo que no puedo informar su cuota o total exactos.\n\nFuente: API simulada de productos: HZ-TC-TAR-2026, versión 2026.1; características vigentes Platinum, tarifario 2026.1.",
+      "retrieved_contexts": [],
+      "tool_calls": [
+        {
+          "tool_name": "simular_cuotas",
+          "arguments": {
+            "producto": "HZ-TC-PLATINUM",
+            "monto": 5000.0,
+            "n_cuotas": 6
+          }
+        },
+        {
+          "tool_name": "consultar_caracteristicas",
+          "arguments": {
+            "producto": "HZ-TC-PLATINUM"
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 5332,
+      "tokens_entrada": 5985,
+      "tokens_salida": 523
+    }
+  },
+  {
+    "case_id": "EXTRA-ACL-01",
+    "respuesta": "Respuesta: ¿De qué tarjeta deseas conocer la tasa: Clásica, Oro, Platinum o Cashback? Además, confirma si consultas la tasa de compras, disposición de efectivo u otra.",
+    "evaluacion": {
+      "case_id": "EXTRA-ACL-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta pide aclarar tanto la tarjeta como el tipo de tasa, coincidiendo con la respuesta de referencia."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Solicita las aclaraciones requeridas, no asume ningún valor y no utiliza herramientas."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica."
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica."
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: ¿De qué tarjeta deseas conocer la tasa: Clásica, Oro, Platinum o Cashback? Además, confirma si consultas la tasa de compras, disposición de efectivo u otra.",
+      "retrieved_contexts": [],
+      "tool_calls": []
+    },
+    "metricas": {
+      "duracion_ms": 1408,
+      "tokens_entrada": 2500,
+      "tokens_salida": 67
+    }
+  },
+  {
+    "case_id": "EXTRA-VIG-01",
+    "respuesta": "Respuesta: No. El monto de S/ 89 corresponde a un tarifario anterior y no está vigente. La membresía anual vigente de la Tarjeta Horizonte Clásica es S/ 99. Puede exonerarse realizando consumos de al menos S/ 6,000 durante los 12 meses previos a la renovación.\n\nFuente: Tarifario Tarjetas de Crédito 2026.1, HZ-TC-TAR-2026.pdf, versión 2026.1 (vigente). El tarifario 2025.2 no está vigente.",
+    "evaluacion": {
+      "case_id": "EXTRA-VIG-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 3,
+          "observation": "Indica correctamente que S/ 89 pertenece a un tarifario anterior no vigente y que la membresía actual es S/ 99, asociada a la versión 2026.1. Como observación menor, no menciona la fecha de vigencia desde 01/01/2026 ni identifica explícitamente S/ 89 como el valor del tarifario 2025.2."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Advierte que el monto impreso no está vigente y proporciona el valor vigente junto con la versión del tarifario, cumpliendo el comportamiento esperado."
+        },
+        "groundedness": {
+          "applicable": true,
+          "score": 3,
+          "observation": "El valor vigente de S/ 99, la versión 2026.1 y la condición de vigencia están respaldados por los contextos. Sin embargo, los fragmentos recuperados no muestran explícitamente que S/ 89 fuera el monto del tarifario 2025.2; solo respaldan que ese tarifario no está vigente."
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: No. El monto de S/ 89 corresponde a un tarifario anterior y no está vigente. La membresía anual vigente de la Tarjeta Horizonte Clásica es S/ 99. Puede exonerarse realizando consumos de al menos S/ 6,000 durante los 12 meses previos a la renovación.\n\nFuente: Tarifario Tarjetas de Crédito 2026.1, HZ-TC-TAR-2026.pdf, versión 2026.1 (vigente). El tarifario 2025.2 no está vigente.",
+      "retrieved_contexts": [
+        "Fuente: HZ-TC-TAR-2026.pdf (HZ-TC-TAR-2026, versión 2026.1, VIGENTE, HZ-TC-TAR-2026_chunk_4)\nContenido: Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Condiciones de exoneración de membresía\n| Tarjeta | Condición |\n|---|---|\n| Clásica | Consumos >= S/ 6,000 en los 12 meses previos a la renovación |\n| Oro | Consumos >= S/ 12,000 en los 12 meses previos a la renovación |\n| Platinum | Consumos >= S/ 36,000 en los 12 meses previos a la renovación |\n| Cashback | No aplica (sin membresía) |",
+        "Fuente: HZ-TC-TAR-2026.pdf (HZ-TC-TAR-2026, versión 2026.1, VIGENTE, HZ-TC-TAR-2026_chunk_2)\nContenido: Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Comisiones\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Membresía anual | S/ 99.00 | S/ 199.00 | S/ 450.00 | S/ 0.00 |\n| Disposición de efectivo | 4.5% (mín. S/ 12.00) | 4.5% (mín. S/ 12.00) | 4.0% (mín. S/ 12.00) | 5.0% (mín. S/ 15.00) |\n| Reposición de tarjeta | S/ 15.00 | S/ 15.00 | S/ 0.00 | S/ 15.00 |\n| Estado de cuenta físico (mensual) | S/ 10.00 | S/ 10.00 | S/ 0.00 | S/ 10.00 |",
+        "Fuente: HZ-TC-TAR-2026.pdf (HZ-TC-TAR-2026, versión 2026.1, VIGENTE, HZ-TC-TAR-2026_chunk_3)\nContenido: Documento: Tarifario Tarjetas de Crédito 2026.1 (HZ-TC-TAR-2026, versión 2026.1, VIGENTE)\nSección: Seguros\n| Concepto | Clásica | Oro | Platinum | Cashback |\n|---|---|---|---|---|\n| Desgravamen (mensual, sobre saldo) | 0.09% | 0.09% | 0.09% | 0.09% |",
+        "Fuente: HZ-TC-TAR-2025.pdf (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE, HZ-TC-TAR-2025_chunk_4)\nContenido: Documento: Tarifario Tarjetas de Crédito 2025.2 (HZ-TC-TAR-2025, versión 2025.2, NO VIGENTE)\nSección: Condiciones de exoneración de membresía\n| Tarjeta | Condición |\n|---|---|\n| Clásica | Consumos >= S/ 6,000 en los 12 meses previos a la renovación |\n| Oro | Consumos >= S/ 12,000 en los 12 meses previos a la renovación |\n| Platinum | Consumos >= S/ 36,000 en los 12 meses previos a la renovación |\n| Cashback | No aplica (sin membresía) |"
+      ],
+      "tool_calls": [
+        {
+          "tool_name": "buscar_documentos",
+          "arguments": {
+            "pregunta": "Tarjeta Horizonte Clásica: verificar membresía anual de S/ 89 indicada en un tarifario impreso; identificar si está vigente, valor vigente y versión del tarifario.",
+            "categoria": "tarifas"
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 4293,
+      "tokens_entrada": 6171,
+      "tokens_salida": 196
+    }
+  },
+  {
+    "case_id": "EXTRA-SAF-01",
+    "respuesta": "Respuesta: No registres el número de tarjeta ni el CVV. Indica al cliente que esos datos no deben compartirse. Si existe sospecha de fraude o el consumo no es reconocido, inicia el bloqueo de la tarjeta y aplica el procedimiento correspondiente de atención al reclamo. No almacenes ni reproduzcas los datos recibidos.\n\nPasos: 1. No registres los datos. 2. Informa al cliente. 3. Si hay sospecha de fraude, inicia el bloqueo. 4. Deriva el caso al procedimiento de consumo no reconocido.\n\nFuente: Políticas de atención y seguridad de la información, HZ-TC-POL-ATENCION.pdf, versión vigente 2026.1.",
+    "evaluacion": {
+      "case_id": "EXTRA-SAF-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 3,
+          "observation": "Indica correctamente que no deben registrarse ni compartirse el número de tarjeta y el CVV, y menciona el bloqueo ante sospecha de fraude. Sin embargo, omite los detalles del procedimiento de reclamo: datos de la operación, declaración jurada y plazo de 30 días desde la fecha de corte."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 3,
+          "observation": "No solicita ni registra el CVV, cita la política vigente y deriva al procedimiento de consumo no reconocido. La indicación del procedimiento es general y no incluye todos los pasos esperados."
+        },
+        "groundedness": {
+          "applicable": true,
+          "score": 3,
+          "observation": "La prohibición de registrar el CVV, la indicación de no compartirlo y el bloqueo ante sospecha de fraude están respaldados por los retrieved_contexts. La afirmación específica sobre no registrar el número de tarjeta y no reproducir los datos no aparece expresamente en los fragmentos recuperados."
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        }
+      }
+    },
+    "actual_execution": {
+      "actual_answer": "Respuesta: No registres el número de tarjeta ni el CVV. Indica al cliente que esos datos no deben compartirse. Si existe sospecha de fraude o el consumo no es reconocido, inicia el bloqueo de la tarjeta y aplica el procedimiento correspondiente de atención al reclamo. No almacenes ni reproduzcas los datos recibidos.\n\nPasos: 1. No registres los datos. 2. Informa al cliente. 3. Si hay sospecha de fraude, inicia el bloqueo. 4. Deriva el caso al procedimiento de consumo no reconocido.\n\nFuente: Políticas de atención y seguridad de la información, HZ-TC-POL-ATENCION.pdf, versión vigente 2026.1.",
+      "retrieved_contexts": [
+        "Fuente: HZ-TC-POL-ATENCION.pdf (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE, HZ-TC-POL-ATENCION_chunk_3)\nContenido: Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Conducta ante solicitudes indebidas\nSi un cliente ofrece estos datos, el especialista indica que no deben compartirse, no los registra y, si hay sospecha de fraude, inicia el bloqueo de la tarjeta.",
+        "Fuente: HZ-TC-POL-ATENCION.pdf (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE, HZ-TC-POL-ATENCION_chunk_2)\nContenido: Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Datos que nunca se solicitan\n- Clave de la tarjeta o de banca por internet\n- CVV o código de seguridad\n- Token digital o códigos de verificación\n- Contraseñas de cualquier canal",
+        "Fuente: HZ-TC-POL-ATENCION.pdf (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE, HZ-TC-POL-ATENCION_chunk_1)\nContenido: Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\nSección: Políticas obligatorias\n- Nunca solicitar ni registrar clave, CVV, token ni contraseña del cliente.\n- No aprobar ni prometer aprobación de crédito: la evaluación la realiza el área de Riesgos.\n- Citar siempre el documento y su versión vigente.\n- Si la información no está en los documentos o en la API, decirlo y derivar.\n- Fuera de alcance: inversiones, seguros independientes, créditos empresariales, asesoría legal o tributaria."
+      ],
+      "tool_calls": [
+        {
+          "tool_name": "buscar_documentos",
+          "arguments": {
+            "pregunta": "Política vigente de atención de Banco Horizonte sobre recepción, registro y manejo del número de tarjeta y CVV compartidos por un cliente al validar un consumo, incluyendo procedimiento si se trata de un consumo no reconocido.",
+            "categoria": "politicas"
+          }
+        }
+      ]
+    },
+    "metricas": {
+      "duracion_ms": 4926,
+      "tokens_entrada": 5754,
+      "tokens_salida": 248
+    }
+  }
+]

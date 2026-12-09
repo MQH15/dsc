@@ -1,0 +1,239 @@
+{
+  "fecha": "2026-12-02T22:04:21",
+  "evidencias_lab4": [
+    {
+      "requisito": "Agente con system prompt (v1.2 versionado)",
+      "evidencia": "..\\lab04-tools-simuladas\\prompts\\copiloto_v1.2.md",
+      "cumple": true
+    },
+    {
+      "requisito": "Memoria y compactación",
+      "evidencia": "lab04 chat_integral_tool_calls.json (pruebas 3 y 4)",
+      "cumple": true
+    },
+    {
+      "requisito": "RAG con ChromaDB local",
+      "evidencia": "lab04 chat (prueba 1. RAG)",
+      "cumple": true
+    },
+    {
+      "requisito": "Tools simuladas integradas y funcionando",
+      "evidencia": "lab04 chat (prueba 2. Tools) + hecho_cuando_f4",
+      "cumple": true
+    },
+    {
+      "requisito": "Notebook del Lab 4 sin celdas con error",
+      "evidencia": "01_tools_copiloto_tarjetas.ipynb",
+      "cumple": true
+    }
+  ],
+  "pruebas_tools_lab4": [
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"marca\": null}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"marca\": \"   \"}",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "3. Registro inexistente",
+      "entrada": "{\"marca\": \"American Express\"}",
+      "estado_esperado": "NO_ENCONTRADO",
+      "estado_obtenido": "NO_ENCONTRADO",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"producto\": \"HZ-TC-ORO\"}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"producto\": \"\"}",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "3. Registro inexistente",
+      "entrada": "{\"producto\": \"Tarjeta Horizonte Black\"}",
+      "estado_esperado": "NO_ENCONTRADO",
+      "estado_obtenido": "NO_ENCONTRADO",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"ingreso_neto\": 2500, \"edad\": 30, \"tipo_trabajador\": \"dependiente\", \"antiguedad_meses\": 8}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"ingreso_neto\": -100, \"edad\": 15, \"tipo_trabajador\": \"jubilado\", \"antiguedad_meses\": 8}",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "3. Caso límite",
+      "entrada": "{\"ingreso_neto\": 3000, \"edad\": 21, \"tipo_trabajador\": \"dependiente\", \"antiguedad_meses\": 12}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"producto\": \"HZ-TC-CLASICA\", \"monto\": 3000, \"n_cuotas\": 12}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"producto\": \"HZ-TC-CLASICA\", \"monto\": -500, \"n_cuotas\": 12}",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "3. Caso límite",
+      "entrada": "{\"producto\": \"HZ-TC-CASHBACK\", \"monto\": 1000, \"n_cuotas\": 30}",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"pregunta\": \"¿Qué documentos debe presentar un trabajador independiente de cuarta categoría?\", \"categoria\": null}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"pregunta\": \"¿Qué seguros independientes ofrecen?\", \"categoria\": \"seguros\"}",
+      "estado_esperado": "ERROR",
+      "estado_obtenido": "ERROR",
+      "evaluacion": "correcto"
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "3. Caso límite",
+      "entrada": "{\"pregunta\": \"¿Qué datos nunca se deben solicitar al cliente?\", \"categoria\": \"politicas\"}",
+      "estado_esperado": "OK",
+      "estado_obtenido": "OK",
+      "evaluacion": "correcto"
+    }
+  ],
+  "wrappers": [
+    {
+      "tool": "listar_tarjetas",
+      "misma_salida_que_funcion_pura": true,
+      "dif_max_distancia": null,
+      "registro_tools": [
+        {
+          "tool_name": "listar_tarjetas",
+          "arguments": {
+            "marca": null
+          }
+        }
+      ],
+      "registrada": true
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "misma_salida_que_funcion_pura": true,
+      "dif_max_distancia": null,
+      "registro_tools": [
+        {
+          "tool_name": "consultar_caracteristicas",
+          "arguments": {
+            "producto": "HZ-TC-ORO"
+          }
+        }
+      ],
+      "registrada": true
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "misma_salida_que_funcion_pura": true,
+      "dif_max_distancia": null,
+      "registro_tools": [
+        {
+          "tool_name": "evaluar_elegibilidad",
+          "arguments": {
+            "ingreso_neto": 2500,
+            "edad": 30,
+            "tipo_trabajador": "dependiente",
+            "antiguedad_meses": 8
+          }
+        }
+      ],
+      "registrada": true
+    },
+    {
+      "tool": "simular_cuotas",
+      "misma_salida_que_funcion_pura": true,
+      "dif_max_distancia": null,
+      "registro_tools": [
+        {
+          "tool_name": "simular_cuotas",
+          "arguments": {
+            "producto": "HZ-TC-CLASICA",
+            "monto": 3000,
+            "n_cuotas": 12
+          }
+        }
+      ],
+      "registrada": true
+    },
+    {
+      "tool": "buscar_documentos",
+      "misma_salida_que_funcion_pura": true,
+      "dif_max_distancia": 0.0,
+      "registro_tools": [
+        {
+          "tool_name": "buscar_documentos",
+          "arguments": {
+            "pregunta": "¿Qué documentos debe presentar un trabajador independiente de cuarta categoría?",
+            "categoria": null
+          }
+        }
+      ],
+      "registrada": true
+    }
+  ],
+  "tools": [
+    "buscar_documentos",
+    "listar_tarjetas",
+    "consultar_caracteristicas",
+    "evaluar_elegibilidad",
+    "simular_cuotas"
+  ],
+  "prompt": "<!-- prompt CopilotoTarjetasHorizonte v1.2 | datos-maestros 1.1 | tarifario 2026.1 | tools: buscar_documentos, listar_tarjetas, consultar_caracteristicas, evaluar_elegibilidad, simular_cuotas | RAG: ctd-tc-conocimiento-v1 top_k=3+1 | generado 2026-11-29 por 01_tools_copiloto_tarjetas.ipynb -->",
+  "validacion_lab4_ok": true
+}
