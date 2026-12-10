@@ -1,0 +1,33 @@
+# Python 3.11 recomendado (probado en Windows 11 con Python 3.11.9)
+# Para torch solo CPU (más liviano) instalar con:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+# LLM: Microsoft Agent Framework + Azure AI Foundry (como en los laboratorios)
+agent-framework-core==1.27.0
+agent-framework-openai==1.18.2
+azure-identity==1.27.1
+python-dotenv==1.2.4
+
+# RAG
+chromadb==1.5.9
+sentence-transformers==6.3.0
+torch==2.15.0
+rank-bm25==0.2.2
+
+# API simulada de productos
+fastapi==0.162.7
+uvicorn==0.56.0
+httpx==0.28.1
+
+# Observabilidad
+opentelemetry-api==1.45.3
+opentelemetry-sdk==1.45.3
+tiktoken==0.14.0
+# Opcional: exportar trazas a Application Insights
+# azure-monitor-opentelemetry==1.8.12
+
+# App y evaluación
+streamlit==1.68.0
+pandas==3.1.2
+pydantic==2.14.4
+tabulate==0.10.0
