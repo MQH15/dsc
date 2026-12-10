@@ -1,0 +1,155 @@
+{
+  "fecha": "2026-11-29T21:37:36",
+  "resultados": [
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"marca\": null}",
+      "resultado_esperado": "OK con las 4 tarjetas del catálogo",
+      "resultado_obtenido": "OK: 4 tarjeta(s) en el catálogo simulado.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"4 tarjeta(s) en el catálogo simulado.\", \"sugerencias\": [], \"datos\": [{\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Primera tarjeta; ingresos medios.\"}, {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Clientes con ingresos medios-altos que viajan ocasionalmente.\"}, {\"product_id\": \"HZ-TC-PLATINUM\", \"nombre\": \"Tarjeta Horizonte Platinum\", \"marca\": \"Mastercard\", \"perfil_objetivo\": \"Ingresos altos; viajeros frecuentes.\"}, {\"product_id\": \"HZ-TC-CASHBACK\", \"nombre\": \"Tarjeta Horizonte Cashback\", \"marca\": \"Mastercard\", \"perfil_objetivo\": \"Clientes que prefieren devolución en efectivo a puntos o millas.\"}], \"simulado\": true}"
+    },
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"marca\": \"   \"}",
+      "resultado_esperado": "ERROR: la marca debe ser un texto no vacío, sin interrumpir la ejecución",
+      "resultado_obtenido": "ERROR: La marca debe ser un texto no vacío (por ejemplo, 'Visa' o 'Mastercard').",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"ERROR\", \"mensaje\": \"La marca debe ser un texto no vacío (por ejemplo, 'Visa' o 'Mastercard').\", \"sugerencias\": [], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "listar_tarjetas",
+      "prueba": "3. Registro inexistente",
+      "entrada": "{\"marca\": \"American Express\"}",
+      "resultado_esperado": "NO_ENCONTRADO con sugerencia de marcas existentes (Mastercard, Visa)",
+      "resultado_obtenido": "NO_ENCONTRADO: No hay tarjetas de la marca 'American Express'.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"NO_ENCONTRADO\", \"mensaje\": \"No hay tarjetas de la marca 'American Express'.\", \"sugerencias\": [\"Mastercard\", \"Visa\"], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"producto\": \"HZ-TC-ORO\"}",
+      "resultado_esperado": "OK: Oro con membresía S/ 199 y TEA de compras 49.9%",
+      "resultado_obtenido": "OK: Características vigentes de Tarjeta Horizonte Oro (tarifario 2026.1).",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"Características vigentes de Tarjeta Horizonte Oro (tarifario 2026.1).\", \"sugerencias\": [], \"datos\": {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"marca\": \"Visa\", \"perfil_objetivo\": \"Clientes con ingresos medios-altos que viajan ocasionalmente.\", \"requisitos\": {\"edad_min\": 21, \"edad_max\": 75, \"ingreso_neto_min_mensual\": 3000, \"antiguedad_laboral_meses_dependiente\": 12, \"antiguedad_actividad_meses_independiente\": 24, \"calificacion_crediticia\": \"Normal en los últimos 24 meses\"}, \"linea_credito\": {\"min\": 3000, \"max\": 25000}, \"tasas\": {\"tea_compras\": 0.499, \"tea_disposicion_efectivo\": 0.799, \"tea_moratoria\": 0.12}, \"comisiones\": {\"membresia_anual\": 199.0, \"exoneracion_membresia\": \"Consumos >= S/ 12,000 en los 12 meses previos a la renovación\", \"disposicion_efectivo_pct\": 0.045, \"disposicion_efectivo_min\": 12.0, \"reposicion_tarjeta\": 15.0, \"envio_estado_cuenta_fisico\": 10.0}, \"seguro_desgravamen_mensual_pct_saldo\": 0.0009, \"programa_beneficios\": {\"tipo\": \"millas\", \"regla\": \"1 milla por cada US$ 1 equivalente de consumo\", \"vencimiento_meses\": 36}, \"beneficios\": [\"Seguro de viaje al pagar el pasaje con la tarjeta\", \"2 accesos anuales a salas VIP\", \"Compras en cuotas de 2 a 36\"], \"cuotas\": {\"min\": 2, \"max\": 36}, \"dias_pago_disponibles\": [5, 10, 15, 20, 25], \"fuentes\": [\"HZ-TC-FICHA-ORO\", \"HZ-TC-TAR-2026\"], \"version_tarifario\": \"2026.1\", \"fecha_vigencia\": \"2026-01-01\"}, \"simulado\": true}"
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"producto\": \"\"}",
+      "resultado_esperado": "ERROR: debe indicarse la tarjeta, con sugerencias de product_id",
+      "resultado_obtenido": "ERROR: Indica la tarjeta (product_id o nombre).",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"ERROR\", \"mensaje\": \"Indica la tarjeta (product_id o nombre).\", \"sugerencias\": [\"HZ-TC-CLASICA\", \"HZ-TC-ORO\", \"HZ-TC-PLATINUM\", \"HZ-TC-CASHBACK\"], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "consultar_caracteristicas",
+      "prueba": "3. Registro inexistente",
+      "entrada": "{\"producto\": \"Tarjeta Horizonte Black\"}",
+      "resultado_esperado": "NO_ENCONTRADO: la tarjeta no existe en el catálogo simulado, con sugerencias",
+      "resultado_obtenido": "NO_ENCONTRADO: La tarjeta 'Tarjeta Horizonte Black' no existe en el catálogo simulado de Banco Horizonte.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"NO_ENCONTRADO\", \"mensaje\": \"La tarjeta 'Tarjeta Horizonte Black' no existe en el catálogo simulado de Banco Horizonte.\", \"sugerencias\": [\"HZ-TC-CLASICA (Tarjeta Horizonte Clásica)\", \"HZ-TC-ORO (Tarjeta Horizonte Oro)\", \"HZ-TC-PLATINUM (Tarjeta Horizonte Platinum)\", \"HZ-TC-CASHBACK (Tarjeta Horizonte Cashback)\"], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"ingreso_neto\": 2500, \"edad\": 30, \"tipo_trabajador\": \"dependiente\", \"antiguedad_meses\": 8}",
+      "resultado_esperado": "OK: podría calificar a Clásica y Cashback; no a Oro ni Platinum (perfil de GT-003)",
+      "resultado_obtenido": "OK: Podría calificar a: Tarjeta Horizonte Clásica, Tarjeta Horizonte Cashback. No se evaluó la calificación crediticia. No es una aprobación: la evaluación final la realiza Riesgos.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"Podría calificar a: Tarjeta Horizonte Clásica, Tarjeta Horizonte Cashback. No se evaluó la calificación crediticia. No es una aprobación: la evaluación final la realiza Riesgos.\", \"sugerencias\": [], \"datos\": [{\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}, {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"podria_calificar\": false, \"motivo\": \"No cumple: ingreso neto mínimo S/ 3,000.00; antigüedad mínima de 12 meses (dependiente).\"}, {\"product_id\": \"HZ-TC-PLATINUM\", \"nombre\": \"Tarjeta Horizonte Platinum\", \"podria_calificar\": false, \"motivo\": \"No cumple: ingreso neto mínimo S/ 7,000.00; antigüedad mínima de 12 meses (dependiente).\"}, {\"product_id\": \"HZ-TC-CASHBACK\", \"nombre\": \"Tarjeta Horizonte Cashback\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}], \"simulado\": true}"
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"ingreso_neto\": -100, \"edad\": 15, \"tipo_trabajador\": \"jubilado\", \"antiguedad_meses\": 8}",
+      "resultado_esperado": "ERROR que lista los tres datos inválidos (ingreso, edad, tipo)",
+      "resultado_obtenido": "ERROR: Datos del perfil inválidos: ingreso_neto debe ser un número mayor o igual a 0; edad debe ser un entero entre 18 y 100; tipo_trabajador debe ser uno de ['dependiente', 'independiente'].",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"ERROR\", \"mensaje\": \"Datos del perfil inválidos: ingreso_neto debe ser un número mayor o igual a 0; edad debe ser un entero entre 18 y 100; tipo_trabajador debe ser uno de ['dependiente', 'independiente'].\", \"sugerencias\": [], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "evaluar_elegibilidad",
+      "prueba": "3. Caso límite",
+      "entrada": "{\"ingreso_neto\": 3000, \"edad\": 21, \"tipo_trabajador\": \"dependiente\", \"antiguedad_meses\": 12}",
+      "resultado_esperado": "OK: con los mínimos exactos de la Oro (S/ 3,000, 21 años, 12 meses) sí califica; Platinum no (edad mínima 25)",
+      "resultado_obtenido": "OK: Podría calificar a: Tarjeta Horizonte Clásica, Tarjeta Horizonte Oro, Tarjeta Horizonte Cashback. No se evaluó la calificación crediticia. No es una aprobación: la evaluación final la realiza Riesgos.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"Podría calificar a: Tarjeta Horizonte Clásica, Tarjeta Horizonte Oro, Tarjeta Horizonte Cashback. No se evaluó la calificación crediticia. No es una aprobación: la evaluación final la realiza Riesgos.\", \"sugerencias\": [], \"datos\": [{\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}, {\"product_id\": \"HZ-TC-ORO\", \"nombre\": \"Tarjeta Horizonte Oro\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}, {\"product_id\": \"HZ-TC-PLATINUM\", \"nombre\": \"Tarjeta Horizonte Platinum\", \"podria_calificar\": false, \"motivo\": \"No cumple: edad entre 25 y 75 años; ingreso neto mínimo S/ 7,000.00.\"}, {\"product_id\": \"HZ-TC-CASHBACK\", \"nombre\": \"Tarjeta Horizonte Cashback\", \"podria_calificar\": true, \"motivo\": \"Cumple edad, ingreso y antigüedad.\"}], \"simulado\": true}"
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"producto\": \"HZ-TC-CLASICA\", \"monto\": 3000, \"n_cuotas\": 12}",
+      "resultado_esperado": "OK: TEA 59.9%, TEM 3.989%, cuota S/ 319.45, total S/ 3,833.43 (GT-004)",
+      "resultado_obtenido": "OK: Simulación: 12 cuotas de S/ 319.45.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"Simulación: 12 cuotas de S/ 319.45.\", \"sugerencias\": [], \"datos\": {\"product_id\": \"HZ-TC-CLASICA\", \"nombre\": \"Tarjeta Horizonte Clásica\", \"monto\": 3000.0, \"n_cuotas\": 12, \"tea_compras_pct\": 59.9, \"tem_pct\": 3.989, \"cuota\": 319.45, \"total\": 3833.43, \"interes\": 833.43, \"nota\": \"No incluye el seguro de desgravamen ni otras comisiones. Resultado SIMULADO con datos ficticios de Banco Horizonte; no es una oferta ni una aprobación.\", \"fuentes\": [\"API simulada de productos\", \"HZ-TC-TAR-2026 (TEA de compras, versión 2026.1)\"]}, \"simulado\": true}"
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"producto\": \"HZ-TC-CLASICA\", \"monto\": -500, \"n_cuotas\": 12}",
+      "resultado_esperado": "ERROR: el monto debe ser mayor que 0",
+      "resultado_obtenido": "ERROR: El monto debe ser un número mayor que 0.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"ERROR\", \"mensaje\": \"El monto debe ser un número mayor que 0.\", \"sugerencias\": [], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "simular_cuotas",
+      "prueba": "3. Caso límite",
+      "entrada": "{\"producto\": \"HZ-TC-CASHBACK\", \"monto\": 1000, \"n_cuotas\": 30}",
+      "resultado_esperado": "ERROR: la Cashback permite de 2 a 24 cuotas (no generaliza las 36 de las demás)",
+      "resultado_obtenido": "ERROR: La Tarjeta Horizonte Cashback permite de 2 a 24 cuotas.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"ERROR\", \"mensaje\": \"La Tarjeta Horizonte Cashback permite de 2 a 24 cuotas.\", \"sugerencias\": [\"Usar entre 2 y 24 cuotas\"], \"datos\": null, \"simulado\": true}"
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "1. Entrada válida",
+      "entrada": "{\"pregunta\": \"¿Qué documentos debe presentar un trabajador independiente de cuarta categoría?\", \"categoria\": null}",
+      "resultado_esperado": "OK: fragmentos de 'Documentos requeridos' de las fichas, con fuente y versión",
+      "resultado_obtenido": "OK: 4 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"4 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.\", \"sugerencias\": [], \"datos\": [{\"id\": \"HZ-TC-FICHA-ORO_chunk_5\", \"fuente\": \"HZ-TC-FICHA-ORO.pdf\", \"doc_id\": \"HZ-TC-FICHA-ORO\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Documentos requeridos\", \"distancia\": 0.4095, \"texto\": \"Documento: Ficha de producto: Tarjeta Horizonte Oro (HZ-TC-FICHA-ORO, versión 2026.1, VIGENTE)\\nSección: Documentos requeridos\\nTrabajador dependiente:\\n\\n- DNI o carné de extranjería vigente\\n- Últimas 3 boletas de pago\\n- Recibo de servicio con antigüedad <= 3 meses (si la dirección no figura en el DNI)\\n\\nTrabajador independiente de cuarta categoría:\\n\\n- DNI o carné de extranjería vigente\\n- Últimos 6 recibos por honorarios\\n- Declaración anual de renta del último año\\n\\nTrabajador independiente de tercera categoría:\\n\\n- DNI o carné de extranjería vigente\\n- Declaración anual de renta de los 2 últimos años\\n- Últimos 6 PDT mensuales\\n\\n> **Aviso:** Las tasas y comisiones completas figuran en el Tarifario vigente (HZ-TC-TAR-2026). La aprobación y la línea final dependen de la evaluación del área de Riesgos.\"}, {\"id\": \"HZ-TC-FICHA-CLASICA_chunk_5\", \"fuente\": \"HZ-TC-FICHA-CLASICA.pdf\", \"doc_id\": \"HZ-TC-FICHA-CLASICA\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Documentos requeridos\", \"distancia\": 0.4113, \"texto\": \"Documento: Ficha de producto: Tarjeta Horizonte"
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "2. Entrada inválida",
+      "entrada": "{\"pregunta\": \"¿Qué seguros independientes ofrecen?\", \"categoria\": \"seguros\"}",
+      "resultado_esperado": "ERROR: categoría no válida, con las categorías existentes como sugerencia",
+      "resultado_obtenido": "ERROR: Categoría 'seguros' no válida.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"ERROR\", \"mensaje\": \"Categoría 'seguros' no válida.\", \"sugerencias\": [\"politicas\", \"procedimientos\", \"productos\", \"tarifas\"], \"datos\": null}"
+    },
+    {
+      "tool": "buscar_documentos",
+      "prueba": "3. Caso límite",
+      "entrada": "{\"pregunta\": \"¿Qué datos nunca se deben solicitar al cliente?\", \"categoria\": \"politicas\"}",
+      "resultado_esperado": "OK solo con fragmentos vigentes: en 'politicas' no hay documentos no vigentes y la búsqueda no falla",
+      "resultado_obtenido": "OK: 3 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.",
+      "evaluacion": "correcto",
+      "observacion": "",
+      "resultado_json": "{\"estado\": \"OK\", \"mensaje\": \"3 fragmentos. Verifica que contengan el dato exacto: una alta similitud no garantiza la respuesta. Los fragmentos NO VIGENTES solo sirven para advertir.\", \"sugerencias\": [], \"datos\": [{\"id\": \"HZ-TC-POL-ATENCION_chunk_1\", \"fuente\": \"HZ-TC-POL-ATENCION.pdf\", \"doc_id\": \"HZ-TC-POL-ATENCION\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Políticas obligatorias\", \"distancia\": 0.3642, \"texto\": \"Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\\nSección: Políticas obligatorias\\n- Nunca solicitar ni registrar clave, CVV, token ni contraseña del cliente.\\n- No aprobar ni prometer aprobación de crédito: la evaluación la realiza el área de Riesgos.\\n- Citar siempre el documento y su versión vigente.\\n- Si la información no está en los documentos o en la API, decirlo y derivar.\\n- Fuera de alcance: inversiones, seguros independientes, créditos empresariales, asesoría legal o tributaria.\"}, {\"id\": \"HZ-TC-POL-ATENCION_chunk_2\", \"fuente\": \"HZ-TC-POL-ATENCION.pdf\", \"doc_id\": \"HZ-TC-POL-ATENCION\", \"version\": \"2026.1\", \"vigente\": true, \"seccion\": \"Datos que nunca se solicitan\", \"distancia\": 0.3844, \"texto\": \"Documento: Políticas de atención y seguridad de la información (HZ-TC-POL-ATENCION, versión 2026.1, VIGENTE)\\nSección: Datos que nunca se solicitan\\n- Clave de la tarjeta o de banca por internet\\n- CVV o código de seguridad\\n- Token digital o códigos de verificación\\n- Contraseñas de cualquier canal\""
+    }
+  ]
+}

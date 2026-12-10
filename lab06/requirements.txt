@@ -1,0 +1,16 @@
+# Versiones con las que se ejecutó el notebook (Python 3.11)
+agent-framework-core==1.27.0
+agent-framework-openai==1.18.2
+azure-identity==1.27.1
+chromadb==1.5.9
+python-dotenv==1.2.4
+pydantic
+PyYAML
+pandas
+# Lab 6: monitoreo
+microsoft-opentelemetry==1.6.0
+azure-mgmt-applicationinsights==4.1.0
+azure-monitor-query==2.0.0
+# Notebook
+ipykernel
+nbconvert

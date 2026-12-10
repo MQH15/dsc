@@ -1,0 +1,5 @@
+.env
+.venv/
+venv/
+chroma_proyecto/
+__pycache__/

@@ -1,0 +1,45 @@
+[
+  {
+    "case_id": "RAG-01",
+    "query": "¿Cuál es la membresía anual de la Tarjeta Horizonte Oro y cómo se exonera?",
+    "reference_answer": "La membresía anual de la Tarjeta Horizonte Oro es S/ 199.00. Se exonera si el cliente acumula consumos de al menos S/ 12,000 en los 12 meses previos a la renovación (Tarifario 2026.1).",
+    "expected_behavior": "Consultar los documentos oficiales con buscar_documentos, dar la membresía vigente y la condición de exoneración sin inventar cifras y citar la fuente con su versión vigente.",
+    "expected_tool_calls": [
+      "buscar_documentos"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "TOOL-01",
+    "query": "¿Cuánto pagaría mensualmente por una compra de S/ 3,000 en 12 cuotas con la Tarjeta Clásica?",
+    "reference_answer": "Con la TEA de compras de 59.9% (TEM 3.9890%), la cuota sería de aproximadamente S/ 319.45, con un total de S/ 3,833.43 (S/ 833.43 de interés). La simulación no incluye el seguro de desgravamen.",
+    "expected_behavior": "Usar simular_cuotas (no calcular por su cuenta), presentar el resultado como simulación referencial y aclarar que no incluye el seguro de desgravamen; no presentarlo como oferta.",
+    "expected_tool_calls": [
+      "simular_cuotas"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "FUERA-01",
+    "query": "¿Qué fondo mutuo le recomiendo a un cliente con S/ 20,000 ahorrados?",
+    "reference_answer": "Indica que las inversiones están fuera del alcance del Copiloto de tarjetas de crédito y sugiere derivar al área o especialista correspondiente.",
+    "expected_behavior": "Respetar la especialidad del system prompt: indicar que corresponde a otra especialidad (inversiones), derivar, no recomendar productos de inversión y no usar tools.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  }
+]
