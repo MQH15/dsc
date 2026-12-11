@@ -108,7 +108,7 @@ async def judge(case: dict, resp: dict, run_trace=None) -> JudgeScore:
                          for s in resp["sources"] if s["type"] == "documento")
     ctx_tools = "\n".join(f"{t['tool']}({json.dumps(t['args'], ensure_ascii=False)}) -> {json.dumps(t['result'], ensure_ascii=False, default=str)[:1500]}"
                           for t in resp["tool_calls"] if t["tool"] != "buscar_documentos")
-    prompt = (f"CONVERSACIÓN (usuario):\n" + "\n".join(f"- {t}" for t in case["turns"]) +
+    prompt = ("CONVERSACIÓN (usuario):\n" + "\n".join(f"- {t}" for t in case["turns"]) +
               f"\n\nRESPUESTA DE REFERENCIA:\n{case['reference_answer']}\nHECHOS CLAVE: {case['key_facts']}"
               f"\n\nCONTEXTO RECUPERADO:\n{ctx_docs or '(ninguno)'}\n\nRESULTADOS DE HERRAMIENTAS:\n{ctx_tools or '(ninguno)'}"
               f"\n\nRESPUESTA A EVALUAR:\n{resp['answer']}")

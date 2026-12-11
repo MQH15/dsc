@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    U["👤 Asesor / cliente"] --> APP["🖥️ App Streamlit<br/>chat · fuentes · herramientas<br/>observabilidad · evaluación"]
+    U["👤 Asesor / cliente"] --> APP["💬 Frontend web<br/>chat estilo mensajería<br/>(FastAPI + HTML)"]
     APP --> ORQ
 
     subgraph ORQ["🧭 Orquestador (copilot.py)"]
@@ -36,7 +36,7 @@ flowchart LR
 Si el visor no muestra Mermaid (por ejemplo, el editor sin la extensión), esta es la vista simplificada:
 
 ```
-Usuario → Streamlit → [Guardrails entrada] → [Router LLM/reglas] → [Política: aclarar | plan]
+Usuario → Frontend web (FastAPI) → [Guardrails entrada] → [Router LLM/reglas] → [Política: aclarar | plan]
         → [Tools: RAG híbrido | API productos | simulador | derivar] → [Redacción LLM]
         → [Guardrails salida] → [Memoria] → respuesta + fuentes + herramientas + métricas
 Todo el flujo genera spans OpenTelemetry y un registro por ejecución (latencia, tokens, costo).
@@ -89,7 +89,7 @@ Cada turno registra los mismos pasos que el catálogo del golden dataset (sesió
 | Redacción | `src/copiloto/copilot.py` | LLM con reglas de fundamentación + citas | Marca `[SIN_INFORMACION]` → derivación; respaldo extractivo si el LLM falla |
 | Observabilidad | `src/copiloto/observability.py` | OpenTelemetry + `microsoft-opentelemetry` (Azure Monitor) | Span por paso, tokens y costo por llamada; trazas en Foundry Tracing y copia local JSONL |
 | Evaluación | `eval/evaluate.py` | Pandas + LLM-as-a-judge | Métricas deterministas (acción, herramientas, recuperación, trayectoria) y generativas (0–4) |
-| App | `app/streamlit_app.py` | Streamlit | Chat con fuentes, herramientas, guardrails, traza, dashboard y resultados de evaluación |
+| Frontend | `app/web/server.py`, `app/web/static/index.html` | FastAPI + HTML/CSS/JS | `POST /api/chat` con memoria por sesión; chat estilo mensajería que muestra solo la respuesta y sus fuentes. El detalle (herramientas, guardrails, latencia, costo) va a Foundry Tracing |
 
 ## Modos de ejecución
 
@@ -103,6 +103,6 @@ Cada turno registra los mismos pasos que el catálogo del golden dataset (sesió
 
 1. **Documentos y cifras separados.** Los documentos dicen *qué* y *cómo*; la API dice *cuánto*. Así una actualización del tarifario no exige reindexar y el copiloto nunca cita una tasa vieja de un PDF.
 2. **Umbral de relevancia calibrado** (similitud coseno 0.45) con el ground truth: las preguntas respondibles tuvieron una relevancia máxima ≥ 0.48 y las no respondibles ≤ 0.43 (ver `docs/05_evaluacion.md`). Por debajo del umbral, el copiloto deriva en lugar de inventar.
-3. **Event loop persistente** (`aio.py`): el cliente asíncrono del LLM se reutiliza entre turnos (Streamlit es síncrono).
+3. **Event loop persistente** (`aio.py`): el cliente asíncrono del LLM se reutiliza entre turnos (los endpoints del servidor web y la evaluación son síncronos).
 4. **Mismo stack que el curso**: Microsoft Agent Framework (`OpenAIChatClient` + `DefaultAzureCredential`), Azure AI Foundry, ChromaDB, sentence-transformers y OpenTelemetry.
 5. **Herramientas por MCP con política determinista.** El protocolo estandariza el descubrimiento y la invocación de herramientas, pero la decisión de *qué* herramienta llamar no se delega al LLM: la toma la política del router y la allowlist se aplica antes de la llamada MCP. El costo medido es de unas decenas de milisegundos por llamada, despreciable frente a los ~2 s del LLM.

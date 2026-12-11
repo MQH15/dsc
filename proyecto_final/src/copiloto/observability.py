@@ -19,7 +19,7 @@ import time
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Any
 
 from opentelemetry import trace
 from opentelemetry.sdk.resources import Resource
@@ -224,10 +224,3 @@ class RunTrace:
             f.write(json.dumps(summary, ensure_ascii=False, default=str) + "\n")
         return summary
 
-
-def load_runs(limit: Optional[int] = None) -> list[dict]:
-    if not RUNS_FILE.exists():
-        return []
-    with open(RUNS_FILE, encoding="utf-8") as f:
-        rows = [json.loads(l) for l in f if l.strip()]
-    return rows[-limit:] if limit else rows

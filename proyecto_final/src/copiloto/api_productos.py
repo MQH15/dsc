@@ -9,7 +9,6 @@ de modo que la llamada siempre atraviesa la capa HTTP/validación de la API).
 from __future__ import annotations
 
 import json
-import math
 from functools import lru_cache
 from typing import Optional
 
@@ -134,6 +133,3 @@ def tasa_plazo_fijo(plazo_dias: int, monto: float = 0.0):
         out["interes_estimado"] = round(monto * ((1 + trea / 100) ** (plazo_dias / 360) - 1), 2)
     return out
 
-
-def _round_up(x: float) -> float:
-    return math.ceil(x * 100) / 100

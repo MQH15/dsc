@@ -7,7 +7,6 @@ output_guardrails → update_memory
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import uuid
 from typing import Any, Optional
@@ -19,7 +18,7 @@ from .llm import complete, llm_available
 from .memory import ConversationMemory, PendingClarification
 from .observability import RunTrace
 from .rag import get_retriever
-from .router import PRODUCT_NAMES, Plan, plan as make_plan
+from .router import Plan, plan as make_plan
 from .tools import ToolResult, list_mcp_tools, run_tool, tools_transport
 
 NO_INFO_MARK = "[SIN_INFORMACION]"
