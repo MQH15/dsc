@@ -45,44 +45,6 @@ def new_copilot(use_llm: bool, top_k: int):
     st.session_state.messages = []
 
 
-def render_meta(meta: dict):
-    m = meta["metrics"]
-    cols = st.columns(6)
-    cols[0].caption(f"**Acción:** {ACTION_LABEL.get(meta['action'], meta['action'])}")
-    cols[1].caption(f"**Intención:** {meta['intent']}")
-    cols[2].caption(f"**Router:** {meta['router']}")
-    cols[3].caption(f"**Latencia:** {m['latency_ms']:.0f} ms")
-    cols[4].caption(f"**Tokens:** {m['input_tokens']}→{m['output_tokens']}")
-    cols[5].caption(f"**Costo:** ${m['cost_usd']:.5f}")
-
-    docs = [s for s in meta["sources"] if s["type"] == "documento"]
-    apis = [s for s in meta["sources"] if s["type"] == "api"]
-    with st.expander(f"📚 Fuentes ({len(docs)} documentos, {len(apis)} API)"):
-        for s in docs:
-            st.markdown(f"**{s['doc_id']}** · {s['titulo']} › _{s['section']}_ — relevancia `{s['relevance']}`")
-            st.caption(s["snippet"])
-        for s in apis:
-            st.markdown(f"**{s['titulo']}** · `{s['tool']}` {json.dumps(s['args'], ensure_ascii=False)}")
-        if not docs and not apis:
-            st.caption("Sin fuentes (aclaración, rechazo o saludo).")
-    with st.expander(f"🛠️ Herramientas usadas ({len(meta['tool_calls'])})"):
-        for t in meta["tool_calls"]:
-            icon = "✅" if t["ok"] else "❌"
-            via = " · vía MCP" if t.get("transport") == "mcp" else ""
-            st.markdown(f"{icon} `{t['tool']}` — {t['latency_ms']:.0f} ms{via}")
-            st.code(json.dumps({"args": t["args"], "resultado": t["result"]}, ensure_ascii=False, indent=2, default=str)[:3000],
-                    language="json")
-    with st.expander("🛡️ Guardrails y 🔎 traza"):
-        st.markdown("**Banderas:** " + (", ".join(f"`{f}`" for f in meta["guardrail_flags"]) or "ninguna"))
-        st.markdown("**Pipeline:** " + " → ".join(meta["pipeline"]))
-        steps = pd.DataFrame([{k: v for k, v in s.items() if k in ("step", "status", "latency_ms", "tool", "intent", "mode")}
-                              for s in meta["steps"]])
-        st.dataframe(steps, hide_index=True, use_container_width=True)
-        if meta["llm_calls"]:
-            st.dataframe(pd.DataFrame(meta["llm_calls"]), hide_index=True, use_container_width=True)
-        st.caption(f"run_id: {meta['run_id']}")
-
-
 # ===================================================================== páginas
 def page_chat(info: dict):
     s = get_settings()
@@ -120,8 +82,6 @@ def page_chat(info: dict):
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
-            if msg.get("meta"):
-                render_meta(msg["meta"])
 
     prompt = st.chat_input("Escribe tu consulta sobre productos o procedimientos…") or st.session_state.pop("pending_prompt", None)
     if prompt:
@@ -132,7 +92,6 @@ def page_chat(info: dict):
             with st.spinner("Pensando…"):
                 resp = st.session_state.copilot.ask_sync(prompt)
             st.markdown(resp["answer"])
-            render_meta(resp)
         st.session_state.messages.append({"role": "assistant", "content": resp["answer"], "meta": resp})
 
 

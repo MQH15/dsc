@@ -27,7 +27,7 @@ Un **Copiloto Cognitivo de Asistencia Bancaria**: un workflow agéntico que
 |---|---|---|
 | **Especialista de negocio** (asesor de agencia, banca por teléfono, back office) — usuario principal | Resolver dudas sobre productos y procedimientos mientras atiende un caso, con respuesta citada | "¿Qué documentos pide el hipotecario?" · "Simula un préstamo de S/ 10,000 a 24 meses para el cliente" |
 | Supervisor / equipo de calidad | Auditar respuestas | Revisa trazas, fuentes y banderas de guardrails |
-| Dueño de producto / riesgos | Controlar que no se informen datos desactualizados ni se prometan aprobaciones | Revisa el dashboard y la evaluación |
+| Dueño de producto / riesgos | Controlar que no se informen datos desactualizados ni se prometan aprobaciones | Revisa las trazas en Foundry y la evaluación |
 
 **Escenario de atención:** un cliente llega a la agencia (o llama) con una duda. El especialista escribe la consulta en el copiloto y recibe en segundos la respuesta con requisitos, pasos o cifras vigentes y las fuentes citadas. Si falta un dato (producto, monto, plazo), el copiloto lo pide. Si la consulta es una operación que el copiloto no puede ejecutar, o no hay evidencia, lo deriva.
 

@@ -5,6 +5,7 @@
 # LLM: Microsoft Agent Framework + Azure AI Foundry (como en los laboratorios)
 agent-framework-core==1.27.0
 agent-framework-openai==1.18.2
+fastmcp==4.2.8
 azure-identity==1.27.1
 python-dotenv==1.2.4
 
@@ -23,11 +24,11 @@ httpx==0.28.1
 opentelemetry-api==1.45.3
 opentelemetry-sdk==1.45.3
 tiktoken==0.14.0
-# Opcional: exportar trazas a Application Insights
-# azure-monitor-opentelemetry==1.8.12
+# Tracing en Foundry / Application Insights (como en la sesión 11)
+microsoft-opentelemetry==1.6.0
+azure-mgmt-applicationinsights==4.1.0
 
-# App y evaluación
-streamlit==1.68.0
+# Evaluación
 pandas==3.1.2
 pydantic==2.14.4
 tabulate==0.10.0

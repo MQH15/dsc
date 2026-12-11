@@ -17,6 +17,7 @@ Evidencia del proceso iterativo: qué se decidió, qué falló en la evaluación
 | D9 | Event loop persistente para el cliente LLM | `asyncio.run` por turno | Error real observado: "Event loop is closed" en el segundo turno |
 | D10 | (v1.2) Herramientas publicadas en un servidor MCP (FastMCP) y consumidas por el copiloto vía MCP; la política determinista sigue decidiendo qué herramienta llamar | Dejar que el LLM elija herramientas por MCP de forma autónoma (`MCPStreamableHTTPTool`) | Interoperabilidad estándar (sesión 5) sin perder control: la allowlist se aplica antes de la llamada y el ruteo sigue siendo auditable |
 | D11 | (v1.2) Trazas en Foundry Tracing con `use_microsoft_opentelemetry` y copia local | Solo JSONL local | Alinear con la sesión 11 y tener la vista de trazas del portal para la sustentación |
+| D12 | (v1.3) Frontend propio: API FastAPI (`POST /api/chat`) + chat web estilo mensajería que muestra solo la respuesta; se retira la app Streamlit | Mantener Streamlit con métricas y paneles debajo de cada respuesta | El usuario final no necesita ver métricas; la telemetría completa ya está en Foundry Tracing, así que la interfaz queda limpia y presentable |
 
 ## Errores encontrados y correcciones
 
@@ -60,7 +61,12 @@ Resultado: evaluación completa sin regresión en las métricas deterministas; s
 |---|---|---|
 | `observability.py` usa `use_microsoft_opentelemetry` con Azure Monitor, igual que la sesión 11; la connection string se obtiene con `az login` del recurso `insightscourse` | En el curso las trazas se centralizan en Foundry | Consulta KQL: la traza de una consulta contiene los 10 pasos del pipeline, `invoke_agent`, `chat gpt-5.6-luna`, `tools/call` y la llamada HTTP a la API |
 | Instrumentación de Agent Framework con identidad `copiloto-bancario` y atributos `gen_ai.agent.*` en el span raíz | Que Foundry agrupe las trazas por agente | `insightscourse` está conectado al proyecto `afdscpc01` (conexión AppInsights) |
-| Los logs locales (`otel_spans.jsonl`, `runs.jsonl`) se mantienen | Evidencia reproducible sin portal y dashboard de la app | Se siguen escribiendo en cada turno |
+| Los logs locales (`otel_spans.jsonl`, `runs.jsonl`) se mantienen | Evidencia reproducible sin portal y base de la evaluación | Se siguen escribiendo en cada turno |
 | Si falla la autenticación, se sigue solo con trazas locales | Que la demo no dependa del portal | Mensaje en consola y estado visible en la app |
 
 Resultados comparados: ver `docs/05_evaluacion.md`.
+
+### v1.3: frontend web y limpieza
+
+- Nuevo frontend en `app/web/` (FastAPI + HTML/CSS/JS): sesiones con memoria, preguntas sugeridas, fuentes como etiquetas, rechazos y derivaciones marcados. Probado con simulación, seguimiento ("¿y si fuera a 36 meses?") y transferencia (derivada a asesor); las consultas siguen registrándose en Foundry y en `logs/`.
+- Se eliminó `app/streamlit_app.py` y la dependencia `streamlit`, junto con código sin uso (`load_runs`, `TOOL_DESCRIPTIONS`, `_round_up` e imports sobrantes). La evaluación (`eval/evaluate.py`) no cambia.

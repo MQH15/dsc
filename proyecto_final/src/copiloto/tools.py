@@ -10,7 +10,7 @@ import asyncio
 import json
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Optional
 
 import httpx
@@ -112,17 +112,6 @@ TOOLS: dict[str, Callable[..., Awaitable[Any]]] = {
     "listar_productos": listar_productos,
     "derivar_a_asesor": derivar_a_asesor,
 }
-
-TOOL_DESCRIPTIONS = {
-    "buscar_documentos": "Busca en la base documental (productos, procedimientos, políticas). Args: consulta, product_ids?",
-    "consultar_producto": "Obtiene tasas, comisiones y condiciones vigentes de un producto. Args: product_id",
-    "comparar_productos": "Compara características de 2+ productos. Args: product_ids (lista)",
-    "simular_cuota": "Simula la cuota mensual de un crédito. Args: product_id, monto, plazo_meses",
-    "tasa_plazo_fijo": "TREA e interés estimado de un depósito a plazo. Args: plazo_dias, monto?",
-    "listar_productos": "Lista productos disponibles. Args: categoria? (cuentas, inversiones, tarjetas, creditos, negocios)",
-    "derivar_a_asesor": "Registra una derivación a un asesor humano. Args: motivo",
-}
-
 
 # --------------------------------------------------------------------------- MCP
 def _mcp_client():

@@ -11,13 +11,14 @@ Proyecto final del programa *Data Scientist Cognitive*. Es un copiloto que respo
 - **Herramientas vía MCP:** las 7 herramientas se publican en un servidor **FastMCP** (como en la sesión 5) y el copiloto las descubre (`tools/list`) y las invoca (`tools/call`) por Model Context Protocol, en memoria o por Streamable HTTP.
 - **API de productos:** API simulada con FastAPI (invocada en proceso o como servicio).
 - **Observabilidad:** OpenTelemetry (spans por paso) enviado a **Foundry Tracing** (Application Insights `insightscourse` conectado al proyecto `afdscpc01`) con `use_microsoft_opentelemetry`, como en la sesión 11, más una copia local en JSONL. Se instrumenta también Agent Framework, MCP y HTTP, así que cada turno es una traza completa.
-- **App:** Streamlit (chat, fuentes, herramientas, traza, dashboard de observabilidad y resultados de evaluación).
+- **Frontend:** API del agente con FastAPI y chat web estilo mensajería (HTML/CSS/JS, sin dependencias externas) que muestra solo las respuestas; la telemetría se consulta en Foundry / Application Insights.
 
 ## Estructura
 
 ```
 proyecto_final_copiloto_bancario/
-├── app/streamlit_app.py          # App web de chat + observabilidad + evaluación
+├── app/web/server.py             # Frontend del agente: API (FastAPI) + chat estilo mensajería
+├── app/web/static/index.html     # Interfaz de chat (HTML/CSS/JS, sin dependencias externas)
 ├── src/copiloto/
 │   ├── copilot.py                # Orquestador (pipeline estandarizado)
 │   ├── router.py                 # Intención (LLM + reglas), aclaraciones, plan de herramientas
@@ -75,13 +76,15 @@ La primera ejecución descarga el modelo de embeddings (unos 470 MB) y crea el �
 
 ## Uso
 
-**App web de chat:**
+**Frontend del agente (chat estilo mensajería):**
 
 ```powershell
-streamlit run app/streamlit_app.py --server.address localhost
+python app/web/server.py
 ```
 
-Abre http://localhost:8501. Cada respuesta muestra la acción (responder, aclarar, derivar, rechazar), la intención, las **fuentes** (documento, sección y relevancia), las **herramientas** usadas con sus argumentos y resultados, las banderas de guardrails, la traza de pasos, la latencia, los tokens y el costo. Las páginas *Observabilidad* y *Evaluación* muestran el dashboard y los resultados.
+Abre http://localhost:8080 (la primera carga tarda 1 a 2 minutos mientras se carga el índice). La interfaz muestra solo las respuestas del agente, con sus fuentes marcadas, hora y confirmación de lectura; conserva la memoria de la conversación y ofrece preguntas sugeridas. La telemetría de cada consulta (latencia, tokens, costo, herramientas y traza) se sigue enviando a Azure Application Insights / Foundry y a `logs/`. Puerto configurable con `WEB_PORT`.
+
+![Frontend del agente](docs/img/frontend_chat.jpg)
 
 **Evaluación contra el ground truth:**
 

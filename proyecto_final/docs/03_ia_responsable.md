@@ -45,4 +45,4 @@
 ## Pruebas y monitoreo continuo de guardrails
 
 - El golden dataset tiene casos adversariales y negativos que se vuelven a ejecutar en cada cambio de prompt, modelo o herramienta (pruebas de regresión).
-- El dashboard de observabilidad muestra la frecuencia de cada bandera de guardrail para detectar abuso o falsos positivos.
+- Cada bandera de guardrail queda en la traza del turno (Foundry / Application Insights) y en `logs/runs.jsonl`, lo que permite medir su frecuencia y detectar abuso o falsos positivos.

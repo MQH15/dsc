@@ -2,7 +2,7 @@
 
 El cliente HTTP asíncrono del LLM se reutiliza entre turnos; si cada turno usara
 `asyncio.run`, el loop se cerraría y el cliente quedaría inválido ("Event loop is closed").
-Streamlit y el script de evaluación son síncronos, así que ejecutan las corrutinas aquí.
+El servidor web (endpoints síncronos) y el script de evaluación, así que ejecutan las corrutinas aquí.
 """
 from __future__ import annotations
 
