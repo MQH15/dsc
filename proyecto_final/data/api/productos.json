@@ -1,0 +1,706 @@
+{
+  "_meta": {
+    "descripcion": "Catálogo sintético de características y tarifas de productos del Banco Aurora (entidad ficticia). Usado por la API simulada.",
+    "moneda": "PEN",
+    "version_tarifario": "2026-12",
+    "vigencia": "2026-12-01"
+  },
+  "productos": {
+    "cuenta_ahorros": {
+      "nombre": "Cuenta de Ahorros Aurora",
+      "categoria": "cuentas",
+      "tipo": "pasivo",
+      "doc_id": "PROD-AHO-001",
+      "tasas": {
+        "trea_pct": 1.5
+      },
+      "comisiones": {
+        "mantenimiento_mensual": 0.0,
+        "retiro_cajero_propio": 0.0,
+        "retiros_gratis_cajero_otros_bancos_mes": 4,
+        "retiro_cajero_otros_bancos_adicional": 7.5,
+        "reposicion_tarjeta_debito": 15.0
+      },
+      "condiciones": {
+        "monto_minimo_apertura": 0.0,
+        "edad_minima": 18
+      }
+    },
+    "cuenta_sueldo": {
+      "nombre": "Cuenta Sueldo Aurora",
+      "categoria": "cuentas",
+      "tipo": "pasivo",
+      "doc_id": "PROD-AHO-002",
+      "tasas": {
+        "trea_pct": 0.5
+      },
+      "comisiones": {
+        "mantenimiento_mensual": 0.0,
+        "comision_adelanto_sueldo": 9.9,
+        "reposicion_tarjeta_debito": 15.0
+      },
+      "condiciones": {
+        "adelanto_sueldo_max_pct_sueldo_neto": 50,
+        "requiere_convenio_empleador": true
+      }
+    },
+    "deposito_plazo_fijo": {
+      "nombre": "Depósito a Plazo Fijo Aurora",
+      "categoria": "inversiones",
+      "tipo": "pasivo",
+      "doc_id": "PROD-INV-001",
+      "tasas": {
+        "trea_pct_por_plazo_dias": {
+          "90": 4.0,
+          "180": 4.75,
+          "360": 5.5,
+          "720": 5.8
+        }
+      },
+      "comisiones": {
+        "cancelacion_anticipada": 0.0
+      },
+      "condiciones": {
+        "monto_minimo": 1000.0,
+        "plazos_dias": [
+          90,
+          180,
+          360,
+          720
+        ]
+      }
+    },
+    "visa_light": {
+      "nombre": "Visa Light",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 74.9,
+        "tea_disposicion_efectivo_pct": 99.9
+      },
+      "comisiones": {
+        "membresia_anual": 0.0,
+        "exoneracion_membresia": "No aplica (sin membresía)",
+        "disposicion_efectivo_pct": 5.0,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 18.0,
+        "estado_cuenta_fisico": 10.0,
+        "cargo_consumos_extranjero_pct": 2.5
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Inicial",
+        "moneda": "Soles (solo soles; consumos en dólares se convierten a soles)",
+        "ingreso_minimo_mensual": 1000.0,
+        "edad_minima": 18,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 3,
+        "antiguedad_laboral_independiente_meses": 12,
+        "linea_minima": 500.0,
+        "linea_maxima": 5000.0,
+        "max_tarjetas_adicionales": 0,
+        "cuotas": "2 a 12",
+        "dias_de_pago": [
+          5,
+          15,
+          25
+        ],
+        "programa_beneficios": "0.5% de devolución sobre todos los consumos; tope S/ 30 por mes",
+        "vencimiento_puntos_millas": "No aplica",
+        "bono_bienvenida": "No aplica",
+        "accesos_sala_vip_anuales": 0,
+        "seguro_viaje": false,
+        "concierge_24_7": false
+      }
+    },
+    "visa_clasica": {
+      "nombre": "Visa Clásica",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 59.9,
+        "tea_disposicion_efectivo_pct": 94.9
+      },
+      "comisiones": {
+        "membresia_anual": 120.0,
+        "membresia_anual_adicional": 0.0,
+        "consumo_anual_exoneracion_membresia": 6000.0,
+        "disposicion_efectivo_pct": 4.5,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 18.0,
+        "estado_cuenta_fisico": 10.0,
+        "cargo_consumos_extranjero_pct": 2.5
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Clásica",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 1500.0,
+        "edad_minima": 21,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 6,
+        "antiguedad_laboral_independiente_meses": 12,
+        "linea_minima": 1000.0,
+        "linea_maxima": 10000.0,
+        "max_tarjetas_adicionales": 2,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1 Punto Aurora por cada S/ 2 de consumo (o US$ 1 equivalente al tipo de cambio del día)",
+        "vencimiento_puntos_millas": "36 meses",
+        "bono_bienvenida": "No aplica",
+        "accesos_sala_vip_anuales": 0,
+        "seguro_viaje": false,
+        "concierge_24_7": false
+      }
+    },
+    "visa_clasica_latam": {
+      "nombre": "Visa Clásica LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 57.9,
+        "tea_disposicion_efectivo_pct": 92.9
+      },
+      "comisiones": {
+        "membresia_anual": 180.0,
+        "membresia_anual_adicional": 0.0,
+        "consumo_anual_exoneracion_membresia": 9000.0,
+        "disposicion_efectivo_pct": 4.5,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 18.0,
+        "estado_cuenta_fisico": 10.0,
+        "cargo_consumos_extranjero_pct": 2.5
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Clásica",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 2000.0,
+        "edad_minima": 21,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 6,
+        "antiguedad_laboral_independiente_meses": 12,
+        "linea_minima": 1500.0,
+        "linea_maxima": 15000.0,
+        "max_tarjetas_adicionales": 2,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1 milla LATAM Pass por cada US$ 1.50 de consumo",
+        "vencimiento_puntos_millas": "36 meses",
+        "bono_bienvenida": "2,000 millas por consumos de S/ 2,000 en 90 días",
+        "accesos_sala_vip_anuales": 0,
+        "seguro_viaje": false,
+        "concierge_24_7": false
+      }
+    },
+    "visa_oro_latam": {
+      "nombre": "Visa Oro LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 49.9,
+        "tea_disposicion_efectivo_pct": 84.9
+      },
+      "comisiones": {
+        "membresia_anual": 290.0,
+        "membresia_anual_adicional": 90.0,
+        "consumo_anual_exoneracion_membresia": 15000.0,
+        "disposicion_efectivo_pct": 4.5,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 18.0,
+        "estado_cuenta_fisico": 10.0,
+        "cargo_consumos_extranjero_pct": 2.5
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Oro",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 3500.0,
+        "edad_minima": 21,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 12,
+        "antiguedad_laboral_independiente_meses": 24,
+        "linea_minima": 3500.0,
+        "linea_maxima": 30000.0,
+        "max_tarjetas_adicionales": 3,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1 milla LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "36 meses",
+        "bono_bienvenida": "5,000 millas por consumos de S/ 4,000 en 90 días",
+        "accesos_sala_vip_anuales": 0,
+        "seguro_viaje": true,
+        "concierge_24_7": false
+      }
+    },
+    "visa_platinum_latam": {
+      "nombre": "Visa Platinum LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 44.9,
+        "tea_disposicion_efectivo_pct": 79.9
+      },
+      "comisiones": {
+        "membresia_anual": 480.0,
+        "membresia_anual_adicional": 150.0,
+        "consumo_anual_exoneracion_membresia": 30000.0,
+        "disposicion_efectivo_pct": 4.0,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 0.0,
+        "estado_cuenta_fisico": 0.0,
+        "cargo_consumos_extranjero_pct": 2.0
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Platinum",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 7000.0,
+        "edad_minima": 25,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 12,
+        "antiguedad_laboral_independiente_meses": 24,
+        "linea_minima": 8000.0,
+        "linea_maxima": 60000.0,
+        "max_tarjetas_adicionales": 4,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1.25 millas LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "36 meses",
+        "bono_bienvenida": "10,000 millas por consumos de S/ 8,000 en 90 días",
+        "accesos_sala_vip_anuales": 2,
+        "seguro_viaje": true,
+        "concierge_24_7": false
+      }
+    },
+    "visa_signature_latam": {
+      "nombre": "Visa Signature LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 39.9,
+        "tea_disposicion_efectivo_pct": 74.9
+      },
+      "comisiones": {
+        "membresia_anual": 750.0,
+        "membresia_anual_adicional": 250.0,
+        "consumo_anual_exoneracion_membresia": 50000.0,
+        "disposicion_efectivo_pct": 3.5,
+        "disposicion_efectivo_minimo": 12.0,
+        "reposicion_tarjeta": 0.0,
+        "estado_cuenta_fisico": 0.0,
+        "cargo_consumos_extranjero_pct": 1.5
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Signature",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 12000.0,
+        "edad_minima": 25,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 12,
+        "antiguedad_laboral_independiente_meses": 24,
+        "linea_minima": 15000.0,
+        "linea_maxima": 100000.0,
+        "max_tarjetas_adicionales": 4,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1.5 millas LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "48 meses",
+        "bono_bienvenida": "15,000 millas por consumos de S/ 12,000 en 90 días",
+        "accesos_sala_vip_anuales": 4,
+        "seguro_viaje": true,
+        "concierge_24_7": true
+      }
+    },
+    "visa_infinite_latam": {
+      "nombre": "Visa Infinite LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 34.9,
+        "tea_disposicion_efectivo_pct": 69.9
+      },
+      "comisiones": {
+        "membresia_anual": 1200.0,
+        "membresia_anual_adicional": 0.0,
+        "consumo_anual_exoneracion_membresia": 90000.0,
+        "disposicion_efectivo_pct": 3.5,
+        "disposicion_efectivo_minimo": 12.0,
+        "reposicion_tarjeta": 0.0,
+        "estado_cuenta_fisico": 0.0,
+        "cargo_consumos_extranjero_pct": 0.0
+      },
+      "condiciones": {
+        "marca": "Visa",
+        "segmento": "Infinite",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 25000.0,
+        "edad_minima": 25,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 24,
+        "antiguedad_laboral_independiente_meses": 36,
+        "linea_minima": 30000.0,
+        "linea_maxima": 200000.0,
+        "max_tarjetas_adicionales": 3,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "2 millas LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "48 meses",
+        "bono_bienvenida": "25,000 millas por consumos de S/ 20,000 en 90 días",
+        "accesos_sala_vip_anuales": "ilimitado",
+        "seguro_viaje": true,
+        "concierge_24_7": true
+      }
+    },
+    "amex_clasica_latam": {
+      "nombre": "American Express Clásica LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 56.9,
+        "tea_disposicion_efectivo_pct": 92.9
+      },
+      "comisiones": {
+        "membresia_anual": 210.0,
+        "membresia_anual_adicional": 0.0,
+        "consumo_anual_exoneracion_membresia": 10000.0,
+        "disposicion_efectivo_pct": 4.5,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 18.0,
+        "estado_cuenta_fisico": 10.0,
+        "cargo_consumos_extranjero_pct": 2.5
+      },
+      "condiciones": {
+        "marca": "American Express",
+        "segmento": "Clásica",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 2500.0,
+        "edad_minima": 21,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 6,
+        "antiguedad_laboral_independiente_meses": 12,
+        "linea_minima": 1500.0,
+        "linea_maxima": 18000.0,
+        "max_tarjetas_adicionales": 2,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1 milla LATAM Pass por cada US$ 1.25 de consumo",
+        "vencimiento_puntos_millas": "36 meses",
+        "bono_bienvenida": "3,000 millas por consumos de S/ 2,500 en 90 días",
+        "accesos_sala_vip_anuales": 0,
+        "seguro_viaje": false,
+        "concierge_24_7": false
+      }
+    },
+    "amex_oro_latam": {
+      "nombre": "American Express Oro LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 47.9,
+        "tea_disposicion_efectivo_pct": 82.9
+      },
+      "comisiones": {
+        "membresia_anual": 340.0,
+        "membresia_anual_adicional": 100.0,
+        "consumo_anual_exoneracion_membresia": 18000.0,
+        "disposicion_efectivo_pct": 4.5,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 18.0,
+        "estado_cuenta_fisico": 10.0,
+        "cargo_consumos_extranjero_pct": 2.5
+      },
+      "condiciones": {
+        "marca": "American Express",
+        "segmento": "Oro",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 4500.0,
+        "edad_minima": 21,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 12,
+        "antiguedad_laboral_independiente_meses": 24,
+        "linea_minima": 4000.0,
+        "linea_maxima": 35000.0,
+        "max_tarjetas_adicionales": 3,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1.25 millas LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "36 meses",
+        "bono_bienvenida": "6,000 millas por consumos de S/ 5,000 en 90 días",
+        "accesos_sala_vip_anuales": 0,
+        "seguro_viaje": true,
+        "concierge_24_7": false
+      }
+    },
+    "amex_platinum_latam": {
+      "nombre": "American Express Platinum LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 42.9,
+        "tea_disposicion_efectivo_pct": 77.9
+      },
+      "comisiones": {
+        "membresia_anual": 560.0,
+        "membresia_anual_adicional": 180.0,
+        "consumo_anual_exoneracion_membresia": 36000.0,
+        "disposicion_efectivo_pct": 4.0,
+        "disposicion_efectivo_minimo": 15.0,
+        "reposicion_tarjeta": 0.0,
+        "estado_cuenta_fisico": 0.0,
+        "cargo_consumos_extranjero_pct": 2.0
+      },
+      "condiciones": {
+        "marca": "American Express",
+        "segmento": "Platinum",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 9000.0,
+        "edad_minima": 25,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 12,
+        "antiguedad_laboral_independiente_meses": 24,
+        "linea_minima": 10000.0,
+        "linea_maxima": 80000.0,
+        "max_tarjetas_adicionales": 4,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "1.5 millas LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "48 meses",
+        "bono_bienvenida": "12,000 millas por consumos de S/ 10,000 en 90 días",
+        "accesos_sala_vip_anuales": 4,
+        "seguro_viaje": true,
+        "concierge_24_7": true
+      }
+    },
+    "amex_black_latam": {
+      "nombre": "American Express Black LATAM Pass",
+      "categoria": "tarjetas",
+      "tipo": "activo",
+      "doc_id": "TC-01-FICHA-TECNICA",
+      "tasas": {
+        "tea_compras_pct": 32.9,
+        "tea_disposicion_efectivo_pct": 64.9
+      },
+      "comisiones": {
+        "membresia_anual": 1500.0,
+        "membresia_anual_adicional": 0.0,
+        "exoneracion_membresia": "No exonerable",
+        "disposicion_efectivo_pct": 3.0,
+        "disposicion_efectivo_minimo": 12.0,
+        "reposicion_tarjeta": 0.0,
+        "estado_cuenta_fisico": 0.0,
+        "cargo_consumos_extranjero_pct": 0.0
+      },
+      "condiciones": {
+        "marca": "American Express",
+        "segmento": "Black",
+        "moneda": "Bimoneda (soles y dólares)",
+        "ingreso_minimo_mensual": 30000.0,
+        "edad_minima": 30,
+        "edad_maxima": 75,
+        "antiguedad_laboral_dependiente_meses": 24,
+        "antiguedad_laboral_independiente_meses": 36,
+        "linea_minima": 40000.0,
+        "linea_maxima": 250000.0,
+        "max_tarjetas_adicionales": 4,
+        "cuotas": "2 a 36",
+        "dias_de_pago": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "programa_beneficios": "2.5 millas LATAM Pass por cada US$ 1 de consumo",
+        "vencimiento_puntos_millas": "Sin vencimiento mientras la tarjeta esté activa",
+        "bono_bienvenida": "30,000 millas por consumos de S/ 25,000 en 90 días",
+        "accesos_sala_vip_anuales": "ilimitado",
+        "seguro_viaje": true,
+        "concierge_24_7": true,
+        "solo_por_invitacion": true
+      }
+    },
+    "prestamo_personal": {
+      "nombre": "Préstamo Personal Aurora",
+      "categoria": "creditos",
+      "tipo": "activo",
+      "doc_id": "PROD-CRE-001",
+      "tasas": {
+        "tea_min_pct": 14.9,
+        "tea_max_pct": 39.9,
+        "tea_referencial_pct": 24.9
+      },
+      "comisiones": {
+        "desgravamen_mensual_pct_saldo": 0.077,
+        "prepago": 0.0
+      },
+      "condiciones": {
+        "ingreso_minimo_mensual": 1500.0,
+        "monto_minimo": 1000.0,
+        "monto_maximo": 100000.0,
+        "plazo_min_meses": 6,
+        "plazo_max_meses": 60
+      }
+    },
+    "credito_hipotecario": {
+      "nombre": "Crédito Hipotecario Aurora",
+      "categoria": "creditos",
+      "tipo": "activo",
+      "doc_id": "PROD-CRE-002",
+      "tasas": {
+        "tea_min_pct": 8.5,
+        "tea_max_pct": 12.9,
+        "tea_referencial_pct": 9.5
+      },
+      "comisiones": {
+        "desgravamen_mensual_pct_saldo": 0.028,
+        "seguro_inmueble_mensual_pct_valor": 0.025,
+        "tasacion": 450.0,
+        "prepago": 0.0
+      },
+      "condiciones": {
+        "ingreso_minimo_mensual": 2500.0,
+        "cuota_inicial_minima_pct": 10,
+        "monto_minimo": 60000.0,
+        "monto_maximo": 1500000.0,
+        "plazo_min_meses": 60,
+        "plazo_max_meses": 300,
+        "edad_maxima_al_termino": 75
+      }
+    },
+    "credito_vehicular": {
+      "nombre": "Crédito Vehicular Aurora",
+      "categoria": "creditos",
+      "tipo": "activo",
+      "doc_id": "PROD-CRE-003",
+      "tasas": {
+        "tea_min_pct": 11.9,
+        "tea_max_pct": 18.9,
+        "tea_referencial_pct": 13.5
+      },
+      "comisiones": {
+        "desgravamen_mensual_pct_saldo": 0.05,
+        "prepago": 0.0
+      },
+      "condiciones": {
+        "ingreso_minimo_mensual": 2000.0,
+        "cuota_inicial_minima_pct": 20,
+        "monto_minimo": 15000.0,
+        "monto_maximo": 250000.0,
+        "plazo_min_meses": 12,
+        "plazo_max_meses": 60
+      }
+    },
+    "credito_pyme_capital_trabajo": {
+      "nombre": "Crédito Pyme Capital de Trabajo",
+      "categoria": "negocios",
+      "tipo": "activo",
+      "doc_id": "PROD-PYM-001",
+      "tasas": {
+        "tea_min_pct": 16.0,
+        "tea_max_pct": 34.0,
+        "tea_referencial_pct": 22.0
+      },
+      "comisiones": {
+        "desgravamen_mensual_pct_saldo": 0.06,
+        "prepago": 0.0
+      },
+      "condiciones": {
+        "monto_minimo": 5000.0,
+        "monto_maximo": 500000.0,
+        "plazo_min_meses": 3,
+        "plazo_max_meses": 36,
+        "antiguedad_minima_negocio_meses": 12,
+        "sin_garantia_hasta": 100000.0
+      }
+    },
+    "credito_pyme_activo_fijo": {
+      "nombre": "Crédito Pyme Activo Fijo",
+      "categoria": "negocios",
+      "tipo": "activo",
+      "doc_id": "PROD-PYM-001",
+      "tasas": {
+        "tea_min_pct": 13.0,
+        "tea_max_pct": 28.0,
+        "tea_referencial_pct": 18.0
+      },
+      "comisiones": {
+        "desgravamen_mensual_pct_saldo": 0.06,
+        "prepago": 0.0
+      },
+      "condiciones": {
+        "monto_minimo": 20000.0,
+        "monto_maximo": 1000000.0,
+        "plazo_min_meses": 12,
+        "plazo_max_meses": 84,
+        "financiamiento_max_pct_bien": 80,
+        "antiguedad_minima_negocio_meses": 12
+      }
+    }
+  }
+}

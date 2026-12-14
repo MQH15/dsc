@@ -1,0 +1,412 @@
+# =====================================================================================
+# DATOS MAESTROS v2 — Catálogo ampliado de tarjetas de crédito (11 tarjetas, 16 documentos)
+# -------------------------------------------------------------------------------------
+# FUENTE ÚNICA DE VERDAD de los valores FICTICIOS de este corpus. Los 16 documentos de md/
+# se generan con generar_corpus.py a partir de este archivo: si un valor cambia, se cambia
+# AQUÍ y se vuelve a ejecutar el script (así fichas, tarifario, FAQ, etc. siempre cuadran).
+#
+# 100% SINTÉTICO. "Banco Horizonte" es un banco ficticio. Ninguna tasa, comisión, regla ni
+# procedimiento corresponde a una entidad real. Las marcas (Visa, American Express) y el
+# programa de millas (LATAM Pass) se usan solo como nombres de producto del ejercicio; las
+# condiciones aquí descritas son inventadas y no reflejan los programas reales.
+# =====================================================================================
+
+version_datos_maestros: "2.0"
+
+banco:
+  nombre: "Banco Horizonte"
+  razon_social: "Banco Horizonte S.A. (entidad ficticia)"
+  pais: "Perú"
+  fuente: "Banco Horizonte - documento ficticio para el proyecto integrador DSC"
+  telefono_banca: "(01) 000-1000"       # ficticio; formato no válido a propósito
+  telefono_bloqueos: "(01) 000-0000"    # ficticio
+  telefono_exterior: "+51 1 000-0000"   # ficticio
+  web: "www.bancohorizonte.example"     # dominio reservado .example
+  app: "App Horizonte"
+
+vigencia:
+  version: "2026.2"
+  fecha_vigencia: "2026-12-01"
+
+tipo_cambio_referencial: 3.75   # solo para ejemplos numéricos
+
+productos:
+  - id: HZ-TC-VISA-LIGHT
+    nombre: "Visa Light"
+    marca: Visa
+    familia: "Horizonte"
+    segmento: "Inicial"
+    perfil: "Primera tarjeta, jóvenes y clientes que buscan una tarjeta simple sin membresía."
+    moneda: "Soles (solo soles; consumos en dólares se convierten a soles)"
+    bimoneda: false
+    edad: [18, 75]
+    ingreso_min: 1000
+    antig_dep: 3
+    antig_indep: 12
+    linea: [500, 5000]
+    tea_compras: 74.9
+    tea_efectivo: 99.9
+    membresia: 0
+    membresia_adicional: null      # no admite adicionales
+    max_adicionales: 0
+    exoneracion: "No aplica (sin membresía)"
+    efectivo_pct: 5.0
+    efectivo_min: 15
+    reposicion: 18
+    eecc_fisico: 10
+    cargo_extranjero_pct: 2.5
+    cuotas: [2, 12]
+    dias_pago: [5, 15, 25]
+    programa: {tipo: cashback, regla: "0.5% de devolución sobre todos los consumos; tope S/ 30 por mes", vence: "No aplica"}
+    bono_bienvenida: null
+    salas_vip: 0
+    seguros_viaje: false
+    concierge: false
+    beneficios: ["Sin membresía anual", "Cashback abonado en el estado de cuenta siguiente", "Descuentos en la red de comercios Horizonte"]
+
+  - id: HZ-TC-VISA-CLASICA
+    nombre: "Visa Clásica"
+    marca: Visa
+    segmento: "Clásica"
+    perfil: "Clientes con ingresos medios que buscan acumular puntos para canje en catálogo."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [21, 75]
+    ingreso_min: 1500
+    antig_dep: 6
+    antig_indep: 12
+    linea: [1000, 10000]
+    tea_compras: 59.9
+    tea_efectivo: 94.9
+    membresia: 120
+    membresia_adicional: 0
+    max_adicionales: 2
+    exoneracion: 6000
+    efectivo_pct: 4.5
+    efectivo_min: 15
+    reposicion: 18
+    eecc_fisico: 10
+    cargo_extranjero_pct: 2.5
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: puntos, regla: "1 Punto Horizonte por cada S/ 2 de consumo (o US$ 1 equivalente al tipo de cambio del día)", vence: "36 meses"}
+    bono_bienvenida: null
+    salas_vip: 0
+    seguros_viaje: false
+    concierge: false
+    beneficios: ["Puntos Horizonte canjeables en catálogo", "Hasta 2 tarjetas adicionales sin costo", "Compras en cuotas de 2 a 36"]
+
+  - id: HZ-TC-VISA-CLASICA-LP
+    nombre: "Visa Clásica LATAM Pass"
+    marca: Visa
+    segmento: "Clásica"
+    perfil: "Clientes que inician en millas y viajan esporádicamente."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [21, 75]
+    ingreso_min: 2000
+    antig_dep: 6
+    antig_indep: 12
+    linea: [1500, 15000]
+    tea_compras: 57.9
+    tea_efectivo: 92.9
+    membresia: 180
+    membresia_adicional: 0
+    max_adicionales: 2
+    exoneracion: 9000
+    efectivo_pct: 4.5
+    efectivo_min: 15
+    reposicion: 18
+    eecc_fisico: 10
+    cargo_extranjero_pct: 2.5
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1 milla LATAM Pass por cada US$ 1.50 de consumo", vence: "36 meses"}
+    bono_bienvenida: {millas: 2000, consumo_min: 2000}
+    salas_vip: 0
+    seguros_viaje: false
+    concierge: false
+    beneficios: ["Acumulación de millas LATAM Pass", "Bono de bienvenida", "Hasta 2 tarjetas adicionales sin costo"]
+
+  - id: HZ-TC-VISA-ORO-LP
+    nombre: "Visa Oro LATAM Pass"
+    marca: Visa
+    segmento: "Oro"
+    perfil: "Ingresos medios-altos; viajeros ocasionales."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [21, 75]
+    ingreso_min: 3500
+    antig_dep: 12
+    antig_indep: 24
+    linea: [3500, 30000]
+    tea_compras: 49.9
+    tea_efectivo: 84.9
+    membresia: 290
+    membresia_adicional: 90
+    max_adicionales: 3
+    exoneracion: 15000
+    efectivo_pct: 4.5
+    efectivo_min: 15
+    reposicion: 18
+    eecc_fisico: 10
+    cargo_extranjero_pct: 2.5
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1 milla LATAM Pass por cada US$ 1 de consumo", vence: "36 meses"}
+    bono_bienvenida: {millas: 5000, consumo_min: 4000}
+    salas_vip: 0
+    seguros_viaje: true
+    concierge: false
+    beneficios: ["Seguro de viaje al pagar el pasaje con la tarjeta", "Bono de bienvenida", "Hasta 3 tarjetas adicionales"]
+
+  - id: HZ-TC-VISA-PLATINUM-LP
+    nombre: "Visa Platinum LATAM Pass"
+    marca: Visa
+    segmento: "Platinum"
+    perfil: "Ingresos altos; viajeros frecuentes."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [25, 75]
+    ingreso_min: 7000
+    antig_dep: 12
+    antig_indep: 24
+    linea: [8000, 60000]
+    tea_compras: 44.9
+    tea_efectivo: 79.9
+    membresia: 480
+    membresia_adicional: 150
+    max_adicionales: 4
+    exoneracion: 30000
+    efectivo_pct: 4.0
+    efectivo_min: 15
+    reposicion: 0
+    eecc_fisico: 0
+    cargo_extranjero_pct: 2.0
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1.25 millas LATAM Pass por cada US$ 1 de consumo", vence: "36 meses"}
+    bono_bienvenida: {millas: 10000, consumo_min: 8000}
+    salas_vip: 2
+    seguros_viaje: true
+    concierge: false
+    beneficios: ["2 accesos anuales a salas VIP", "Seguro de viaje y de alquiler de auto", "Reposición de tarjeta sin costo"]
+
+  - id: HZ-TC-VISA-SIGNATURE-LP
+    nombre: "Visa Signature LATAM Pass"
+    marca: Visa
+    segmento: "Signature"
+    perfil: "Ingresos altos; viajeros frecuentes que valoran servicios de asistencia."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [25, 75]
+    ingreso_min: 12000
+    antig_dep: 12
+    antig_indep: 24
+    linea: [15000, 100000]
+    tea_compras: 39.9
+    tea_efectivo: 74.9
+    membresia: 750
+    membresia_adicional: 250
+    max_adicionales: 4
+    exoneracion: 50000
+    efectivo_pct: 3.5
+    efectivo_min: 12
+    reposicion: 0
+    eecc_fisico: 0
+    cargo_extranjero_pct: 1.5
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1.5 millas LATAM Pass por cada US$ 1 de consumo", vence: "48 meses"}
+    bono_bienvenida: {millas: 15000, consumo_min: 12000}
+    salas_vip: 4
+    seguros_viaje: true
+    concierge: true
+    beneficios: ["4 accesos anuales a salas VIP", "Concierge 24/7", "Seguro de viaje, alquiler de auto y compra protegida"]
+
+  - id: HZ-TC-VISA-INFINITE-LP
+    nombre: "Visa Infinite LATAM Pass"
+    marca: Visa
+    segmento: "Infinite"
+    perfil: "Segmento premium; ingresos muy altos y alto volumen de viajes."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [25, 75]
+    ingreso_min: 25000
+    antig_dep: 24
+    antig_indep: 36
+    linea: [30000, 200000]
+    tea_compras: 34.9
+    tea_efectivo: 69.9
+    membresia: 1200
+    membresia_adicional: 0
+    max_adicionales: 3
+    exoneracion: 90000
+    efectivo_pct: 3.5
+    efectivo_min: 12
+    reposicion: 0
+    eecc_fisico: 0
+    cargo_extranjero_pct: 0.0
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "2 millas LATAM Pass por cada US$ 1 de consumo", vence: "48 meses"}
+    bono_bienvenida: {millas: 25000, consumo_min: 20000}
+    salas_vip: ilimitado
+    seguros_viaje: true
+    concierge: true
+    beneficios: ["Accesos ilimitados a salas VIP (titular y adicionales)", "Concierge 24/7", "Sin cargo por consumos en el extranjero", "Hasta 3 adicionales sin costo"]
+
+  - id: HZ-TC-AMEX-CLASICA-LP
+    nombre: "American Express Clásica LATAM Pass"
+    marca: "American Express"
+    segmento: "Clásica"
+    perfil: "Clientes que inician en millas y prefieren la red American Express."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [21, 75]
+    ingreso_min: 2500
+    antig_dep: 6
+    antig_indep: 12
+    linea: [1500, 18000]
+    tea_compras: 56.9
+    tea_efectivo: 92.9
+    membresia: 210
+    membresia_adicional: 0
+    max_adicionales: 2
+    exoneracion: 10000
+    efectivo_pct: 4.5
+    efectivo_min: 15
+    reposicion: 18
+    eecc_fisico: 10
+    cargo_extranjero_pct: 2.5
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1 milla LATAM Pass por cada US$ 1.25 de consumo", vence: "36 meses"}
+    bono_bienvenida: {millas: 3000, consumo_min: 2500}
+    salas_vip: 0
+    seguros_viaje: false
+    concierge: false
+    beneficios: ["Acumulación de millas LATAM Pass", "Promociones exclusivas American Express", "Hasta 2 adicionales sin costo"]
+
+  - id: HZ-TC-AMEX-ORO-LP
+    nombre: "American Express Oro LATAM Pass"
+    marca: "American Express"
+    segmento: "Oro"
+    perfil: "Ingresos medios-altos; viajeros ocasionales."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [21, 75]
+    ingreso_min: 4500
+    antig_dep: 12
+    antig_indep: 24
+    linea: [4000, 35000]
+    tea_compras: 47.9
+    tea_efectivo: 82.9
+    membresia: 340
+    membresia_adicional: 100
+    max_adicionales: 3
+    exoneracion: 18000
+    efectivo_pct: 4.5
+    efectivo_min: 15
+    reposicion: 18
+    eecc_fisico: 10
+    cargo_extranjero_pct: 2.5
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1.25 millas LATAM Pass por cada US$ 1 de consumo", vence: "36 meses"}
+    bono_bienvenida: {millas: 6000, consumo_min: 5000}
+    salas_vip: 0
+    seguros_viaje: true
+    concierge: false
+    beneficios: ["Seguro de viaje al pagar el pasaje con la tarjeta", "Bono de bienvenida", "Promociones exclusivas American Express"]
+
+  - id: HZ-TC-AMEX-PLATINUM-LP
+    nombre: "American Express Platinum LATAM Pass"
+    marca: "American Express"
+    segmento: "Platinum"
+    perfil: "Ingresos altos; viajeros frecuentes."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [25, 75]
+    ingreso_min: 9000
+    antig_dep: 12
+    antig_indep: 24
+    linea: [10000, 80000]
+    tea_compras: 42.9
+    tea_efectivo: 77.9
+    membresia: 560
+    membresia_adicional: 180
+    max_adicionales: 4
+    exoneracion: 36000
+    efectivo_pct: 4.0
+    efectivo_min: 15
+    reposicion: 0
+    eecc_fisico: 0
+    cargo_extranjero_pct: 2.0
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "1.5 millas LATAM Pass por cada US$ 1 de consumo", vence: "48 meses"}
+    bono_bienvenida: {millas: 12000, consumo_min: 10000}
+    salas_vip: 4
+    seguros_viaje: true
+    concierge: true
+    beneficios: ["4 accesos anuales a salas VIP", "Concierge 24/7", "Seguro de viaje y de alquiler de auto"]
+
+  - id: HZ-TC-AMEX-BLACK-LP
+    nombre: "American Express Black LATAM Pass"
+    marca: "American Express"
+    segmento: "Black"
+    perfil: "Segmento exclusivo; clientes de banca privada con muy alto volumen de consumo."
+    moneda: "Bimoneda (soles y dólares)"
+    bimoneda: true
+    edad: [30, 75]
+    ingreso_min: 30000
+    antig_dep: 24
+    antig_indep: 36
+    linea: [40000, 250000]
+    tea_compras: 32.9
+    tea_efectivo: 64.9
+    membresia: 1500
+    membresia_adicional: 0
+    max_adicionales: 4
+    exoneracion: null           # no exonerable
+    efectivo_pct: 3.0
+    efectivo_min: 12
+    reposicion: 0
+    eecc_fisico: 0
+    cargo_extranjero_pct: 0.0
+    cuotas: [2, 36]
+    dias_pago: [5, 10, 15, 20, 25]
+    programa: {tipo: millas, regla: "2.5 millas LATAM Pass por cada US$ 1 de consumo", vence: "Sin vencimiento mientras la tarjeta esté activa"}
+    bono_bienvenida: {millas: 30000, consumo_min: 25000}
+    salas_vip: ilimitado
+    seguros_viaje: true
+    concierge: true
+    solo_invitacion: true
+    beneficios: ["Accesos ilimitados a salas VIP (titular y adicionales)", "Concierge personal 24/7", "Sin cargo por consumos en el extranjero", "Emisión solo por invitación"]
+
+# Cargos comunes a todas las tarjetas
+comunes:
+  tea_moratoria: 12.0                 # adicional a la compensatoria, sobre el monto vencido
+  desgravamen_mensual_pct: 0.085      # sobre el saldo deudor al cierre
+  seguro_proteccion_mensual: 6.90     # opcional
+  pago_minimo_monto_min: 30           # o la deuda total si es menor
+  bono_bienvenida_plazo_dias: 90
+  bono_bienvenida_abono_dias: 60      # días tras cumplir la condición
+  millas_equivalencia_soles: "Consumos en soles se convierten a dólares al tipo de cambio del día del consumo para el cálculo de millas"
+  # Ciclo de facturación: día de pago -> día de corte
+  ciclo: {5: "15 del mes anterior", 10: "20 del mes anterior", 15: "25 del mes anterior", 20: "último día del mes anterior", 25: "5 del mismo mes"}
+  # Financiamiento (TEA según segmento)
+  compra_deuda: {monto_min: 1000, cuotas: [6, 48], tea: {Inicial: null, "Clásica": 39.9, Oro: 34.9, Platinum: 29.9, Signature: 26.9, Infinite: 22.9, Black: 22.9}}
+  efectivo_cuotas: {monto_min: 500, cuotas: [6, 48], pct_linea_max: 100, tea: {Inicial: 59.9, "Clásica": 49.9, Oro: 42.9, Platinum: 36.9, Signature: 32.9, Infinite: 27.9, Black: 27.9}}
+  fraccionamiento: {monto_min: 200, cuotas: [3, 36]}
+  refinanciamiento: {dias_atraso_min: 30, pago_inicial_pct: 10, tea: 24.9, cuotas: [12, 60]}
+  aumento_linea: {antiguedad_min_meses: 6, sin_atraso_meses: 6, max_incremento_pct: 50, frecuencia_meses: 6}
+  reclamo: {plazo_presentacion_dias: 30, plazo_respuesta_dias: 15, plazo_respuesta_complejo_dias: 30, abono_provisional_dias: 5}
+  reposicion_plazo: {lima: 5, provincias: 10, exterior: 7}
+  cancelacion_dias_habiles: 7
+  mora:
+    bloqueo_preventivo_dias: 30
+    suspension_definitiva_dias: 90
+    castigo_dias: 180
+    reporte_central_riesgos: "Al cierre de cada mes, según días de atraso"
