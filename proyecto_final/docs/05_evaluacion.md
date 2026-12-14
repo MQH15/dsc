@@ -2,7 +2,7 @@
 
 ## Metodología
 
-- **Ground truth:** `data/ground_truth/ground_truth.json`, con 47 casos y la estructura de golden dataset de la sesión 9: metadata versionada, catálogos, field guide, rúbrica y casos con `expected_action`, `expected_tool_calls`, `expected_sources`, `expected_chunks`, `expected_pipeline`, `reference_answer`, `key_facts` y dimensiones aplicables.
+- **Ground truth:** `data/ground_truth/ground_truth.json`, con 54 casos (47 hasta v1.3, 52 en v1.4) y la estructura de golden dataset de la sesión 9: metadata versionada, catálogos, field guide, rúbrica y casos con `expected_action`, `expected_tool_calls`, `expected_sources`, `expected_chunks`, `expected_pipeline`, `reference_answer`, `key_facts` y dimensiones aplicables.
 
   | Tipo | n | Ejemplos |
   |---|---|---|
@@ -18,7 +18,7 @@
 - **Métricas deterministas** (calculadas desde la traza): exactitud de la acción y de la intención; precisión, recall y F1 de herramientas; exactitud de parámetros; Hit@K, Precision@K, Recall@K, MRR y nDCG@K de recuperación; trayectoria (LCS y coincidencia exacta); cobertura de hechos clave; detección de guardrails; tasa de cifras no sustentadas.
 - **Métricas generativas (LLM-as-a-judge):** correctness, groundedness, completeness y relevance en escala 0–4 con structured output (Pydantic). Solo se aplican a los casos donde corresponde (32 de 47). La decisión es *aprobar* si todas las dimensiones son ≥ 3 y groundedness = 4, y *rechazar* si alguna es ≤ 1 o groundedness ≤ 2.
 
-## Resultados (v1.1, versión final)
+## Resultados de v1.1 (47 casos; los resultados actuales están en la sección v1.4)
 
 | Métrica | Offline (baseline) | LLM (Azure Foundry) |
 |---|---|---|
@@ -88,7 +88,45 @@ En v1.2 las 7 herramientas se publican en un servidor MCP (FastMCP) y el copilot
 | Latencia mediana de herramientas de API | 3 ms | 21 ms |
 | Latencia mediana de `buscar_documentos` | 36 ms | 149 ms |
 
-**Lectura:** las métricas deterministas (acción, herramientas, parámetros, recuperación y hechos clave) son idénticas, así que MCP no cambió el comportamiento. Las variaciones del juez y de la latencia total están dentro de la variabilidad del LLM entre corridas: los dos casos *revisar* de v1.2 (GT-012 y GT-042) son de redacción, no de herramientas, y GT-029 pasó a *aprobar*. El costo del protocolo es de unos 18 ms por llamada a la API y unos 110 ms en la búsqueda documental (serialización de los fragmentos), menos del 5 % de la latencia total. Resultados de v1.1 en `reports/v1.1/`; los de v1.2 están en `reports/`.
+**Lectura:** las métricas deterministas (acción, herramientas, parámetros, recuperación y hechos clave) son idénticas, así que MCP no cambió el comportamiento. Las variaciones del juez y de la latencia total están dentro de la variabilidad del LLM entre corridas: los dos casos *revisar* de v1.2 (GT-012 y GT-042) son de redacción, no de herramientas, y GT-029 pasó a *aprobar*. El costo del protocolo es de unos 18 ms por llamada a la API y unos 110 ms en la búsqueda documental (serialización de los fragmentos), menos del 5 % de la latencia total. Resultados de v1.1 en `reports/v1.1/` y de v1.2 en `reports/v1.2/`; los actuales (v1.5) están en `reports/`.
+
+## v1.4: catálogo de 11 tarjetas (52 casos)
+
+Se integró el corpus de tarjetas (16 documentos nuevos, 31 en total) y se amplió el ground truth a 52 casos (ver `docs/07`). Corrida completa con LLM y juez; los resultados de v1.3 quedan en `reports/v1.3/`.
+
+| Métrica (modo LLM) | v1.3 (47 casos) | v1.4 (52 casos) |
+|---|---|---|
+| Acción correcta | 47/47 | 51/52 |
+| Intención | 1.00 | 1.00 |
+| Tool F1 / parámetros | 1.00 / 1.00 | 0.99 / 1.00 |
+| Cobertura de hechos clave | 0.99 | 0.97 |
+| Cifras no sustentadas | 0 % | 0 % |
+| Hit@4 / MRR | 1.00 / 0.81 | 0.95 / 0.76 |
+| Juez: correctness / groundedness | 3.97 / 4.00 | 3.78 / 3.97 |
+| Juez: aprobar / revisar / rechazar | 31 / 1 / 0 | 34 / 2 / 1 |
+| Latencia p50 / p95 | 3.45 s / 5.04 s | 3.68 s / 6.22 s |
+| Costo por caso | US$ 0.0044 | US$ 0.0052 |
+
+Los 5 casos nuevos de tarjetas (GT-048 a GT-052) pasan. El caso que falla es GT-010 ("¿qué porcentaje de mis ingresos pueden representar mis cuotas?"): con el corpus más grande, los fragmentos de tarjetas sobre cuotas desplazan a la política de capacidad de pago y el copiloto deriva al asesor en lugar de responder. Es una derivación segura (no da un dato errado), pero queda como mejora pendiente (re-ranking o enrutamiento por tema). Para mitigarlo se amplió el pozo de candidatos (20 a 60) y se dio peso 0.7 a BM25 en la fusión, lo que subió el MRR offline de 0.66 a 0.68.
+
+## v1.5: cómo solicitar una tarjeta y derivación empática (54 casos)
+
+Se agregaron los pasos, requisitos, documentos y canales para solicitar una tarjeta, y un mensaje empático cuando el copiloto no tiene la información (ver `docs/07`). Dos casos nuevos: GT-053 ("¿cómo puedo sacar la Visa Light?") y GT-054 (documentos de un independiente). Resultados de v1.4 en `reports/v1.4/`.
+
+| Métrica (modo LLM) | v1.4 (52 casos) | v1.5 (54 casos) |
+|---|---|---|
+| Acción correcta | 51/52 | 54/54 |
+| Intención | 1.00 | 1.00 |
+| Tool F1 / parámetros | 0.99 / 1.00 | 1.00 / 1.00 |
+| Cobertura de hechos clave | 0.97 | 0.99 |
+| Cifras no sustentadas | 0 % | 0 % |
+| Hit@4 / MRR | 0.95 / 0.76 | 1.00 / 0.75 |
+| Juez: correctness / groundedness | 3.78 / 3.97 | 3.95 / 4.00 |
+| Juez: aprobar / revisar / rechazar | 34 / 2 / 1 | 38 / 1 / 0 |
+| Latencia p50 / p95 | 3.68 s / 6.22 s | 4.11 s / 7.81 s |
+| Costo por caso | US$ 0.0052 | US$ 0.0056 |
+
+GT-010 pasó en esta corrida, pero depende de cómo el router LLM reescribe la consulta, así que se mantiene como caso frágil. La latencia y el costo suben porque las preguntas de solicitud hacen una segunda búsqueda. En modo offline la acción queda en 53/54: GT-035 (tipo de cambio) se responde con el manual de pagos en dólares en lugar de derivar, igual que en v1.4.
 
 ## Análisis de errores residuales (v1.1)
 

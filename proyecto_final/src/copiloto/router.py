@@ -25,8 +25,13 @@ Intent = Literal[
 
 PRODUCT_NAMES = {
     "cuenta_ahorros": "Cuenta de Ahorros", "cuenta_sueldo": "Cuenta Sueldo",
-    "deposito_plazo_fijo": "Depósito a Plazo Fijo", "tarjeta_clasica": "Tarjeta Clásica",
-    "tarjeta_platinum": "Tarjeta Platinum", "prestamo_personal": "Préstamo Personal",
+    "deposito_plazo_fijo": "Depósito a Plazo Fijo",
+    "visa_light": "Visa Light", "visa_clasica": "Visa Clásica", "visa_clasica_latam": "Visa Clásica LATAM Pass",
+    "visa_oro_latam": "Visa Oro LATAM Pass", "visa_platinum_latam": "Visa Platinum LATAM Pass",
+    "visa_signature_latam": "Visa Signature LATAM Pass", "visa_infinite_latam": "Visa Infinite LATAM Pass",
+    "amex_clasica_latam": "American Express Clásica LATAM Pass", "amex_oro_latam": "American Express Oro LATAM Pass",
+    "amex_platinum_latam": "American Express Platinum LATAM Pass", "amex_black_latam": "American Express Black LATAM Pass",
+    "prestamo_personal": "Préstamo Personal",
     "credito_hipotecario": "Crédito Hipotecario", "credito_vehicular": "Crédito Vehicular",
     "credito_pyme_capital_trabajo": "Crédito Pyme Capital de Trabajo",
     "credito_pyme_activo_fijo": "Crédito Pyme Activo Fijo",
@@ -34,13 +39,64 @@ PRODUCT_NAMES = {
 CREDIT_PRODUCTS = ["prestamo_personal", "credito_hipotecario", "credito_vehicular",
                    "credito_pyme_capital_trabajo", "credito_pyme_activo_fijo"]
 
+CARDS = ["visa_light", "visa_clasica", "visa_clasica_latam", "visa_oro_latam", "visa_platinum_latam",
+         "visa_signature_latam", "visa_infinite_latam", "amex_clasica_latam", "amex_oro_latam",
+         "amex_platinum_latam", "amex_black_latam"]
+# segmento -> {(marca, latam): product_id}; marca None = no se dijo
+CARD_SEGMENTS = {
+    "light": {("visa", False): "visa_light"},
+    "clasica": {("visa", False): "visa_clasica", ("visa", True): "visa_clasica_latam", ("amex", True): "amex_clasica_latam"},
+    "oro": {("visa", True): "visa_oro_latam", ("amex", True): "amex_oro_latam"},
+    "platinum": {("visa", True): "visa_platinum_latam", ("amex", True): "amex_platinum_latam"},
+    "signature": {("visa", True): "visa_signature_latam"},
+    "infinite": {("visa", True): "visa_infinite_latam"},
+    "black": {("amex", True): "amex_black_latam"},
+}
+BRAND_RE = r"\b(visa|amex|american express)\b"
+LATAM_RE = r"latam|\blp\b|millas"
+
+
+def extract_cards(n: str) -> tuple[list[str], list[str]]:
+    """Tarjetas mencionadas en un texto normalizado -> (identificadas, candidatas si el nombre es incompleto).
+
+    "Visa Oro" -> visa_oro_latam (única Oro Visa); "la Platinum" -> candidatas Visa y Amex Platinum;
+    "Visa Clásica" -> visa_clasica (la Clásica LATAM Pass se nombra con "LATAM").
+    """
+    found: list[str] = []
+    cand: list[str] = []
+    for m in re.finditer(r"\b(light|clasica|oro|platinum|signature|infinite|black)\b", n):
+        seg = m.group(1)
+        before, after = n[max(0, m.start() - 22):m.start()], n[m.end():m.end() + 14]
+        b = re.findall(BRAND_RE, before)
+        brand = ("visa" if b[-1] == "visa" else "amex") if b else None
+        latam = bool(re.search(LATAM_RE, after))
+        opts = CARD_SEGMENTS[seg]
+        hits = [pid for (br, lp), pid in opts.items() if (brand is None or br == brand) and (lp or not latam)]
+        if brand and not latam and (brand, False) in opts:
+            hits = [opts[(brand, False)]]
+        if not hits:
+            hits = [pid for (br, _), pid in opts.items() if brand is None or br == brand] or list(opts.values())
+        if seg == "oro" and not brand and not re.search(r"tarjeta|visa|amex|american|la oro|\boro\b (latam|lp)", n):
+            continue  # "oro" suelto puede no referirse a una tarjeta
+        target = found if len(hits) == 1 else cand
+        target += [h for h in hits if h not in target]
+    if not found and not cand:
+        if re.search(r"american express|\bamex\b", n):
+            cand = [c for c in CARDS if c.startswith("amex")]
+        elif re.search(r"\bvisa\b", n):
+            cand = [c for c in CARDS if c.startswith("visa")]
+        elif re.search(r"cashback", n):
+            found = ["visa_light"]
+        elif re.search(r"latam pass|millas", n):
+            cand = [c for c in CARDS if c.endswith("latam")]
+    return found, [c for c in cand if c not in found]
+
+
 # alias -> productos (orden: de más específico a más genérico)
 ALIASES: list[tuple[str, list[str]]] = [
     (r"cuenta sueldo|adelanto de sueldo|haberes|planilla", ["cuenta_sueldo"]),
     (r"plazo fijo|deposito a plazo|depositos a plazo", ["deposito_plazo_fijo"]),
     (r"cuenta de ahorro|cuenta ahorro|cuenta de ahorros|ahorro junior", ["cuenta_ahorros"]),
-    (r"clasica", ["tarjeta_clasica"]),
-    (r"platinum|aurora millas|sala(s)? vip", ["tarjeta_platinum"]),
     (r"prestamo personal|credito personal|libre disponibilidad|consolidar deudas|consolidacion de deudas",
      ["prestamo_personal"]),
     (r"hipotecari|hipoteca|vivienda|departamento|comprar (una )?casa", ["credito_hipotecario"]),
@@ -49,7 +105,7 @@ ALIASES: list[tuple[str, list[str]]] = [
     (r"activo fijo|maquinaria|equipos? para (mi )?(negocio|empresa)", ["credito_pyme_activo_fijo"]),
 ]
 AMBIGUOUS: list[tuple[str, list[str], str]] = [
-    (r"tarjeta(s)? de credito|\btarjeta\b", ["tarjeta_clasica", "tarjeta_platinum"], "tarjeta"),
+    (r"tarjeta(s)? de credito|\btarjetas?\b(?! de debito)", CARDS, "tarjeta"),
     (r"\bpyme\b|credito (para|de) (mi )?(negocio|empresa)|creditos? para negocio", ["credito_pyme_capital_trabajo", "credito_pyme_activo_fijo"], "pyme"),
     (r"\bprestamo\b|\bcredito\b", CREDIT_PRODUCTS, "credito"),
     (r"\bcuenta\b", ["cuenta_ahorros", "cuenta_sueldo"], "cuenta"),
@@ -63,6 +119,9 @@ BANKING_HINTS = ("cuenta tarjeta credito prestamo tasa tea trea cuota banco depo
 RATE_WORDS = r"\b(tasa|tea|trea|tcea|interes(es)?|comision(es)?|costo|cuesta|membresia|ingreso minimo|monto (minimo|maximo)|plazo (minimo|maximo)|linea|cuanto (cobran|cuesta)|tarifa|rendimiento|puntos|vip)\b"
 DOC_WORDS = r"\b(requisito|documento|como\b|procedimiento|pasos|proceso|que pasa|puedo|se puede|beneficio|cobertura|plazo de respuesta|canal|donde|cuando|quien|seguro|endos|etapa|obligatori)"
 PROCEDURE_TOPICS = r"reclamo|transferencia|bloque|prepago|endoso|siniestro|apertura|requerimiento"
+# preguntas que recorren todas las tarjetas ("¿qué tarjetas no cobran membresía?", "la de menor ingreso")
+CROSS_CARD = (r"\b(que|cuales|cual|alguna|algunas|ninguna) tarjetas?\b|todas las tarjetas|\bno cobran?\b|sin membresia"
+              r"|\b(menor|mayor|mas bajo|mas alto|minimo mas) (ingreso|membresia|tasa|tea|requisito)|\b(mas|menos) (barata|cara|economica)")
 
 
 class RouterDecision(BaseModel):
@@ -94,14 +153,16 @@ class Plan(BaseModel):
 # ------------------------------------------------------------------ extracción
 def extract_products(text: str) -> tuple[list[str], Optional[tuple[list[str], str]]]:
     n = normalize(text)
-    found: list[str] = []
+    found, card_cand = extract_cards(n)
     for pat, pids in ALIASES:
         if re.search(pat, n):
             for p in pids:
                 if p not in found:
                     found.append(p)
     amb = None
-    if not found:
+    if not found and card_cand:
+        amb = (card_cand, "tarjeta")
+    elif not found:
         for pat, pids, label in AMBIGUOUS:
             if re.search(pat, n):
                 amb = (pids, label)
@@ -201,7 +262,8 @@ Intenciones:
 Reglas:
 - Usa el historial para resolver referencias ("¿y su tasa?", "ese crédito").
 - needs_product_data=true si piden cifras vigentes (tasas, comisiones, montos, plazos). needs_documents=true si piden requisitos, pasos, condiciones o políticas. Pueden ser ambas.
-- is_ambiguous=true si piden un dato de producto pero no se sabe cuál (p. ej. "¿cuál es la tasa?" sin producto, o "tarjeta de crédito" sin indicar Clásica o Platinum cuando la respuesta difiere).
+- is_ambiguous=true si piden un dato de producto pero no se sabe cuál (p. ej. "¿cuál es la tasa?" sin producto, o "tarjeta de crédito" sin indicar cuál de las 11 tarjetas).
+- Tarjetas: usa el id solo si el nombre identifica una tarjeta ("Visa Oro" -> visa_oro_latam). "La Platinum" sin marca puede ser Visa o American Express: no elijas una.
 - No inventes product_ids; deja la lista vacía si no hay producto claro.
 - Montos en soles como número (10 mil -> 10000). Plazos de créditos en meses (2 años -> 24). Plazos de depósitos en días.
 """
@@ -247,8 +309,47 @@ def _resolve_pending(query: str, memory: ConversationMemory) -> Optional[str]:
     return f"{memory.pending.original_query} {query}"
 
 
+def _options_plan(p: Plan, products: list[str], query: str) -> Plan:
+    """Ficha (una búsqueda por producto) + datos vigentes de la API para cada opción."""
+    p.product_ids, p.intent, p.action = list(products), "consulta_producto", "execute_flow"
+    p.tools = [{"name": "buscar_documentos", "args": {"consulta": query, "product_ids": [x], "top_k": 3,
+                                                          "solo_productos": True}}
+               for x in products]
+    p.tools += [{"name": "consultar_producto", "args": {"product_id": x}} for x in products]
+    return p
+
+
+def _cards_overview(p: Plan, family: list[str], query: str, memory: ConversationMemory) -> Plan:
+    """Pregunta general sobre tarjetas: catálogo y cuadro comparativo, más lo específico de la consulta."""
+    p.intent, p.action, p.product_ids = "consulta_documental", "execute_flow", []
+    p.tools = [
+        {"name": "buscar_documentos", "args": {"consulta": query, "product_ids": family}},
+        {"name": "buscar_documentos", "args": {"consulta": "cuadro comparativo para elegir una tarjeta de crédito: línea, "
+                                                           "ingreso mínimo, TEA de compras y membresía anual",
+                                               "product_ids": family, "top_k": 2}},
+    ]
+    memory.options_offered, memory.options_query = list(family), query
+    return p
+
+
+# "¿Cómo saco la Visa Light?": el nombre de la tarjeta domina la búsqueda y trae su ficha y su FAQ, pero no el
+# procedimiento (común a todas las tarjetas). Se agrega una búsqueda fija de los pasos, documentos y canales.
+APPLY_WORDS = r"\b(sacar|saco|solicit\w*|pedir|pido|tramit\w*|obten\w*|adquir\w*|afiliar\w*)\b"
+HOW_WORDS = r"\b(como|donde|pasos?|canal\w*|documentos?|proceso|tramite|requisitos?)\b"
+
+
+def _add_apply_steps(p: Plan, text: str, cards: list[str]) -> Plan:
+    if cards and re.search(APPLY_WORDS, text) and re.search(HOW_WORDS, text):
+        p.tools.append({"name": "buscar_documentos", "args": {
+            "consulta": "pasos para sacar o solicitar una tarjeta de crédito: requisitos, documentos y canales",
+            "product_ids": cards, "top_k": 3}})
+    return p
+
+
 async def plan(query: str, memory: ConversationMemory, use_llm: bool, run_trace=None) -> Plan:
     pending = memory.pending
+    offered, offered_query = memory.options_offered, memory.options_query
+    memory.options_offered, memory.options_query = [], ""  # duran un solo turno
     effective = _resolve_pending(query, memory) or query
     router_used = "rules"
     decision: Optional[RouterDecision] = None
@@ -264,6 +365,12 @@ async def plan(query: str, memory: ConversationMemory, use_llm: bool, run_trace=
 
     # Entidades deterministas siempre complementan al LLM (reduce alucinación de slots)
     rp, amb = extract_products(effective)
+    # Tarjetas: manda la extracción determinista (el LLM tiende a elegir una marca que el usuario no dijo)
+    if any(x in CARDS for x in rp):
+        decision.product_ids = [x for x in decision.product_ids if x not in CARDS] + [x for x in rp if x in CARDS]
+    elif amb and amb[1] == "tarjeta":
+        decision.product_ids = [x for x in decision.product_ids
+                                if x not in CARDS or (x in amb[0] and x in memory.product_ids)]
     if not decision.product_ids and rp:
         decision.product_ids = rp
     if pending and not decision.product_ids and pending.product_ids:
@@ -284,6 +391,13 @@ async def plan(query: str, memory: ConversationMemory, use_llm: bool, run_trace=
              standalone_query=decision.standalone_query or effective, router=router_used,
              reasoning=decision.reasoning)
     pids = decision.product_ids
+
+    # Respuesta corta que elige una de las opciones presentadas antes ("la platinum")
+    chosen, camb = extract_products(query)
+    chosen = chosen or (camb[0] if camb and len(camb[0]) <= 3 else [])
+    if offered and chosen and set(chosen) <= set(offered) and len(query.split()) <= 6:
+        p.standalone_query = f"{offered_query} ({', '.join(PRODUCT_NAMES[x] for x in chosen)})"
+        return _options_plan(p, chosen, p.standalone_query)
 
     if decision.intent == "saludo":
         p.action = "respond"
@@ -331,13 +445,19 @@ async def plan(query: str, memory: ConversationMemory, use_llm: bool, run_trace=
         p.tools = [{"name": "listar_productos", "args": {"categoria": cat} if cat else {}}]
         return p
 
+    family = amb[0] if amb else []
+    nq = normalize(effective)
+    cards_family = bool(amb) and amb[1] == "tarjeta"
+    if (decision.intent == "comparacion" and len(pids) < 2 and cards_family and len(family) > 3):
+        return _cards_overview(p, family, p.standalone_query, memory)  # "¿cuál tarjeta me conviene?"
+
     if decision.intent == "comparacion":
         if len(pids) < 2:
             cand = amb[0] if amb else []
             if len(cand) >= 2:
                 pids = cand
             else:
-                return clarify("¿Qué productos deseas comparar? Indica al menos dos (por ejemplo, Tarjeta Clásica y Tarjeta Platinum).",
+                return clarify("¿Qué productos deseas comparar? Indica al menos dos (por ejemplo, Visa Clásica y Visa Oro LATAM Pass).",
                                ["product_ids"])
         p.product_ids = pids
         p.tools = [{"name": "comparar_productos", "args": {"product_ids": pids}}]
@@ -345,19 +465,39 @@ async def plan(query: str, memory: ConversationMemory, use_llm: bool, run_trace=
             p.tools.insert(0, {"name": "buscar_documentos", "args": {"consulta": p.standalone_query, "product_ids": pids}})
         return p
 
+    # Familia de productos sin especificar ("quiero sacar una tarjeta de crédito"): si la familia es corta,
+    # se consulta la ficha y los datos vigentes de cada opción para responder con las alternativas
+    # en lugar de buscar sin filtro (que mezclaba secciones irrelevantes y terminaba en derivación).
+    general = (not pids and family and decision.intent in ("consulta_documental", "consulta_producto")
+               and not re.search(PROCEDURE_TOPICS + r"|debito|perdi|robo", nq))
+    rate = bool(re.search(RATE_WORDS, nq))
+    # un dato puntual de una familia genérica ("¿cuál es la TEA de la tarjeta?") sigue pidiendo aclaración;
+    # en tarjetas con nombre incompleto ("la Platinum": Visa o Amex) se responden ambas opciones
+    if general and len(family) <= 3 and (not rate or cards_family):
+        memory.options_offered, memory.options_query = list(family), effective
+        return _options_plan(p, family, effective)
+    # Las 11 tarjetas: panorama desde el catálogo y el cuadro comparativo, y luego se elige una
+    choosing = re.search(r"\b(sacar|solicit\w*|quiero|quisiera|requisitos?|necesito|tramit\w*|obten\w*|conviene|recomiend\w*"
+                         r"|elegir|escoger|opciones|ofrecen|beneficios)\b", nq)
+    if general and cards_family and (re.search(CROSS_CARD, nq) or (choosing and not rate)):
+        return _cards_overview(p, family, p.standalone_query, memory)
+
     if decision.intent == "consulta_producto" or decision.needs_product_data:
         if not pids or (decision.is_ambiguous and len(pids) != 1):
             opts = [PRODUCT_NAMES[x] for x in (amb[0] if amb else pids)] if (amb or pids) else []
-            msg = ("¿Sobre qué producto deseas la información? " + ("Opciones: " + ", ".join(opts) + "." if opts else
-                   "Por ejemplo: Préstamo Personal, Crédito Hipotecario o Tarjeta Clásica."))
+            what = "tarjeta de crédito" if cards_family else "producto"
+            msg = (f"¿Sobre qué {what} deseas la información? " + ("Opciones: " + ", ".join(opts) + "." if opts else
+                   "Por ejemplo: Préstamo Personal, Crédito Hipotecario o Visa Clásica."))
             return clarify(msg, ["product_id"], opts)
         if decision.needs_documents or decision.intent == "consulta_documental":
             p.tools.append({"name": "buscar_documentos", "args": {"consulta": p.standalone_query, "product_ids": pids}})
         for pid in pids[:3]:
             p.tools.append({"name": "consultar_producto", "args": {"product_id": pid}})
         p.intent = "consulta_producto"
-        return p
+        return _add_apply_steps(p, normalize(f"{effective} {p.standalone_query}"), [x for x in pids if x in CARDS])
 
-    # consulta documental (RAG)
-    p.tools = [{"name": "buscar_documentos", "args": {"consulta": p.standalone_query, "product_ids": pids or None}}]
-    return p
+    # consulta documental (RAG); "tarjeta de crédito" sin cuál prioriza los manuales de tarjetas
+    boost = family if cards_family and "debito" not in nq else None
+    p.tools = [{"name": "buscar_documentos", "args": {"consulta": p.standalone_query, "product_ids": pids or boost}}]
+    cards = [x for x in pids if x in CARDS] or (family if cards_family and "debito" not in nq else [])
+    return _add_apply_steps(p, normalize(f"{effective} {p.standalone_query}"), cards)

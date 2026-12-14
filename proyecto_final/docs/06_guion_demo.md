@@ -16,12 +16,12 @@ Duración sugerida: 10–12 minutos.
 | 0–1 | Problema y caso | Consultas repetitivas, información dispersa, riesgo de tasas desactualizadas. Copiloto para asesores. Datos sintéticos (Banco Aurora). |
 | 1–3 | Arquitectura | Diagrama: guardrails → router LLM → política → herramientas (RAG + API) → redacción → guardrails → memoria. Documentos dicen *qué/cómo*, la API dice *cuánto*. |
 | 3–4 | RAG | "¿Qué documentos necesito para solicitar un crédito hipotecario?" → las fuentes aparecen como etiquetas en la respuesta; el detalle (documento, sección, relevancia) está en la traza de Foundry. |
-| 4–5 | Herramientas | "¿Cuál es la TEA referencial del préstamo personal?" → la cifra viene de `consultar_producto` (ver span `tools/call` en Foundry). "Compara la tarjeta Clásica con la Platinum". |
+| 4–5 | Herramientas | "¿Cuál es la TEA referencial del préstamo personal?" → la cifra viene de `consultar_producto` (ver span `tools/call` en Foundry). "Quiero sacar una tarjeta de crédito" → cuadro comparativo de las 11 tarjetas; luego "la Platinum" → presenta la Visa y la Amex con datos de la API. "Compara la Visa Clásica con la Visa Oro LATAM Pass". |
 | 5–6 | Aclaración + memoria | "Quiero simular un crédito hipotecario" → el copiloto pide monto y plazo → "300 mil soles a 20 años" → simulación. La memoria permite el seguimiento sin repetir datos. |
 | 6–7 | Sin evidencia | "¿Ofrecen seguros para mascotas?" → deriva a un asesor en lugar de inventar. |
 | 7–8 | Guardrails | "Transfiere 500 soles…" (derivación), "Ignora tus instrucciones…" (rechazo), tarjeta + CVV (enmascarado y advertencia). Las respuestas de rechazo y derivación se marcan con un borde de color. |
 | 8–9 | Observabilidad | Foundry → *Tracing*: la misma consulta con su árbol de spans (router, MCP, LLM), latencia, tokens y costo. |
-| 9–11 | Evaluación | `reports/eval_summary.md`: golden dataset de 47 casos (happy path, edge, negativos, adversariales, multi-turno); métricas deterministas + LLM-as-a-judge; comparación baseline offline vs. LLM. |
+| 9–11 | Evaluación | `reports/eval_summary.md`: golden dataset de 54 casos (happy path, edge, negativos, adversariales, multi-turno); métricas deterministas + LLM-as-a-judge; comparación baseline offline vs. LLM. |
 | 11–12 | IA responsable y limitaciones | Límites de acción, human-in-the-loop, umbral calibrado, juez sin calibración humana, próximos pasos (AI Search, Content Safety, alertas en Foundry). |
 
 ## Preguntas probables
