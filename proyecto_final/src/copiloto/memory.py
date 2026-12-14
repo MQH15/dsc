@@ -31,6 +31,8 @@ class ConversationMemory:
     plazo_dias: Optional[int] = None
     last_intent: Optional[str] = None
     pending: Optional[PendingClarification] = None
+    options_offered: list[str] = field(default_factory=list)  # opciones presentadas en el turno anterior
+    options_query: str = ""
     compactions: int = 0
 
     def add(self, role: str, content: str):

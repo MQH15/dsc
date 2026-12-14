@@ -46,13 +46,14 @@ async def buscar_documentos(
     product_ids: Annotated[Optional[list[str]], Field(description="Filtrar por productos")] = None,
     top_k: Annotated[Optional[int], Field(ge=1, le=10)] = None,
     consulta_original: Annotated[Optional[str], Field(description="Consulta original del usuario")] = None,
+    solo_productos: Annotated[bool, Field(description="Devolver solo fragmentos de los product_ids indicados")] = False,
 ) -> Any:
     """Busca fragmentos relevantes en la base documental (productos, procedimientos y políticas)."""
-    return await T.buscar_documentos(consulta, product_ids, top_k, consulta_original)
+    return await T.buscar_documentos(consulta, product_ids, top_k, consulta_original, solo_productos)
 
 
 @mcp.tool
-async def consultar_producto(product_id: Annotated[str, Field(description="Ej. PROD-CRE-001")]) -> Any:
+async def consultar_producto(product_id: Annotated[str, Field(description="Ej. prestamo_personal")]) -> Any:
     """Obtiene tasas, comisiones y condiciones vigentes de un producto."""
     return await T.consultar_producto(product_id)
 

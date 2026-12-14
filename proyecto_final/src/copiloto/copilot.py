@@ -28,12 +28,17 @@ Ayudas a asesores y clientes con información de productos y procedimientos.
 REGLAS:
 1. Responde SOLO con la información de DOCUMENTOS y DATOS DE HERRAMIENTAS. No inventes requisitos, tasas, montos ni plazos.
 2. Cita las fuentes entre corchetes al final de cada idea: [doc_id] para documentos o [API productos] para datos de la API.
-3. Si la información no alcanza para responder, empieza tu respuesta exactamente con [SIN_INFORMACION] y explica qué falta.
+3. Si la información no alcanza para responder, empieza tu respuesta exactamente con [SIN_INFORMACION]. Después, con tono cálido y empático:
+   reconoce lo que la persona necesita, di en primera persona qué parte no puedes confirmar ("no tengo información sobre..."),
+   sin frases técnicas como "los documentos no indican" o "las fuentes no mencionan", y comparte lo que sí sabes que le sirva.
+   No menciones tickets ni asesores: el sistema los agrega al final.
 4. Si una herramienta devolvió un error de validación (p. ej. monto fuera de rango), explícalo y menciona los límites.
 5. Nunca prometas aprobaciones de crédito ni des asesoría de inversión personalizada.
 6. Escribe en español, claro y conciso (máximo ~180 palabras), con viñetas cuando ayuden. Usa "S/" para soles y punto decimal (24.90%).
 7. No calcules cifras nuevas (sumas, diferencias, equivalencias): reporta los valores tal como aparecen en las fuentes.
 8. Si DOCUMENTOS y DATOS DE HERRAMIENTAS se contradicen, prioriza la API para cifras vigentes y advierte la discrepancia.
+9. Si la consulta no indica un producto concreto y recibes información de varias opciones, presenta cada opción con lo que piden las fuentes y pregunta cuál le interesa. No uses [SIN_INFORMACION] solo porque el producto no está especificado.
+10. Si puedes responder pero la respuesta depende de un dato del cliente (p. ej. su tipo de trabajo), responde con las alternativas y pregúntale ese dato. No uses [SIN_INFORMACION] en ese caso.
 """
 
 KEY_LABELS = {
@@ -212,7 +217,7 @@ class Copilot:
                    for c in chunks]
         for r in tool_results:
             if r.ok and r.tool not in ("buscar_documentos", "derivar_a_asesor"):
-                sources.append({"type": "api", "tool": r.tool, "args": r.args, "titulo": "API productos (tarifario 2026-11)"})
+                sources.append({"type": "api", "tool": r.tool, "args": r.args, "titulo": f"API productos (tarifario {(r.data or {}).get('version_tarifario', 'vigente') if isinstance(r.data, dict) else 'vigente'})"})
 
         summary = tr.finish(
             action=action, intent=intent, answer=answer, product_ids=plan.product_ids if plan else [],
@@ -239,13 +244,14 @@ class Copilot:
             if t["name"] == "buscar_documentos":
                 with tr.step("retrieve_knowledge") as st:
                     pipeline.append("retrieve_knowledge")
-                    args = {**t["args"], "top_k": self.top_k}
-                    if plan.standalone_query and plan.standalone_query != query:
+                    args = {"top_k": self.top_k, **{k: v for k, v in t["args"].items() if v is not None}}
+                    if plan.standalone_query and plan.standalone_query != query and t["args"].get("consulta") == plan.standalone_query:
                         args["consulta_original"] = query
                     r = await run_tool("buscar_documentos", args, tr)
                     results.append(r)
-                    if r.ok:
-                        chunks = r.data
+                    if r.ok:  # varias búsquedas (una por producto) se acumulan sin duplicados
+                        seen = {c["chunk_id"] for c in chunks}
+                        chunks += [c for c in r.data if c["chunk_id"] not in seen]
                         st.update(n_chunks=len(chunks), top_relevance=max((c["relevance"] for c in chunks), default=0),
                                   chunk_ids=[c["chunk_id"] for c in chunks])
             else:
@@ -280,6 +286,10 @@ class Copilot:
                     answer = self._compose_extractive(plan, relevant or chunks, api_results)
             else:
                 answer = self._compose_extractive(plan, relevant or chunks, api_results)
+        options_ok = len(plan.product_ids) > 1 and api_results and all(r.ok for r in api_results)
+        if answer.strip().startswith(NO_INFO_MARK) and options_ok:
+            # Se presentaron varias opciones con datos vigentes: se responde con lo disponible, sin derivar
+            answer = answer.replace(NO_INFO_MARK, "").strip()
         if answer.strip().startswith(NO_INFO_MARK) and any(not r.ok for r in api_results):
             # Error de validación de una herramienta (p. ej. monto fuera de rango): se explica, no se deriva
             answer = answer.replace(NO_INFO_MARK, "").strip()
@@ -292,9 +302,12 @@ class Copilot:
             pipeline.append("call_tool")
             r = await run_tool("derivar_a_asesor", {"motivo": f"sin_informacion: {query}"}, tr)
             results.append(r)
-        msg = ("No encuentro información suficiente en la base documental del Banco Aurora para responder con seguridad"
-               + (f": {detail}" if detail else ".") +
-               f" He registrado la consulta para que un asesor la atienda (Ticket {r.data['ticket']}).")
+        # Tono empático: se reconoce la necesidad, se evita un dato equivocado y se ofrece un camino concreto
+        opening = detail or ("Lamento no poder ayudarte con esto en este momento: no tengo información confiable sobre "
+                             "lo que me preguntas y prefiero no darte un dato equivocado.")
+        msg = (f"{opening}\n\nPara que no te quedes con la duda, registré tu consulta con un asesor "
+               f"(ticket {r.data['ticket']}), que se pondrá en contacto contigo. Si lo prefieres, también puedes "
+               "consultarlo por la banca telefónica o en cualquier agencia.")
         if "compose_response" not in pipeline:
             pipeline.append("compose_response")
         return msg, "escalate", chunks, results

@@ -20,7 +20,7 @@ flowchart LR
     MEM -.contexto.-> RT
     EX -->|"MCP: tools/list · tools/call"| MCP["🧩 Servidor MCP (FastMCP)<br/>7 herramientas · JSON Schema<br/>en memoria o Streamable HTTP"]
     MCP --> RAG["📚 RAG híbrido<br/>ChromaDB + embeddings multilingües<br/>+ BM25 + RRF"]
-    RAG --> KB[("17 documentos sintéticos<br/>productos · procedimientos · políticas")]
+    RAG --> KB[("31 documentos sintéticos<br/>productos · procedimientos · políticas")]
     MCP --> API["🔌 API simulada de productos<br/>FastAPI: características · comparar<br/>simulador de cuotas · plazo fijo"]
     API --> TAR[("Tarifario sintético<br/>productos.json")]
     MCP --> HIL["🧑‍💼 Derivación a asesor<br/>(human-in-the-loop, simulado)"]
@@ -30,7 +30,7 @@ flowchart LR
     OBS --> LOGS[("logs/runs.jsonl<br/>logs/otel_spans.jsonl")]
     OBS --> FT["☁️ Foundry Tracing<br/>Application Insights del proyecto"]
     EVAL["🧪 eval/evaluate.py<br/>métricas + LLM-as-a-judge"] --> ORQ
-    GT[("Golden dataset<br/>47 casos")] --> EVAL
+    GT[("Golden dataset<br/>54 casos")] --> EVAL
 ```
 
 Si el visor no muestra Mermaid (por ejemplo, el editor sin la extensión), esta es la vista simplificada:
@@ -78,12 +78,12 @@ Cada turno registra los mismos pasos que el catálogo del golden dataset (sesió
 |---|---|---|---|
 | Corpus | `data/corpus/*.md` | Markdown con front matter | Metadatos (doc_id, tipo, producto, versión, vigencia) para filtrar y citar |
 | Chunking | `src/copiloto/rag.py` | Por secciones `##` | Fragmentos con sentido completo; el título del documento y de la sección se anteponen al texto |
-| Recuperación | `src/copiloto/rag.py` | ChromaDB + `paraphrase-multilingual-MiniLM-L12-v2` + BM25 + RRF | Lo denso capta sinónimos y lo léxico los términos exactos (TEA, CCI); boost por producto detectado |
+| Recuperación | `src/copiloto/rag.py` | ChromaDB + `paraphrase-multilingual-MiniLM-L12-v2` + BM25 + RRF | Lo denso capta sinónimos y lo léxico los términos exactos (TEA, CCI); boost por producto detectado (ids exactos); 60 candidatos por recuperador y BM25 con peso 0.7 en la fusión |
 | API de productos | `src/copiloto/api_productos.py` | FastAPI | Las cifras vigentes viven en un sistema estructurado y no en los documentos: evita tasas desactualizadas |
 | Herramientas | `src/copiloto/tools.py` | Cliente MCP (fastmcp) · httpx | Allowlist, timeout de 8 s y registro en la traza; invoca las herramientas por MCP |
 | Servidor MCP | `src/copiloto/mcp_server.py` | FastMCP (como en la sesión 5) | Publica las 7 herramientas con su JSON Schema; cualquier agente compatible con MCP puede reutilizarlas |
 | Router | `src/copiloto/router.py` | Agent Framework + structured output (Pydantic) | El LLM propone la intención y los slots; reglas deterministas validan y deciden; si el LLM falla, hay respaldo por reglas |
-| Aclaraciones | `router.py` (política) | Reglas por intención | Slots obligatorios por intención (producto, monto, plazo); ambigüedad de familias de producto |
+| Aclaraciones | `router.py` (política) | Reglas por intención | Slots obligatorios por intención (producto, monto, plazo); ambigüedad de familias de producto; las 11 tarjetas se reconocen por segmento, marca y LATAM Pass ("la Platinum" = Visa o Amex) y las preguntas generales de tarjetas se responden con el cuadro comparativo |
 | Memoria | `src/copiloto/memory.py` | Ventana + compactación + slots | Resuelve seguimientos ("¿y su tasa?") y respuestas a aclaraciones |
 | Guardrails | `src/copiloto/guardrails.py` | Regex + Luhn + verificación numérica | Controles donde nace el riesgo: entrada (injection, PII, acciones), salida (cifras no sustentadas, promesas) |
 | Redacción | `src/copiloto/copilot.py` | LLM con reglas de fundamentación + citas | Marca `[SIN_INFORMACION]` → derivación; respaldo extractivo si el LLM falla |

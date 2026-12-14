@@ -14,7 +14,7 @@ En la banca retail, los asesores de agencia, banca por teléfono y canales digit
 
 Un **Copiloto Cognitivo de Asistencia Bancaria**: un workflow agéntico que
 
-1. **Recupera información de documentos** (RAG híbrido sobre 17 documentos de productos, procedimientos y políticas).
+1. **Recupera información de documentos** (RAG híbrido sobre 31 documentos de productos, procedimientos y políticas).
 2. **Usa herramientas cuando hace falta**: API de características de productos (tasas, comisiones, condiciones), comparador, simulador de cuotas, rendimiento de depósitos y derivación a asesor humano.
 3. **Pide aclaraciones** cuando la consulta es ambigua o faltan datos (producto, monto, plazo).
 4. **Aplica guardrails** de entrada y salida (prompt injection, acciones no permitidas, datos sensibles, cifras no sustentadas, promesas de aprobación).
@@ -33,7 +33,7 @@ Un **Copiloto Cognitivo de Asistencia Bancaria**: un workflow agéntico que
 
 ## Supuestos
 
-- El corpus documental (manuales de producto, procedimientos y políticas) está vigente y es la fuente oficial. En el prototipo son 17 documentos sintéticos.
+- El corpus documental (manuales de producto, procedimientos y políticas) está vigente y es la fuente oficial. En el prototipo son 31 documentos sintéticos.
 - Las cifras vigentes (tasas, comisiones, montos y plazos) viven en un sistema de características de productos expuesto por API, no en los documentos. En el prototipo es una API simulada con un tarifario sintético.
 - El usuario es un especialista interno autenticado por el canal corporativo. El copiloto no accede a datos de clientes.
 - El modelo se consume desde Azure AI Foundry con identidad corporativa (Entra ID). Los precios por token configurados son ilustrativos.

@@ -18,7 +18,9 @@ from typing import Optional
 
 from rank_bm25 import BM25Okapi
 
-from .config import CORPUS_DIR, INDEX_DIR, get_settings
+import json
+
+from .config import API_DATA, CORPUS_DIR, INDEX_DIR, get_settings
 
 STOPWORDS = set("""a al algo como con cual cuales cuando de del desde donde el ella ellos en entre es esa ese eso esta este esto
 estos fue ha hay la las le les lo los mas me mi mis muy no nos o para pero por que se si sin sobre su sus te tiene tu tus
@@ -66,8 +68,30 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", normalize(s)).strip("-")[:40]
 
 
+def _product_names() -> list[tuple[str, str]]:
+    """(nombre normalizado, product_id) del catálogo, del nombre más largo al más corto."""
+    try:
+        cat = json.loads(API_DATA.read_text(encoding="utf-8"))["productos"]
+    except (OSError, KeyError, ValueError):
+        return []
+    return sorted(((normalize(p["nombre"]), pid) for pid, p in cat.items()), key=lambda x: -len(x[0]))
+
+
+def _section_product(section: str, doc_pids: str, names: list[tuple[str, str]]) -> str:
+    """En documentos que cubren varios productos, una sección titulada con el nombre de uno se asigna a ese producto."""
+    if "," not in doc_pids:
+        return doc_pids
+    title = f" {normalize(section)} "
+    for name, pid in names:  # el nombre más largo gana ("visa clasica latam pass" antes que "visa clasica")
+        if pid in {x.strip() for x in doc_pids.split(",")} and re.search(rf"\b{re.escape(name)}\b", title):
+            return pid
+    return doc_pids
+
+
 def load_chunks(corpus_dir: Path = CORPUS_DIR) -> list[Chunk]:
     chunks: list[Chunk] = []
+    names = _product_names()
+    seen: set[str] = set()
     for path in sorted(corpus_dir.glob("*.md")):
         meta, body = _parse_front_matter(path.read_text(encoding="utf-8"))
         sections = re.split(r"^## ", body, flags=re.M)
@@ -77,13 +101,17 @@ def load_chunks(corpus_dir: Path = CORPUS_DIR) -> list[Chunk]:
             if not content:
                 continue
             text = f"{meta.get('titulo', path.stem)} — {title.strip()}\n{content}"
+            chunk_id, n = f"{meta['doc_id']}#{_slug(title)}", 2
+            while chunk_id in seen:  # títulos largos que coinciden en los primeros 40 caracteres
+                chunk_id, n = f"{meta['doc_id']}#{_slug(title)}-{n}", n + 1
+            seen.add(chunk_id)
             chunks.append(Chunk(
-                chunk_id=f"{meta['doc_id']}#{_slug(title)}",
+                chunk_id=chunk_id,
                 doc_id=meta["doc_id"],
                 titulo=meta.get("titulo", ""),
                 tipo=meta.get("tipo", ""),
                 categoria=meta.get("categoria", ""),
-                product_ids=meta.get("product_id", "general"),
+                product_ids=_section_product(title, meta.get("product_id", "general"), names),
                 section=title.strip(),
                 version=meta.get("version", ""),
                 vigencia=meta.get("vigencia", ""),
@@ -154,9 +182,9 @@ class HybridRetriever:
     # --------------------------------------------------------------- búsqueda
     def search(self, query: str, top_k: Optional[int] = None,
                product_ids: Optional[list[str]] = None,
-               extra_queries: Optional[list[str]] = None) -> list[dict]:
+               extra_queries: Optional[list[str]] = None, strict: bool = False) -> list[dict]:
         top_k = top_k or self.settings.top_k
-        pool = max(20, top_k * 5)
+        pool = max(60, top_k * 10)  # candidatos por recuperador (el corpus pasó de 17 a 31 documentos)
         rrf: dict[str, float] = {}
 
         # Multi-consulta: la consulta reescrita por el router + la consulta original del usuario.
@@ -170,7 +198,7 @@ class HybridRetriever:
             for r, i in enumerate(bm_rank):
                 if bm[i] > 0:
                     cid = self.chunks[i].chunk_id
-                    rrf[cid] = rrf.get(cid, 0) + 1 / (60 + r)
+                    rrf[cid] = rrf.get(cid, 0) + 0.7 / (60 + r)  # BM25 pesa 0.7: con 31 documentos, términos comunes (cuotas, tarjeta) desplazaban fragmentos semánticamente mejores
                     bm_norm[cid] = max(bm_norm.get(cid, 0.0), bm[i] / bm_max)
             if self.dense_ok:
                 dq = self._dense(q, pool)
@@ -178,11 +206,17 @@ class HybridRetriever:
                     rrf[cid] = rrf.get(cid, 0) + 1 / (60 + r)
                     dense[cid] = max(dense.get(cid, -1.0), sim)
 
+        # Filtro estricto: solo fragmentos de esos productos (p. ej. la ficha de cada opción a comparar)
+        # (comparación exacta de ids: "visa_clasica" no debe coincidir con "visa_clasica_latam")
+        def matches(cid: str) -> bool:
+            return bool(set(product_ids) & {x.strip() for x in self.by_id[cid].product_ids.split(",")})
+
+        if strict and product_ids:
+            rrf = {cid: s for cid, s in rrf.items() if matches(cid)}
         # Boost por metadatos de producto identificado por el router
-        if product_ids:
+        elif product_ids:
             for cid in list(rrf):
-                pids = self.by_id[cid].product_ids
-                if any(p in pids for p in product_ids):
+                if matches(cid):
                     rrf[cid] *= 1.35
 
         ranked = sorted(rrf.items(), key=lambda x: x[1], reverse=True)[:top_k]

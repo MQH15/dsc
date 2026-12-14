@@ -2,7 +2,7 @@
 
 ## Limitaciones conocidas
 
-1. **Datos sintéticos y corpus pequeño.** Son 17 documentos y 10 productos. Con miles de documentos reales, el chunking, el umbral de relevancia y el reranking deben recalibrarse.
+1. **Datos sintéticos y corpus pequeño.** Son 31 documentos y 19 productos. Con miles de documentos reales, el chunking, el umbral de relevancia y el reranking deben recalibrarse. Al pasar de 17 a 31 documentos ya se notó: en "¿qué porcentaje de mis ingresos pueden representar mis cuotas?" (GT-010) los fragmentos de tarjetas sobre cuotas desplazan a la política de capacidad de pago y el copiloto puede derivar al asesor en vez de responder 40 % (falló en v1.4 y pasó en v1.5, según cómo el router reescribe la consulta).
 2. **Umbral de relevancia ajustado con pocos casos.** El umbral 0.45 separa bien las preguntas respondibles de las no respondibles del ground truth, pero el margen es pequeño (0.43 frente a 0.48). En modo LLM existe una segunda barrera (`[SIN_INFORMACION]`); en modo offline el umbral es la única.
 3. **Guardrails basados en reglas.** Detectan patrones conocidos de injection y de acciones prohibidas en español. Una reformulación creativa podría evadirlos. En producción convendría sumar un clasificador dedicado (por ejemplo, Azure AI Content Safety / Prompt Shields, visto en la sesión 0).
 4. **Verificación numérica aproximada.** Compara las cifras de la respuesta con las de la evidencia. No detecta un número correcto usado en un contexto equivocado (por ejemplo, la TEA de un producto atribuida a otro).

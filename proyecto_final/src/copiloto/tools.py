@@ -62,11 +62,12 @@ def _check_product(pid: str):
 
 # --------------------------------------------------------------------------- tools
 async def buscar_documentos(consulta: str, product_ids: Optional[list[str]] = None, top_k: Optional[int] = None,
-                            consulta_original: Optional[str] = None):
+                            consulta_original: Optional[str] = None, solo_productos: bool = False):
     if not consulta or len(consulta) > 1000:
         raise ValueError("consulta vacía o demasiado larga")
     extra = [consulta_original] if consulta_original else None
-    return await asyncio.to_thread(get_retriever().search, consulta, top_k, product_ids, extra)
+    return await asyncio.to_thread(get_retriever().search, consulta, top_k, product_ids, extra,
+                                   bool(solo_productos and product_ids))
 
 
 async def consultar_producto(product_id: str):
